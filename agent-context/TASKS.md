@@ -10,6 +10,35 @@
 
 *(empty)*
 
+## Next — D-16 follow-ups: no customer accounts (added 2026-11-25)
+
+Owner decision D-16 (2026-11-25): customers never sign up or log in; ordering, «Асуулт асуух» and order
+lookup use name + phone + SMS code; login is admin-only. Amends D-14 (8). Nothing below is done yet.
+Code/API changes need the owner's go (and an OpenSpec change, per AGENTS.md); docs can go first.
+
+1. **SRS v2.8** (`docs/requirements/srs-v2.md`), MINOR, changelog row:
+   - FR-AUTH-110 (email + password) → admin only. FR-AUTH-120 Google, 130 Facebook, 160 provider linking → Won't (legacy).
+     FR-AUTH-140 PKCE: keep only if an OAuth path remains for admins. FR-AUTH-150: split customer sign-up
+     (Won't) from admin password reset (keep). Check FR-AUTH-340 (profile row) and FR-USER-110 still serve admin roles.
+   - FR-USER-100, 120, 130, 140 («Миний булан») → Won't (legacy), or rewrite as admin-only where needed.
+   - FR-INQ-130 (link logged-in customer), FR-INQ-200/210 (own inquiry history, `GET /inquiries/mine`) → Won't (legacy).
+   - FR-WISH-100…150: reason «until customer accounts exist» (D-14) → «no customer accounts» (D-16).
+   - NFR-SEC-252 (login limits), NFR-SEC-300: scope to admin login. §1.2/§1.4 scope tables, glossary
+     («Wishlist»), §7 priority counts, §8 open questions, `traceability-v2.md`.
+2. **Other canonical docs:** `docs/api/public-api.md` and `openapi.yaml` (`/inquiries/mine`, `/cart`, `customer_id`),
+   `docs/api/README.md`, `docs/architecture/arc42-nogoolin.md`, `docs/diagrams/sequence-inquiry.mmd` and
+   `data-model.mmd` (customer link; re-render SVG), `docs/README.md` register.
+3. **Code (owner go + OpenSpec):** hide or remove the customer entry points: `SaveButton` on product card and
+   detail page, `nav-account` login link, `/signup`, `/profile`, `/wishlist`, customer OAuth buttons on `/login`
+   (admin login stays). API `/cart*`, `/inquiries/mine`, inquiry `customer_id` linking. Supabase auth provider
+   config. Tests that cover these routes. D-14 said «do not delete» — decide remove vs hide.
+4. **Docs policy (owner to confirm, then record as a decision and amend AGENTS.md):** the published docs
+   (ICSI438 Pages `/sem12/`) show only the current state. Superseded requirements and «Өмнөх (vX)» lines live in
+   the previous version (git tag / archived copy) and a short changelog, not in the current SRS. Conflicts with the
+   AGENTS.md rule «keep the old wording next to the new one; git history alone is not enough». Legacy code that
+   still exists gets one short «legacy, not part of the product» note instead of full requirements.
+5. **ICSI438:** after 1–2 merge, repin `product/`; Sem3/5/7/10 are course snapshots and are not rewritten.
+
 ## Done — ICSI438 Sem12 / M9 docs-as-code (2026-11-24)
 
 PR #2 (`docs/m9-docs-as-code`): `docs/user-guide/` (Sem7 → Markdown), `docs/api/openapi.yaml` + `public-api.md`,
