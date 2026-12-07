@@ -49,7 +49,7 @@
 
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
-| PRJ-01 | Төслийн зорилго (SMART) | Process | Owner, багш | v0.3 | draft | Төслийн менежмент | [project/project-goals.md](project/project-goals.md) |
+| PRJ-01 | Төслийн зорилго (SMART) | Process | Owner, багш | v0.4 | draft | Төслийн менежмент | [project/project-goals.md](project/project-goals.md) |
 | PRJ-02 | Roadmap v2 (PH0–PH8) | Process | Owner, багш | v0.3 | draft | Төслийн менежмент | [project/roadmap.md](project/roadmap.md) |
 | PRJ-03 | Vision | Process | Бүгд | 1.4.0 | legacy (эх) | — | [phase-0/01-vision.md](phase-0/01-vision.md) |
 | PRJ-04 | Master plan | Process | AI agent, хөгжүүлэгч | — | legacy | — | [premium_religious_product_platform_master_plan.md](premium_religious_product_platform_master_plan.md) |
@@ -83,7 +83,7 @@
 
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
-| ARC-01 | arc42 + C4 | Developer | Хөгжүүлэгч, reviewer | v0.2 | draft (PH2-т D-08/SRS v2-тай нийцүүлнэ). Доторх Sem4 C4 диаграм **frozen**: canonical нь ARC-07 | Sem4 | [architecture/arc42-nogoolin.md](architecture/arc42-nogoolin.md) |
+| ARC-01 | arc42 + C4 | Developer | Хөгжүүлэгч, reviewer | v0.3 | draft (PH2-т D-08/SRS v2-тай нийцүүлнэ). Доторх Sem4 C4 диаграм **frozen**: canonical нь ARC-07 | Sem4 | [architecture/arc42-nogoolin.md](architecture/arc42-nogoolin.md) |
 | ARC-02 | MADR (ADR-003, 005, 007, IF-01) | Developer | Хөгжүүлэгч | — | draft | Sem4 | [architecture/README.md](architecture/README.md) |
 | ARC-03 | Architecture traceability | Developer | Хөгжүүлэгч | — | draft | Sem4 | [architecture/architecture-traceability.md](architecture/architecture-traceability.md) |
 | ARC-04 | SDD загвар | Process | Баримт бичигч | v0.2 | approved | Sem2 | [architecture/sdd-template.md](architecture/sdd-template.md) |

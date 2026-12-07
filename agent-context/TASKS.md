@@ -10,6 +10,16 @@
 
 *(empty)*
 
+## Done — single @types/react via pnpm.overrides (2026-11-25)
+
+Found in the ICSI438 Sem13 clean-clone audit: `pnpm install --frozen-lockfile` on a fresh clone hoisted
+`@types/react` 18.3.31 (frozen mobile) beside 19.2.17, so `apps/web` type-check/lint/build failed with TS2786
+on `<Fragment>` (`inquiry-table.tsx:196`); GitHub «Deploy Web» failed on `4c2e9c0` the same way. The local
+`node_modules` hoisted 19 and hid it. Fix: root `pnpm.overrides` `"@types/react": "^19.0.2"`; lockfile has no
+18.x left. Fresh clone of the branch: install, type-check, lint, test (6 pass, 3 skipped: no local Supabase),
+build, docs all exit 0; mobile type-check also 0 (its old TS2786 is gone; app not run). Next: confirm
+«Deploy Web» goes green after merge.
+
 ## Next — D-16/D-17 follow-ups: no customer accounts, current-state docs (added 2026-11-25)
 
 Owner decision D-16 (2026-11-25): customers never sign up or log in; ordering, «Асуулт асуух» and order
