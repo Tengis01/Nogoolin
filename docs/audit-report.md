@@ -118,6 +118,8 @@ Archive-ийн 27 AMBER-ийг нэг issue-д нэгтгэсэн ([#18](https:/
 | `arc42-nogoolin.md` | [#11](https://github.com/Tengis01/Nogoolin/issues/11) | [#22](https://github.com/Tengis01/Nogoolin/pull/22) | Merged (owner review) |
 | `srs-v2.md`, `traceability-v2.md` | [#9](https://github.com/Tengis01/Nogoolin/issues/9) | [#23](https://github.com/Tengis01/Nogoolin/pull/23) | Draft, owner review хүлээж байна |
 
+Front matter ба freshness шалгалт: [PR #25](https://github.com/Tengis01/Nogoolin/pull/25) (19 хуудас + `openapi.yaml`, `scripts/docs-freshness.mjs`, `.github/workflows/docs-freshness.yml`), SRS/traceability-ийнх PR #23-т.
+
 Clean clone (`git clone` + `pnpm install --frozen-lockfile`, main `91905ed`, PR #8-ийн дараа): install, type-check, lint, test (API 9; Supabase асаагүй), build, docs бүгд exit 0 ([#7](https://github.com/Tengis01/Nogoolin/issues/7) хаагдсан).
 
 ## 4. 5-Whys: хамгийн муу RED (SRS v2.7)
@@ -131,13 +133,13 @@ Clean clone (`git clone` + `pnpm install --frozen-lockfile`, main `91905ed`, PR 
 5. **Яагаад тийм байсан бэ?** Баримтын шинэлэг байдал хэмжигдэхүйц биш байсан: freshness metric, stale-date шалгалт, CODEOWNERS байгаагүй.
 
 **Процессын шалтгаан:** шийдвэр ба код баримтгүйгээр merge хийгдэж болдог, хуучирсныг илрүүлэх дохио байхгүй. Хувь хүний алдаа биш.
-**Арга хэмжээ:** [review-guidelines](review-guidelines.md) §4 DoD (код + баримт нэг PR-д), front matter ба CODEOWNERS ([#13](https://github.com/Tengis01/Nogoolin/issues/13)), CI-ийн stale-date шалгалт (дараагийн sprint).
+**Арга хэмжээ:** [review-guidelines](review-guidelines.md) §4 DoD (код + баримт нэг PR-д), front matter ба CODEOWNERS ([#13](https://github.com/Tengis01/Nogoolin/issues/13)), CI-ийн stale-date шалгалт ([PR #25](https://github.com/Tengis01/Nogoolin/pull/25)).
 
 ## 5. Freshness metric
 
-| Metric | Зорилт | Audit (2026-12-07) | Одоо (2026-12-07, RED засварын дараа) |
+| Metric | Зорилт | Audit (2026-12-07) | PR #23–#25 merge-ийн дараа |
 | :--- | :--- | :--- | :--- |
-| Open Red Items | 0 | 5 | 1 (#9, PR #23 merge хүлээж байна) |
-| Cadence Coverage | ≥ 90% | 0 / 25 Active (0%) | 3 / 25 Active (12%): README, project-goals, arc42 |
+| Open Red Items | 0 | 5 | 0 (#9 нь PR #23-аар хаагдана) |
+| Cadence Coverage | ≥ 90% | 0 / 25 Active (0%) | 28 / 28 Active (100%) |
 
-Cadence Coverage-ийг front matter-тэй, `next_review` өнгөрөөгүй Active хуудсаар тоолсон. Зорилтод хүрэх нь [#13](https://github.com/Tengis01/Nogoolin/issues/13)-аас хамаарна. CI-ийн stale-date шалгалт хараахан хийгдээгүй.
+Cadence Coverage-ийг `node scripts/docs-freshness.mjs` тоолно: front matter бүрэн, `next_review` өнгөрөөгүй Active хуудас / Active хуудас (Archive ба `cadence: frozen` тооцохгүй). Гурван PR-ийг локалд нэгтгэж ажиллуулахад 28/28, exit 0; `--strict` exit 0. Улаан demo: `--today=2027-01-01` → 12 хуудасны `next_review` хэтэрсэн, exit 1. GitHub workflow нь doc PR бүр болон долоо хоног бүр ажиллана.

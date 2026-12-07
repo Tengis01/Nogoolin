@@ -62,4 +62,4 @@ W9-ийн DoD ([ICSI438 sem9](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blo
 | Metric | Зорилт | Хэмжих арга |
 |---|---|---|
 | Open Red Items | 0 | `rag:red` label-тэй нээлттэй issue-ийн тоо |
-| Cadence Coverage | ≥ 90% | `next_review` нь өнгөрөөгүй Active хуудас / нийт Active хуудас (stale-date script) |
+| Cadence Coverage | ≥ 90% | `node scripts/docs-freshness.mjs`: `next_review` нь өнгөрөөгүй Active хуудас / нийт Active хуудас; хэтэрсэн бол CI (`docs-freshness.yml`) унана |
