@@ -49,7 +49,7 @@
 
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
-| PRJ-01 | Төслийн зорилго (SMART) | Process | Owner, багш | v0.3 | draft | Төслийн менежмент | [project/project-goals.md](project/project-goals.md) |
+| PRJ-01 | Төслийн зорилго (SMART) | Process | Owner, багш | v0.4 | draft | Төслийн менежмент | [project/project-goals.md](project/project-goals.md) |
 | PRJ-02 | Roadmap v2 (PH0–PH8) | Process | Owner, багш | v0.3 | draft | Төслийн менежмент | [project/roadmap.md](project/roadmap.md) |
 | PRJ-03 | Vision | Process | Бүгд | 1.4.0 | legacy (эх) | — | [phase-0/01-vision.md](phase-0/01-vision.md) |
 | PRJ-04 | Master plan | Process | AI agent, хөгжүүлэгч | — | legacy | — | [premium_religious_product_platform_master_plan.md](premium_religious_product_platform_master_plan.md) |
