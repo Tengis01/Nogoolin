@@ -25,5 +25,10 @@
   "devDependencies": {
     "supabase": "^2.109.1",
     "typedoc": "0.28.14"
+  },
+  "pnpm": {
+    "overrides": {
+      "@types/react": "^19.0.2"
+    }
   }
 }
