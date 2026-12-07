@@ -1,6 +1,6 @@
 # Traceability v2
 
-**Doc ID:** REQ-02 · **Хувилбар:** v2.7 draft · **Огноо:** 2026-11-08 (v2.6: 2026-11-08, v2.5: 2026-10-30, v2.4: 2026-10-30, v2.3: 2026-10-30, v2.2: 2026-10-30, v2.1: 2026-10-27, v2.0: 2026-10-18) · **Owner:** Тэнгис
+**Doc ID:** REQ-02 · **Хувилбар:** v2.8 draft · **Огноо:** 2026-12-07 · **Owner:** Тэнгис
 
 Энэ хүснэгт [SRS v2](srs-v2.md)-ийн leaf шаардлага бүрийг эх, архитектур/ADR, код, тесттэй холбоно. Энэ нь G4-ийн суурь ([зорилго](../project/project-goals.md#g4--чанар-ба-traceability)).
 
@@ -11,27 +11,24 @@
 
 Хуучин хувилбар: [traceability v1.0](traceability-matrix-v1.0.md), [M2](traceability-matrix.md).
 
-**Өөрчлөлтийн түүх**
+**Өөрчлөлтийн түүх** (өмнөх хувилбарууд Git-д; v2.7 нь tag `srs-v2.7`)
 
-| Хувилбар | Огноо | Өөрчлөлт |
-|---|---|---|
-| v2.7 | 2026-11-08 | SRS v2.7 (D-14). Шинэ эсвэл хасагдсан мөр 0 (leaf 294 = SRS-ийн leaf 294). Өөрчлөгдсөн мөр (өмнөх утга → шинэ): FR-WISH-120, 130, 140, 150 — Priority «Must» → «Won't», Arch/ADR «—» → «D-14 (legacy)»; FR-WISH-110 — Arch/ADR «D-12, D-13» → «D-12, D-13, D-14»; FR-ORD-170 — Source «D-12, D-13» → «D-12, D-13, D-14; NIST SP 800-63B-4, OWASP», Arch/ADR «D-13 (SMS gateway open)» → «D-13, D-14 (SMS gateway open; candidate verify.mn)»; FR-ORD-171 — Source «D-13» → «D-13, D-14; NIST SP 800-63B-4, OWASP», Arch/ADR «D-13» → «D-13, D-14»; NFR-SEC-253 — Source «D-13» → «D-13, D-14; NIST SP 800-63B-4, OWASP», Arch/ADR «D-13, NFR-SEC-250» → «D-13, D-14, NFR-SEC-250»; NFR-SEC-270 — Source «D-13» → «D-13, D-14; NIST SP 800-63B-4, OWASP», Arch/ADR «D-13» → «D-13, D-14»; FR-ORD-230 — Arch/ADR «D-13 (SMS gateway open)» → «D-13, D-14 (SMS gateway open; candidate verify.mn)»; FR-ORD-120 — Arch/ADR «ADR-002, D-12, D-13» → «ADR-002, D-12, D-13, D-14»; FR-ORD-240, FR-ORD-320, FR-ADM-640, FR-SET-150 — Arch/ADR «D-13» → «D-13, D-14»; FR-ADM-620 — Arch/ADR «D-13, NFR-SEC-500» → «D-13, D-14, NFR-SEC-500»; FR-PUB-181 — Arch/ADR «D-13» → «D-13, D-14 (linear)». Code, Test, Verif. status өөрчлөгдөөгүй (тест ажиллуулаагүй). |
-| v2.6 | 2026-11-08 | SRS v2.6 (D-12, D-13). Шинэ мөр: FR-ORD-111, 150, 160, 170, 171, 180, 190, 230, 240, 310, 320; FR-SET-150, 230, 240; FR-ADM-350, 510, 520, 610…640; FR-PUB-180…182, 190, 430, 610, 620; NFR-SEC-253, 270; NFR-USE-240; NFR-MAINT-460. Өөрчлөгдсөн мөр (өмнөх утга): FR-ORD-110…140, 210, 300 — Priority «Won't» → «Should», Test «—» → «planned», Verif. status «deferred» → «planned» (300: «partial»), Arch/ADR «ADR-002» → «ADR-002, D-12, D-13»; FR-WISH-110 — Priority «Must» → «Won't» (legacy), Arch/ADR «—» → «D-12, D-13»; NFR-USE-230 — Priority «Should» → «Must», Source «WCAG 2.5.5» → «WCAG 2.5.5; D-13»; FR-PROD-260 — Verif. status «test exists» → «partial (409 planned)»; FR-PUB-420 — Code «(no order UI)» → «(no delivery/payment UI)»; FR-PUB-120, 130, 410, FR-ADM-340, FR-SET-130, 210, FR-AUD-110, 150, NFR-SEC-260, 500, NFR-COMP-200 — Arch/ADR-д D-12/D-13 нэмсэн (өмнөх утга «—» байсан бол D-12/D-13-аар солигдсон, бусад нь өмнөх утга + D-xx). Prototype E нь хэрэгжилтийн нотолгоо биш тул шинэ мөрийн Code «—». |
-| v2.5 | 2026-10-30 | NFR-SEC-210, NFR-REL-210: Code, Test багана H1/H2-оор, Verif. status «passed (local, 2026-10-30)» (өмнө нь «written, skipped without DB»). NFR-MAINT-320: Test-д `db-errors.test.ts` (CI-д ажилладаг), status «gap» хэвээр. |
-| v2.4 | 2026-10-30 | NFR-SEC-350, FR-SET-220, FR-AUD-130: Code-д migration 0008, Test-д `rls.integration.test.ts`, Verif. status «passed (local, 2026-10-30)». Өмнөх утгууд: NFR-SEC-350 «planned / not run», FR-SET-220 «planned / unknown», FR-AUD-130 «planned / not run». |
-| v2.3 | 2026-10-30 | D-11: FR-PWA-110…130, 210…250, 310 болон NFR-PERF-350, NFR-SEC-260, NFR-COMP-600 мөр нэмсэн. Native mobile-ийн мөрүүд өөрчлөгдөөгүй (Priority «Won't» хэвээр; phase-ийг SRS-ээс үзнэ). |
-| v2.2 | 2026-10-30 | FR-INQ-140-ийн Arch/ADR багана «—» → «D-10, ADR-012». |
-| v2.1 | 2026-10-27 | SRS v2.1-ийн дагуу FR-PROD-190, FR-PUB-250, FR-PUB-260 мөр нэмсэн. FR-PUB-240-ийн Arch/ADR баганад D-09 нэмсэн (өмнө нь зөвхөн D-07). |
-| v2.0 | 2026-10-18 | Анхны v2: SRS v2-ийн leaf шаардлага бүрт нэг мөр. |
+| Хувилбар | Огноо | Өөрчлөлт | Эх |
+|---|---|---|---|
+| v2.8 | 2026-12-07 | SRS v2.8: хасагдсан 42 leaf-ийн мөрийг хассан (Won't 29, D-16 13); FR-AUTH-150-ийн Code/Source | D-16, D-17 |
+| v2.7 | 2026-11-08 | SRS v2.7: FR-WISH priority | D-14 |
+| v2.6 | 2026-11-08 | SRS v2.6: FR-ORD, FR-SET-150…240, FR-ADM-350…640, FR-PUB-180…620 мөр | D-12, D-13 |
+| v2.5 | 2026-10-30 | NFR-SEC-210, NFR-REL-210, NFR-MAINT-320-ийн Test/status | QA-05 |
+| v2.4 | 2026-10-30 | NFR-SEC-350, FR-SET-220, FR-AUD-130: migration 0008, rls тест | C1 |
+| v2.3 | 2026-10-30 | FR-PWA, NFR-PERF-350, NFR-SEC-260, NFR-COMP-600 мөр | D-11 |
+| v2.2 | 2026-10-30 | FR-INQ-140-ийн Arch/ADR | D-10 |
+| v2.1 | 2026-10-27 | FR-PROD-190, FR-PUB-250, FR-PUB-260 мөр | D-09 |
+| v2.0 | 2026-10-18 | Анхны v2: SRS v2-ийн leaf шаардлага бүрт нэг мөр | — |
 
 | ID | Priority | Source | Arch/ADR | Code | Test | Verif. status |
 |---|---|---|---|---|---|---|
 | FR-AUTH-110 | Must | P0 FR-AUTH-001 | ADR-005 | apps/web/src/app/login/page.tsx | planned | not run |
-| FR-AUTH-120 | Must | P0 FR-AUTH-002 | ADR-005 | apps/web/src/components/auth/oauth-buttons.tsx | planned | not run |
-| FR-AUTH-130 | Could | P0 FR-AUTH-003 | ADR-005 | apps/web/src/components/auth/oauth-buttons.tsx | planned | not run |
-| FR-AUTH-140 | Must | P0 FR-AUTH-004 | 08-security §5.6 | apps/web/src/app/auth/callback/route.ts | planned | not run |
-| FR-AUTH-150 | Must | code | ADR-005 | apps/web/src/app/signup/page.tsx | planned | not run |
-| FR-AUTH-160 | Could | P0 FR-AUTH-007 | ADR-005 | — | planned | not run |
+| FR-AUTH-150 | Must | code, D-16 | ADR-005 | apps/web/src/app/reset-password/page.tsx, update-password/page.tsx | planned | not run |
 | FR-AUTH-210 | Must | P0 FR-AUTH-005 | ADR-007 | backend/api/src/hooks/auth.ts | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
 | FR-AUTH-220 | Must | P0 FR-AUTH-006 | ADR-005 | supabase/config.toml | planned | not run |
 | FR-AUTH-230 | Must | P0 FR-AUTH-011 | — | apps/web/src/components/auth/signout-button.tsx | planned | not run |
@@ -40,30 +37,16 @@
 | FR-AUTH-330 | Must | code | — | apps/web/src/app/admin/layout.tsx | planned | not run |
 | FR-AUTH-340 | Must | P0 FR-AUTH-010 | 08-security §6 | supabase/migrations/20260716154420_rls_policies.sql | planned | not run |
 | FR-USER-110 | Must | P0 FR-USER-001 | 04-er §3.1 | supabase/migrations/20260716154417_init_schema.sql | planned | not run |
-| FR-USER-120 | Should | P0 FR-USER-002 | — | apps/web/src/components/public/profile-form.tsx | planned | not run |
-| FR-USER-130 | Must | P0 FR-USER-005 | 08-security §6.4 | supabase/migrations/20260716154420_rls_policies.sql | planned | not run |
-| FR-USER-140 | Should | roadmap Phase 4 | — | apps/web/src/app/profile/page.tsx | planned | not run |
-| FR-USER-210 | Could | P0 FR-USER-003 | — | — | planned | not run |
-| FR-USER-220 | Could | P0 FR-USER-004 | — | supabase/migrations/20260716154420_rls_policies.sql | planned | not run |
-| FR-USER-221 | Could | plan F-02 | — | — | planned | not run |
 | FR-INQ-110 | Must | P0 FR-INQ-001/003; v1.0 FR-01; M2 FR-01 | ADR-007 | backend/api/src/controllers/inquiry.controller.ts | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
 | FR-INQ-120 | Must | P0 FR-INQ-002 | — | packages/validation-schemas/src/inquiry.schema.ts | planned (inspection) | not run |
-| FR-INQ-130 | Must | v1.0 FR-02 | — | backend/api/src/hooks/auth.ts | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
 | FR-INQ-140 | Must | v1.0 FR-03 | D-10, ADR-012 | apps/web/src/lib/inquiry-form-schema.ts | backend/api/tests/inquiry-cart.integration.test.ts (API); web planned | partial |
 | FR-INQ-150 | Must | v1.0 FR-04 | — | apps/web/src/components/public/inquiry-form.tsx | planned | not run |
 | FR-INQ-160 | Must | P0 FR-INQ-007; v1.0 FR-05 | 08-security §4.3 | backend/api/src/controllers/inquiry.controller.ts | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
 | FR-INQ-170 | Must | code | — | apps/web/src/components/public/inquiry-form.tsx | planned | not run |
-| FR-INQ-180 | Could | code | — | apps/web/src/app/products/[slug]/inquiry/page.tsx | planned | not run |
-| FR-INQ-210 | Must | v1.0 FR-06 | — | apps/web/src/components/public/inquiry-history.tsx | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
 | FR-INQ-310 | Must | P0 FR-INQ-004; v1.0 FR-07 | — | backend/api/src/controllers/admin/inquiry.controller.ts | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
 | FR-INQ-320 | Should | P0 FR-INQ-006; v1.0 FR-08 | — | backend/api/src/repositories/supabase/inquiry.repository.ts | backend/api/tests/inquiry-cart.integration.test.ts (date filter planned) | partial |
 | FR-INQ-330 | Must | P0 FR-INQ-005; v1.0 FR-09 | — | backend/api/src/services/inquiry.service.ts | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
 | FR-INQ-340 | Could | project-goals G2 | — | — | planned | not run |
-| FR-WISH-110 | Won't | v1.0 FR-10; M2 FR-02 | D-12, D-13, D-14 | apps/web/src/app/wishlist/page.tsx | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
-| FR-WISH-120 | Won't | v1.0 FR-11 | D-14 (legacy) | backend/api/src/controllers/cart.controller.ts | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
-| FR-WISH-130 | Won't | v1.0 FR-12 | D-14 (legacy) | backend/api/src/repositories/supabase/cart.repository.ts | backend/api/tests/inquiry-cart.integration.test.ts | written, skipped without DB |
-| FR-WISH-140 | Won't | v1.0 FR-13 | D-14 (legacy) | apps/web/src/components/public/wishlist-grid.tsx | backend/api/tests/inquiry-cart.integration.test.ts (A/B planned) | partial |
-| FR-WISH-150 | Won't | v1.0 FR-14 | D-14 (legacy) | backend/api/src/controllers/cart.controller.ts | backend/api/tests/inquiry-cart.integration.test.ts (A/B planned) | partial |
 | FR-AUD-110 | Must | P0 FR-AUD-001 | D-13 | backend/api/src/services/product.service.ts | planned | not run |
 | FR-AUD-120 | Must | P0 FR-AUD-002 | 04-er §3.11 | supabase/migrations/20260716154417_init_schema.sql | planned (inspection) | not run |
 | FR-AUD-130 | Must | P0 FR-AUD-003 | 08-security §6.12 | supabase/migrations/20260716154420_rls_policies.sql, 20261030120000_explicit_table_grants.sql | planned (grant inspection done) | not run |
@@ -96,7 +79,6 @@
 | NFR-REL-130 | Should | P0 NFR-REL-006 | 09-deployment | — | planned | not run |
 | NFR-REL-210 | Must | P0 NFR-REL-003 | 06-api-spec Error | backend/api/src/app.ts, src/lib/db-errors.ts | backend/api/tests/api.integration.test.ts, db-errors.test.ts | passed (local, 2026-10-30) |
 | NFR-REL-220 | Must | P0 NFR-REL-004 | — | apps/web/src/app/products/[slug]/not-found.tsx | planned | not run |
-| NFR-REL-230 | Won't | P0 NFR-REL-005 | — | — | planned | not run |
 | NFR-REL-240 | Should | v1.0 NFR-05 | — | — | planned | not run |
 | FR-CAT-110 | Must | FR-CAT-001 | ADR-007 | `backend/api/src/services/category.service.ts` | `backend/api/tests/api.integration.test.ts` | test exists (skips without local DB) |
 | FR-CAT-120 | Must | FR-CAT-002 | ADR-007 | `backend/api/src/controllers/admin/category.controller.ts` | `api.integration.test.ts` | test exists |
@@ -133,9 +115,6 @@
 | FR-MEDIA-140 | Must | FR-MEDIA-005 | — | `media.controller.ts` | `api.integration.test.ts` | test exists |
 | FR-MEDIA-150 | Must | FR-MEDIA-006 | — | `media.controller.ts` | `api.integration.test.ts` | test exists |
 | FR-MEDIA-160 | Must | FR-MEDIA-009 | — | `media.service.ts` | planned | inspection pending |
-| FR-MEDIA-210 | Won't | FR-MEDIA-007 | D-07 | — | — | deferred |
-| FR-MEDIA-220 | Won't | FR-MEDIA-008/011 | D-07 | — | — | deferred |
-| FR-MEDIA-230 | Won't | FR-MEDIA-011 | ADR-001, D-07 | — | — | deferred |
 | FR-PUB-110 | Must | FR-PUB-001 | ADR-006 | `apps/web/src/app/products/(list)/page.tsx` | planned | planned |
 | FR-PUB-120 | Must | FR-PUB-002/008 | D-12 | `apps/web/src/components/public/category-chips.tsx` | planned | planned |
 | FR-PUB-130 | Must | FR-PUB-005 | D-12 | `category-chips.tsx` | planned | planned |
@@ -150,7 +129,6 @@
 | FR-PUB-210 | Must | FR-PUB-003/007 | ADR-006 | `apps/web/src/app/products/[slug]/page.tsx` | planned | planned |
 | FR-PUB-220 | Must | FR-PUB-004 | — | `product-gallery.tsx`, `product-tabs.tsx` | planned | planned |
 | FR-PUB-230 | Must | UC-G-004 | — | `apps/web/src/app/products/[slug]/not-found.tsx` | planned | planned |
-| FR-PUB-240 | Won't | FR-PUB-004/011 | D-07, D-09 | — | — | deferred |
 | FR-PUB-250 | Should | D-09 | D-09 | — | planned | planned |
 | FR-PUB-260 | Could | D-09 | D-09 | — | planned | planned |
 | FR-PUB-310 | Must | FR-PUB-006 | D-08 | `apps/web/src/app/page.tsx` (placeholder) | planned | planned |
@@ -158,7 +136,6 @@
 | FR-PUB-410 | Must | FR-PUB-009 | ADR-002, D-13 | `backend/api/src/controllers/settings.controller.ts` | planned | planned |
 | FR-PUB-420 | Must | FR-PUB-010, FR-SET-005 | ADR-002, D-13 | (no delivery/payment UI) | planned (inspection) | inspection pending |
 | FR-PUB-430 | Must | D-13 | D-13 | — | planned | planned |
-| FR-PUB-500 | Won't | FR-PUB-012 | — | — | — | deferred |
 | FR-PUB-610 | Could | D-12, D-13 | D-12, WF-MO-01 | — | planned (demonstration) | planned |
 | FR-PUB-620 | Should | D-12, D-13 | D-12 | — | planned | planned |
 | FR-ADM-110 | Must | FR-ADM-002 | — | `apps/web/src/app/admin/layout.tsx` | planned | planned |
@@ -170,7 +147,6 @@
 | FR-ADM-340 | Must | FR-ADM-004 | D-13 | `product-table.tsx` | planned | planned |
 | FR-ADM-350 | Should | D-09, D-13 | D-09, D-13 | — | planned | planned |
 | FR-ADM-400 | Must | FR-ADM-005 | — | `apps/web/src/components/admin/category-table.tsx` | planned | planned |
-| FR-ADM-500 | Won't | FR-ADM-007 | ADR-002 | — | — | deferred |
 | FR-ADM-510 | Should | D-13 | D-13 | — | planned | planned |
 | FR-ADM-520 | Should | D-13 | ADR-002, D-13 | — | planned (inspection) | planned |
 | FR-ADM-610 | Should | D-13 | D-13 | — | planned | planned |
@@ -183,7 +159,6 @@
 | FR-SET-110 | Must | FR-SET-001 | ADR-002, ADR-011 | `supabase/migrations/20260716154417_init_schema.sql` | planned (inspection) | inspection pending |
 | FR-SET-120 | Must | FR-SET-002 | ADR-002 | `supabase/migrations/20260716154422_seed_system_settings.sql` | planned | planned |
 | FR-SET-130 | Must | FR-SET-003 | ADR-005, D-13 | `supabase/migrations/20260716154420_rls_policies.sql` | planned | planned |
-| FR-SET-140 | Won't | FR-SET-006 | — | — | — | deferred |
 | FR-SET-150 | Must | D-13 | D-13, D-14 | — | planned | planned |
 | FR-SET-210 | Must | FR-SET-004, FR-ORD-008 | ADR-002, D-13 | (no order route) | planned | partial |
 | FR-SET-220 | Must | RLS review | ADR-002, ADR-005 | `rls_policies.sql`, `20261030120000_explicit_table_grants.sql` | backend/api/tests/rls.integration.test.ts | passed (local, 2026-10-30) |
@@ -201,7 +176,6 @@
 | FR-ORD-180 | Should | D-12, D-13 | ADR-002, D-13 | — | planned | planned |
 | FR-ORD-190 | Should | D-13 | D-13 | — | planned | planned |
 | FR-ORD-210 | Should | FR-ORD-005; D-13 | ADR-002, D-12, D-13 | `rls_policies.sql` | planned | planned |
-| FR-ORD-220 | Won't | FR-ORD-006 | ADR-002 | `init_schema.sql` | — | deferred |
 | FR-ORD-230 | Should | D-13 | D-13, D-14 (SMS gateway open; candidate verify.mn) | — | planned | planned |
 | FR-ORD-240 | Should | D-13 | D-13, D-14 | — | planned | planned |
 | FR-ORD-300 | Should | FR-ORD-007; D-13 | ADR-002, D-12, D-13 | `rls_policies.sql` | planned | partial |
@@ -215,7 +189,6 @@
 | FR-PWA-230 | Should | D-11 | D-11 | — | planned | planned |
 | FR-PWA-240 | Should | D-11 | D-11 | — | planned | planned |
 | FR-PWA-250 | Must | D-11, FR-INQ-170 | D-11 | — | planned | planned |
-| FR-PWA-310 | Won't | owner 2026-10-30 | — | — | — | deferred |
 | NFR-SEO-110 | Must | NFR-SEO-001 | ADR-006 | `apps/web/src/app/products/[slug]/page.tsx` | planned | planned |
 | NFR-SEO-120 | Must | NFR-SEO-002 | ADR-006 | `[slug]/page.tsx` | planned | planned |
 | NFR-SEO-130 | Must | NFR-SEO-003 | ADR-006 | `[slug]/page.tsx` | planned | planned |
@@ -245,15 +218,6 @@
 | FR-INTRO-330 | Must | v1.0 FR-15 gap | — | — | planned | not implemented |
 | FR-INTRO-340 | Must | NFR-PERF-005 | — | `intro-config.ts` `LOADING_MS` | planned | not executed |
 | FR-INTRO-350 | Could | FR-3D-006 | — | — | planned | not implemented |
-| FR-MOB-110 | Won't | FR-MOB-002 | ADR-004 | `apps/mobile/app/products/index.tsx` | planned | not executed |
-| FR-MOB-120 | Won't | FR-MOB-003 | ADR-004 | `apps/mobile/app/products/[slug].tsx` | planned | not executed |
-| FR-MOB-130 | Won't | FR-MOB-003/010 | D-07 | — | planned | deferred |
-| FR-MOB-310 | Won't | FR-3D-010 | ADR-004, D-08 | — | planned | not implemented |
-| FR-MOB-320 | Won't | FR-3D-011 | — | — | planned | not implemented |
-| FR-MOB-400 | Won't | FR-MOB-004 | — | — | planned | not implemented |
-| FR-MOB-510 | Won't | FR-MOB-005 | ADR-007 | `apps/mobile/lib/api.ts` | planned | not executed |
-| FR-MOB-520 | Won't | FR-MOB-006, NFR-REL-005 | — | `apps/mobile/app/products/index.tsx` | planned | not executed |
-| FR-MOB-530 | Won't | FR-MOB-007 | — | — | planned | not implemented |
 | NFR-PERF-110 | Must | F-08 | — | — | planned | not executed |
 | NFR-PERF-120 | Must | F-08 | — | — | planned | not executed |
 | NFR-PERF-130 | Must | F-08 | — | — | planned | not executed |
@@ -305,12 +269,8 @@
 | NFR-MAINT-440 | Should | F-12 | — | `apps/web/src/components/public` | planned | not implemented |
 | NFR-MAINT-450 | Must | G4 | — | `docs/requirements/traceability-v2.md` | planned (analysis) | not executed |
 | NFR-MAINT-460 | Should | D-12, D-13 | D-08, D-13 (amends v4 `--act`) | — | planned (inspection) | planned |
-| NFR-MAINT-610 | Won't | FR-MOB-008 | — | `apps/mobile/lib/auth-store.ts` | planned (inspection) | not executed |
-| NFR-MAINT-620 | Won't | FR-MOB-009 | — | `apps/mobile/lib/api.ts` | planned (inspection) | not executed |
 | NFR-COMP-100 | Must | NFR-COM-001 | — | — | planned | not checked |
 | NFR-COMP-200 | Must | NFR-COM-002 | D-08, D-13 | — | planned | not checked (production) |
-| NFR-COMP-310 | Won't | NFR-COM-003, FR-MOB-001 | ADR-004 | `apps/mobile/package.json` | planned | not checked |
-| NFR-COMP-320 | Won't | NFR-COM-004, FR-MOB-001 | ADR-004 | `apps/mobile/package.json` | planned | not checked |
 | NFR-COMP-410 | Must | NFR-COM-005 | ADR-003 | `backend/api/src` | planned | not checked |
 | NFR-COMP-420 | Must | NFR-COM-006 | — | `backend/api/src` | planned | not checked |
 | NFR-COMP-500 | Must | FR-3D-006 | — | `hero-intro.tsx:26` | planned | not executed |
@@ -319,4 +279,3 @@
 | NFR-PORT-120 | Should | ADR-011 | ADR-011 | — | planned | not checked |
 | NFR-PORT-130 | Must | NFR-MAIN-008 | — | `next.config.ts` | planned (inspection) | not checked |
 | NFR-PORT-140 | Must | 01-vision §8, G1 | ADR-006 | `.github/workflows/web-deploy.yml` | planned | not executed |
-| NFR-PORT-150 | Won't | ADR-010 | ADR-010 | `.github/workflows/mobile-build.yml` | planned (inspection) | not executed |
