@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # Traceability v2
 
 **Doc ID:** REQ-02 · **Хувилбар:** v2.8 draft · **Огноо:** 2026-12-07 · **Owner:** Тэнгис
