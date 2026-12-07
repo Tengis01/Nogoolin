@@ -10,7 +10,7 @@ next_review: 2027-01-31
 
 - **Audit Date:** 2026-12-07 | **Target Branch / Commit:** `main` (`5906bc1`)
 - **Audit Team:** Тэнгис — owner, баримт бичигч, аудитор (ганцаараа). Peer review болон шинэ хүний тест хийгдээгүй; үнэлгээ бүр owner review.
-- **Summary Counts:** RED: 5 (засварласан 4, PR #23 review хүлээж байна 1) | AMBER: 47 | GREEN: 3 | Coverage Gaps: 5
+- **Summary Counts:** RED: 5 (бүгд засварлагдсан) | AMBER: 47 | GREEN: 3 | Coverage Gaps: 5
 - **Эх:** ICSI438 Week 13 Agile Student Guide (Documentation Maintenance & Upkeep), §3 Phase 1, Template 1.
 
 ## 0. Хүрээ ба арга
@@ -116,11 +116,21 @@ Archive-ийн 27 AMBER-ийг нэг issue-д нэгтгэсэн ([#18](https:/
 | Root `README.md` | [#10](https://github.com/Tengis01/Nogoolin/issues/10) | [#20](https://github.com/Tengis01/Nogoolin/pull/20) | Merged (owner review) |
 | `project-goals.md` | [#12](https://github.com/Tengis01/Nogoolin/issues/12) | [#21](https://github.com/Tengis01/Nogoolin/pull/21) | Merged (owner review) |
 | `arc42-nogoolin.md` | [#11](https://github.com/Tengis01/Nogoolin/issues/11) | [#22](https://github.com/Tengis01/Nogoolin/pull/22) | Merged (owner review) |
-| `srs-v2.md`, `traceability-v2.md` | [#9](https://github.com/Tengis01/Nogoolin/issues/9) | [#23](https://github.com/Tengis01/Nogoolin/pull/23) | Draft, owner review хүлээж байна |
+| `srs-v2.md`, `traceability-v2.md` | [#9](https://github.com/Tengis01/Nogoolin/issues/9) | [#23](https://github.com/Tengis01/Nogoolin/pull/23) | Merged (owner review) |
 
 Front matter ба freshness шалгалт: [PR #25](https://github.com/Tengis01/Nogoolin/pull/25) (19 хуудас + `openapi.yaml`, `scripts/docs-freshness.mjs`, `.github/workflows/docs-freshness.yml`), SRS/traceability-ийнх PR #23-т.
 
 Clean clone (`git clone` + `pnpm install --frozen-lockfile`, main `91905ed`, PR #8-ийн дараа): install, type-check, lint, test (API 9; Supabase асаагүй), build, docs бүгд exit 0 ([#7](https://github.com/Tengis01/Nogoolin/issues/7) хаагдсан).
+
+### AMBER-ийн явц (2026-12-07)
+
+| AMBER | Issue | PR | Төлөв |
+| :--- | :--- | :--- | :--- |
+| Front matter, CODEOWNERS | [#13](https://github.com/Tengis01/Nogoolin/issues/13) | #24, #25 | Merged |
+| Register DOC-00 | [#14](https://github.com/Tengis01/Nogoolin/issues/14) | [#26](https://github.com/Tengis01/Nogoolin/pull/26) | Draft |
+| Archive 30 хуудас | [#18](https://github.com/Tengis01/Nogoolin/issues/18) | [#26](https://github.com/Tengis01/Nogoolin/pull/26) | Draft |
+| D-16 үгчлэл, ARC-07 диаграм | [#16](https://github.com/Tengis01/Nogoolin/issues/16) | [#27](https://github.com/Tengis01/Nogoolin/pull/27) | Draft |
+| API reference, user guide, coverage gap | #15, #17, #19 | — | Дараагийн sprint (D-16 кодын хасалт, DB орчны шийдвэрээс хамаарна) |
 
 ## 4. 5-Whys: хамгийн муу RED (SRS v2.7)
 
@@ -139,7 +149,7 @@ Clean clone (`git clone` + `pnpm install --frozen-lockfile`, main `91905ed`, PR 
 
 | Metric | Зорилт | Audit (2026-12-07) | PR #23–#25 merge-ийн дараа |
 | :--- | :--- | :--- | :--- |
-| Open Red Items | 0 | 5 | 0 (#9 нь PR #23-аар хаагдана) |
+| Open Red Items | 0 | 5 | 0 (#9–#12 хаагдсан) |
 | Cadence Coverage | ≥ 90% | 0 / 25 Active (0%) | 28 / 28 Active (100%) |
 
-Cadence Coverage-ийг `node scripts/docs-freshness.mjs` тоолно: front matter бүрэн, `next_review` өнгөрөөгүй Active хуудас / Active хуудас (Archive ба `cadence: frozen` тооцохгүй). Гурван PR-ийг локалд нэгтгэж ажиллуулахад 28/28, exit 0; `--strict` exit 0. Улаан demo: `--today=2027-01-01` → 12 хуудасны `next_review` хэтэрсэн, exit 1. GitHub workflow нь doc PR бүр болон долоо хоног бүр ажиллана.
+Cadence Coverage-ийг `node scripts/docs-freshness.mjs` тоолно: front matter бүрэн, `next_review` өнгөрөөгүй Active хуудас / Active хуудас (Archive ба `cadence: frozen` тооцохгүй). Гурван PR-ийг локалд нэгтгэж ажиллуулахад 28/28, exit 0; `--strict` exit 0. Улаан demo: `--today=2027-01-01` → 12 хуудасны `next_review` хэтэрсэн, exit 1. GitHub workflow нь doc PR бүр болон долоо хоног бүр ажиллана; PR #25 дээр анх ажиллаж success (run 47838294549).

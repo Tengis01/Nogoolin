@@ -53,5 +53,6 @@ US-5 нь PlantUML activity + swimlane хэлбэртэй; бүрэн BPMN 2.0 �
 
 | Огноо | Өөрчлөлт |
 |---|---|
+| 2026-12-07 | D-16 (Sem13 audit [#16](https://github.com/Tengis01/Nogoolin/issues/16)): US-1, US-2-оос Customer, OAuth provider; US-3-аас Customer, `optionalAuth`, `customer_id`-ийг хассан, SVG дахин үүсгэсэн. US-4 нь одоогийн DB schema-г (`cart_items`, `inquiries.customer_id`) харуулсан хэвээр; migration-аар хасагдахад шинэчилнэ. |
 | 2026-11-24 | M9: Sem10-ийн 5 эх, SVG, `render.sh`-ийг энэ хавтаст хуулж, canonical байршлыг ICSI438-аас энд шилжүүлсэн. |
 | 2026-10-30 | Sem10-ийн diagram suite-ийг canonical болгож, бусдыг frozen гэж тэмдэглэсэн. |

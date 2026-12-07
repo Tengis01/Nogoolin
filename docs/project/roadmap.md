@@ -92,7 +92,7 @@ PH0 ✅ → PH1 → PH2 → [PH3/PH4 үлдэгдэл + PH5] → PH6 → PH7 →
 ## PH3 — Core platform ✅ (үлдэгдэлтэй)
 
 - **Үйлчлэх G:** G1.
-- **Хийгдсэн:** monorepo, CI, Supabase local, auth (email, Google), RBAC, ангиллын CRUD, бүтээгдэхүүний жагсаалт/үүсгэх, зураг, жагсаалт/дэлгэрэнгүй хуудас, SEO (sitemap, robots), олон бичигтэй хайлт. [PROGRESS](../../agent-context/PROGRESS.md)-аас.
+- **Хийгдсэн:** monorepo, CI, Supabase local, admin нэвтрэлт (email), RBAC, ангиллын CRUD, бүтээгдэхүүний жагсаалт/үүсгэх, зураг, жагсаалт/дэлгэрэнгүй хуудас, SEO (sitemap, robots), олон бичигтэй хайлт. [PROGRESS](../../agent-context/PROGRESS.md)-аас.
 - **Үлдэгдэл:** admin бүтээгдэхүүн засах хуудас; JSON-LD escape засвар (тусдаа task); хэмжээ, жин, материалын талбар (FR-PROD-190, D-09) — migration, Zod, admin form. PH5-ийн контент оруулахаас өмнө дуусна. Cloud тохиргоо PH7-д.
 - **Гарах шалгуур:** FR-ADM болон FR-PROD-ийн Must шаардлагууд «implemented», тесттэй.
 - **Хуучин:** Phase 1, Phase 2.
@@ -100,9 +100,10 @@ PH0 ✅ → PH1 → PH2 → [PH3/PH4 үлдэгдэл + PH5] → PH6 → PH7 →
 ## PH4 — Engagement 🟡
 
 - **Үйлчлэх G:** G2.
-- **Хийгдсэн:** inquiry API болон web form, admin inbox, wishlist, profile, inquiry түүх (web).
+- **Хийгдсэн:** inquiry API болон web form, admin inbox.
+- **D-16 (2026-12-01):** кодонд үлдсэн customer нэвтрэлт, wishlist, profile, inquiry түүхийг хасна (хэрэглэгчийн бүртгэл байхгүй).
 - **Үлдэгдэл:** CI дээр integration тестүүд skip-гүй ажиллах (SRS v1.0 NFR-03 gap). Mobile inquiry G6 рүү шилжсэн.
-- **SMART:** PH5-ийн төгсгөл (2027-01-15) гэхэд FR-INQ болон FR-WISH-ийн Must шаардлагууд CI дээр skip-гүй тестээр баталгаажсан байна.
+- **SMART:** PH5-ийн төгсгөл (2027-01-15) гэхэд FR-INQ-ийн Must шаардлагууд CI дээр skip-гүй тестээр баталгаажсан байна.
 - **Хуучин:** Phase 4.
 
 ## PH5 — Experience & content
@@ -115,7 +116,7 @@ PH0 ✅ → PH1 → PH2 → [PH3/PH4 үлдэгдэл + PH5] → PH6 → PH7 →
   - нүүр хуудас placeholder-гүй.
 - **Ажлын дараалал (нэг дор хөрвүүлэхгүй):**
   1. **Token refactor:** одоогийн v4 token-уудыг (`apps/web/src/app/globals.css`) шатлал руу шилжүүлнэ. Шалгуур нь screenshot-ын ялгаа 0px.
-  2. **C brand mapping** хуудас хуудсаар: интро → нүүр → жагсаалт → дэлгэрэнгүй → inquiry → auth/profile → admin. Хуудас бүрт screenshot, a11y, perf шалгалт.
+  2. **C brand mapping** хуудас хуудсаар: интро → нүүр → жагсаалт → дэлгэрэнгүй → inquiry → admin нэвтрэлт → admin. Хуудас бүрт screenshot, a11y, perf шалгалт.
   3. Click-intro (4 алхам) нь production R3F дээр. D-04-ийг бодит GLB дээр тааруулна.
   4. Бодит фото, контент оруулах. Зураг авалт нь [D-09 стандарт](../../agent-context/ASSET_SPECS.md#3-product-photography-standard-d-09)-аар: Tier A (нарийн хийцтэй) 4–5 зураг, Tier B (энгийн) 2 зураг. Хэмжээ, жинг талбарт оруулна. Дэлгэрэнгүй хуудсанд FR-PUB-250 (хэмжээний мөр), боломжтой бол FR-PUB-260 (хэмжээний шугамын overlay).
   5. **PWA (D-11, G7):** `app/manifest.ts` ба C brand-ийн icon (FR-PWA-110/120), production-only service worker (FR-PWA-210, NFR-SEC-260), `/offline` (FR-PWA-220), үзсэн каталогийн cache (FR-PWA-230/240), offline inquiry мессеж (FR-PWA-250), «Апп суулгах» товч (FR-PWA-130). C хуудсууд, бодит icon бэлэн болсны дараа; cache-ийн хил тестгүйгээр merge хийхгүй.
