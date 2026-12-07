@@ -10,7 +10,7 @@ next_review: 2027-01-31
 
 - **Audit Date:** 2026-12-07 | **Target Branch / Commit:** `main` (`5906bc1`)
 - **Audit Team:** Тэнгис — owner, баримт бичигч, аудитор (ганцаараа). Peer review болон шинэ хүний тест хийгдээгүй; үнэлгээ бүр owner review.
-- **Summary Counts:** RED: 5 | AMBER: 47 | GREEN: 3 | Coverage Gaps: 5
+- **Summary Counts:** RED: 5 (засварласан 4, PR #23 review хүлээж байна 1) | AMBER: 47 | GREEN: 3 | Coverage Gaps: 5
 - **Эх:** ICSI438 Week 13 Agile Student Guide (Documentation Maintenance & Upkeep), §3 Phase 1, Template 1.
 
 ## 0. Хүрээ ба арга
@@ -109,8 +109,35 @@ Archive-ийн 27 AMBER-ийг нэг issue-д нэгтгэсэн ([#18](https:/
 
 Бусад нь хамрагдсан: admin биш 11 route (`public-api.md`), inquiry/product/media admin урсгал (user-guide), validation schemas, диаграм (ARC-07), архитектур (ARC-01/02).
 
-## 3. Дараагийн хэсэг (энэ draft-д ороогүй)
+## 3. RED засварын төлөв (2026-12-07)
 
-- Fix PR-ийн холбоос. Issue: RED [#9](https://github.com/Tengis01/Nogoolin/issues/9)–[#12](https://github.com/Tengis01/Nogoolin/issues/12), AMBER [#13](https://github.com/Tengis01/Nogoolin/issues/13)–[#19](https://github.com/Tengis01/Nogoolin/issues/19) (front matter/CODEOWNERS [#13](https://github.com/Tengis01/Nogoolin/issues/13)).
-- 5-Whys (хамгийн муу RED) ба хоёр freshness metric (санал: Open Red Items = 0, Cadence Coverage ≥ 90%).
-- CI-ийн stale `next_review` шалгалт.
+| RED | Issue | PR | Төлөв |
+| :--- | :--- | :--- | :--- |
+| Root `README.md` | [#10](https://github.com/Tengis01/Nogoolin/issues/10) | [#20](https://github.com/Tengis01/Nogoolin/pull/20) | Merged (owner review) |
+| `project-goals.md` | [#12](https://github.com/Tengis01/Nogoolin/issues/12) | [#21](https://github.com/Tengis01/Nogoolin/pull/21) | Merged (owner review) |
+| `arc42-nogoolin.md` | [#11](https://github.com/Tengis01/Nogoolin/issues/11) | [#22](https://github.com/Tengis01/Nogoolin/pull/22) | Merged (owner review) |
+| `srs-v2.md`, `traceability-v2.md` | [#9](https://github.com/Tengis01/Nogoolin/issues/9) | [#23](https://github.com/Tengis01/Nogoolin/pull/23) | Draft, owner review хүлээж байна |
+
+Clean clone (`git clone` + `pnpm install --frozen-lockfile`, main `91905ed`, PR #8-ийн дараа): install, type-check, lint, test (API 9; Supabase асаагүй), build, docs бүгд exit 0 ([#7](https://github.com/Tengis01/Nogoolin/issues/7) хаагдсан).
+
+## 4. 5-Whys: хамгийн муу RED (SRS v2.7)
+
+Асуудал: шаардлагын үндсэн эх (SRS v2.7) нь owner D-16-аар хассан customer нэвтрэлт, OAuth, wishlist-ийг хүчинтэй шаардлага гэж харуулсаар байсан.
+
+1. **Яагаад SRS буруу байсан бэ?** D-16 (хэрэглэгчийн бүртгэл байхгүй) гарсны дараа SRS шинэчлэгдээгүй.
+2. **Яагаад шинэчлэгдээгүй вэ?** D-16-ийг PR #5-аар DECISIONS.md ба AGENTS.md-д бичсэн; нөлөөлөх баримтыг TASKS.md-д «дараа хийх» гэж үлдээсэн.
+3. **Яагаад тэр PR-д баримт хамт ороогүй вэ?** PR-ийн DoD нь шийдвэр эсвэл код өөрчлөгдөхөд холбогдох баримтыг ижил PR-д шинэчлэхийг шаарддаггүй байсан.
+4. **Яагаад хуучирсныг хэн ч анзаараагүй вэ?** Хуудас бүрт owner, `next_review` огноо байгаагүй; CI зөвхөн Vale ба холбоос шалгадаг, огноо шалгадаггүй.
+5. **Яагаад тийм байсан бэ?** Баримтын шинэлэг байдал хэмжигдэхүйц биш байсан: freshness metric, stale-date шалгалт, CODEOWNERS байгаагүй.
+
+**Процессын шалтгаан:** шийдвэр ба код баримтгүйгээр merge хийгдэж болдог, хуучирсныг илрүүлэх дохио байхгүй. Хувь хүний алдаа биш.
+**Арга хэмжээ:** [review-guidelines](review-guidelines.md) §4 DoD (код + баримт нэг PR-д), front matter ба CODEOWNERS ([#13](https://github.com/Tengis01/Nogoolin/issues/13)), CI-ийн stale-date шалгалт (дараагийн sprint).
+
+## 5. Freshness metric
+
+| Metric | Зорилт | Audit (2026-12-07) | Одоо (2026-12-07, RED засварын дараа) |
+| :--- | :--- | :--- | :--- |
+| Open Red Items | 0 | 5 | 1 (#9, PR #23 merge хүлээж байна) |
+| Cadence Coverage | ≥ 90% | 0 / 25 Active (0%) | 3 / 25 Active (12%): README, project-goals, arc42 |
+
+Cadence Coverage-ийг front matter-тэй, `next_review` өнгөрөөгүй Active хуудсаар тоолсон. Зорилтод хүрэх нь [#13](https://github.com/Tengis01/Nogoolin/issues/13)-аас хамаарна. CI-ийн stale-date шалгалт хараахан хийгдээгүй.
