@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Traceability Matrix
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [traceability v2](traceability-v2.md).
 
 **Nogoolin · M2 / US-2.3 · v0.2 · 2026-09-21**
 

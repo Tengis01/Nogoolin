@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Architecture Traceability — M4 v0.1 draft
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [traceability v2](../requirements/traceability-v2.md).
 
 Энэ хүснэгт нь [Seminar 3-ын 20 мөртэй traceability matrix](../requirements/traceability-matrix-v1.0.md)-ийн ID-г өөрчлөлгүй архитектурын element, arc42 section, C4 view болон ADR-тай холбоно. Энэ нь verification execution-ийн шинэ нотолгоо биш.
 

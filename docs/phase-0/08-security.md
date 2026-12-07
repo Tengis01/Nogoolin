@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Security Design Document
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [SRS v2](../requirements/srs-v2.md).
 
 **Document:** `docs/phase-0/08-security.md`  
 **Project:** Nogoolin — Premium Religious Product Catalog Platform  

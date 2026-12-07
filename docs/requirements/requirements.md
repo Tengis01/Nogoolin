@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Таван шалгаж болох шаардлага
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [SRS v2](srs-v2.md).
 
 **Nogoolin · M2 / US-2.2 · Тэнгис · 2026-09-15 · v0.1 / draft**
 

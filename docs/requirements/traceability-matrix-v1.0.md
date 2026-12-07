@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Traceability Matrix — SRS v1.0 draft
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [traceability v2](traceability-v2.md).
 
 **Nogoolin · ICSI438 M3 · Тэнгис · 2026-09-22**
 

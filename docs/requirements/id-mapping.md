@@ -1,3 +1,8 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Хуучин → шинэ ID mapping
 
 **Doc ID:** REQ-03 · **Хувилбар:** v2.0 draft · **Огноо:** 2026-10-18 · **Owner:** Тэнгис

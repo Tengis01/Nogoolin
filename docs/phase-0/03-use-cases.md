@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Use Case Specification
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [SRS v2](../requirements/srs-v2.md).
 
 **Document:** `docs/phase-0/03-use-cases.md`  
 **Project:** Nogoolin — Premium Religious Product Catalog Platform  

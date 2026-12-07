@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Кодын аудит: SRS v2 харьцуулалт, чанар, архитектур
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [audit report](../audit-report.md).
 
 **Doc ID:** QA-05 · **Хувилбар:** v1.2 draft · **Огноо:** 2026-10-30 (v1.1: 2026-10-30, v1.0: 2026-10-27) · **Төлөв:** draft, owner review хийгдээгүй · **Хамрах хүрээ:** `main` (`17bf71b`) дээрх `backend/api`, `apps/web`, `apps/mobile`, `packages/*`, `supabase/`, `.github/workflows`
 

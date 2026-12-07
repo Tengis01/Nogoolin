@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # SRS Scope Charter
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [SRS v2](srs-v2.md).
 
 **Nogoolin · ICSI438 / M2 / UE-2 · Тэнгис · 2026-09-21 · v0.2, review draft**
 
