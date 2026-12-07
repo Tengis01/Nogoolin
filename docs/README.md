@@ -7,7 +7,7 @@ next_review: 2027-01-31
 
 # Nogoolin documentation — Document Register
 
-**Doc ID:** DOC-00 · **Хувилбар:** v1.14 draft · **Огноо:** 2026-12-07 · **Owner:** Тэнгис
+**Doc ID:** DOC-00 · **Хувилбар:** v1.15 draft · **Огноо:** 2026-12-07 · **Owner:** Тэнгис
 
 Энэ бол төслийн бүх **албан ёсны баримтын** нэгдсэн бүртгэл. Хичээлийн (ICSI438) хувилбар бүр нь [icsi438-nogoolin](https://gitlab.com/Tengis01/icsi438-nogoolin) repo-д `semN_merged.pdf` хэлбэрээр хэвээр үлдэнэ. Харин төслийн хүчинтэй хувилбар нь **зөвхөн энд** бүртгэгдэнэ.
 
@@ -15,6 +15,7 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Өөрчлөлт |
 |---|---|---|
+| v1.15 | 2026-12-07 | OPS-03 CI workflow-ийн лавлах нэмсэн; `packages/shared-types` README ([#19](https://github.com/Tengis01/Nogoolin/issues/19)). |
 | v1.14 | 2026-12-07 | Sem13 audit ([#14](https://github.com/Tengis01/Nogoolin/issues/14), [#18](https://github.com/Tengis01/Nogoolin/issues/18)): «legacy»-г «archived» болгож, owner-ийн Active/Archive ангиллыг тусгасан (RES-01/02, REQ-03, ARC-03, QA-05 → archived); DOC-01 review-guidelines, DOC-02 glossary, QA-06 audit report, QA-07 docs freshness нэмсэн; API-02, DEV-02, QA-04-ийн зөрчилтэй «planned» мөрүүдийг засав; «өмнө нь» бичвэрийг хассан (D-17). Archive 30 хуудас `status: archived` front matter ба одоогийн эх руу холбоостой. |
 | v1.13 | 2026-11-24 | M9 docs-as-code (ICSI438 Sem12): `user-guide/` (Sem7 Diátaxis-аас Markdown), `api/openapi.yaml` + `api/public-api.md`, Sem10 диаграмын эхийг `diagrams/`-д canonical болгосон. TypeDoc site (`typedoc.json`, `pnpm run docs`), Vale (`.vale.ini`), lychee (`lychee.toml`). QA-04, DEV-02, API-02 planned → draft. [Docs CI](#docs-ci) хэсэг нэмсэн. |
 | v1.12 | 2026-11-17 | «Хичээлийн ажил»-ын Sem9 мөр: ADR-012 Proposed → Accepted (A), D-10, `8efd908`. ICSI438 семинаруудыг `56b7c4e`-тэй нийцүүлсэн: Sem2 v0.3, Sem3 v2.0, Sem4 v0.3, Sem5 v0.3, Sem7 v0.3, Sem9 v0.2, Sem10 v1.1. |
@@ -151,6 +152,7 @@ next_review: 2027-01-31
 |---|---|---|---|---|---|---|---|
 | OPS-01 | Deployment design | Operations | Хөгжүүлэгч | — | archived | — | [phase-0/09-deployment.md](phase-0/09-deployment.md) |
 | OPS-02 | Runbook (deploy, rollback, нууц утгын дүрэм) | Operations | Operator | — | planned (PH7) | W11 | `operations/runbook.md` |
+| OPS-03 | CI workflow-ийн лавлах | Operations | Хөгжүүлэгч, operator | v0.1 | draft | Sem13 | [operations/ci-workflows.md](operations/ci-workflows.md) |
 
 ### Лавлах эх (хичээлийн гаралт биш)
 
