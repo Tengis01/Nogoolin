@@ -16,4 +16,4 @@ next_review: 2026-12-21
 
 `openapi.yaml`, `public-api.md`-ийг 2026-11-24-нд M9-ийн хүрээнд ICSI438-аас ([`c83be9e`](https://gitlab.com/Tengis01/icsi438-nogoolin/-/tree/c83be9e)) хуулсан.
 
-W5-д `/cart`, `/inquiries/mine`, inquiry `customer_id`, admin filter-ийг [бодит controller](../../backend/api/src/controllers/inquiry.controller.ts), [cart controller](../../backend/api/src/controllers/cart.controller.ts), shared schemas-тай нийцүүлнэ. [SDD §5](../architecture/sdd-template.md#5-интерфэйс-ба-ажиллах-урсгал)-д зөрүү бий. Энэ нь төлөвлөгөө; contract-ийг шинэчилсэн гэж үзэхгүй.
+Кодонд үлдсэн `/cart`, `/inquiries/mine` route ба inquiry-ийн `customer_id` нь D-16-аар хасагдана; хасах PR нь `public-api.md`, `openapi.yaml`-ийг хамт шинэчилнэ ([#15](https://github.com/Tengis01/Nogoolin/issues/15)). Admin-ийн 12 route reference-гүй (API-02-ыг өргөтгөнө). [SDD §5](../architecture/sdd-template.md#5-интерфэйс-ба-ажиллах-урсгал)-д зөрүү бий. Энэ нь төлөвлөгөө; contract-ийг шинэчилсэн гэж үзэхгүй.
