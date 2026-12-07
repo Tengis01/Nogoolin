@@ -10,6 +10,35 @@
 
 *(empty)*
 
+## Next — D-16/D-17 follow-ups: no customer accounts, current-state docs (added 2026-11-25)
+
+Owner decision D-16 (2026-11-25): customers never sign up or log in; ordering, «Асуулт асуух» and order
+lookup use name + phone + SMS code; login is admin-only. Amends D-14 (8). D-17 (same day): current docs show only
+the current state, history lives in Git (AGENTS.md updated). Nothing below is done yet.
+Code/API changes need the owner's go (and an OpenSpec change, per AGENTS.md); docs can go first.
+
+1. **SRS v2.8** (`docs/requirements/srs-v2.md`), MINOR, changelog row (write it under D-17, item 4):
+   - FR-AUTH-110 (email + password) → admin only. FR-AUTH-120 Google, 130 Facebook, 160 provider linking → remove.
+     FR-AUTH-140 PKCE: keep only if an OAuth path remains for admins. FR-AUTH-150: split customer sign-up
+     (remove) from admin password reset (keep). Check FR-AUTH-340 (profile row) and FR-USER-110 still serve admin roles.
+   - FR-USER-100, 120, 130, 140 («Миний булан») → remove, or rewrite as admin-only where needed.
+   - FR-INQ-130 (link logged-in customer), FR-INQ-200/210 (own inquiry history, `GET /inquiries/mine`) → remove.
+   - FR-WISH-100…150 → remove (D-16); one line in the out-of-scope list.
+   - NFR-SEC-252 (login limits), NFR-SEC-300: scope to admin login. §1.2/§1.4 scope tables, glossary
+     («Wishlist»), §7 priority counts, §8 open questions, `traceability-v2.md`.
+2. **Other canonical docs:** `docs/api/public-api.md` and `openapi.yaml` (`/inquiries/mine`, `/cart`, `customer_id`),
+   `docs/api/README.md`, `docs/architecture/arc42-nogoolin.md`, `docs/diagrams/sequence-inquiry.mmd` and
+   `data-model.mmd` (customer link; re-render SVG), `docs/README.md` register.
+3. **Code (owner will remove soon; OpenSpec per AGENTS.md):** remove the customer entry points: `SaveButton` on
+   product card and detail page, `nav-account` login link, `/signup`, `/profile`, `/wishlist`, customer OAuth buttons
+   on `/login` (admin login stays). API `/cart*`, `/inquiries/mine`, inquiry `customer_id` linking. Supabase auth
+   provider config. Tests that cover these routes. This replaces D-14's «do not delete code».
+4. **Docs cleanup under D-17 (decided 2026-11-25):** tag `srs-v2.7` (and the current state of other versioned docs)
+   first, then rewrite the current docs in place: drop all «Өмнөх (vX)» lines and Won't/legacy requirements
+   (FR-WISH, customer FR-AUTH/FR-USER/FR-INQ) from SRS v2.8 and traceability; same for `project-goals.md`, arc42 and
+   the API docs. Changelog rows stay short. No «legacy» notes for the removed endpoints: they are removed in 3.
+5. **ICSI438:** after 1–2 merge, repin `product/`; Sem3/5/7/10 are course snapshots and are not rewritten.
+
 ## Done — ICSI438 Sem12 / M9 docs-as-code (2026-11-24)
 
 PR #2 (`docs/m9-docs-as-code`): `docs/user-guide/` (Sem7 → Markdown), `docs/api/openapi.yaml` + `public-api.md`,
@@ -18,6 +47,8 @@ Vale (`.vale.ini`), lychee (`lychee.toml`); register v1.13. Pipeline runs in ICS
 Local checks 2026-11-24: build/lint/type-check/test 0; docs 0 warnings; Vale 0; lychee 0 broken (2854 links).
 Draft PR #3 (stacked): local-Qwen draft for `0cb8a6b` (BadRequest/ServerError), log `ICSI438/sem12/ai-log.md`.
 Next: owner reviews #3 and merges #2/#3; then repin `product/` to the merge commit and tag `docs-m9-v1.0`.
+**2026-11-25:** owner reviewed #3 and merged #3 → #2 → #1 (`4c2e9c0`); tag `docs-m9-v1.0` on `4c2e9c0`.
+ICSI438 MR !3 merged (Pages `/sem12/` live); repin to `4c2e9c0` in ICSI438 MR !4.
 
 ## Done — ICSI438 Sem11 redone on local Qwen (2026-11-18)
 

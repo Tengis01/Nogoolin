@@ -128,18 +128,25 @@ Report unavailable checks explicitly.
 
 ## Maintain knowledge once
 
-- **Version and keep history; never erase the previous version.** The owner
-  wants every improvement to leave a visible trace, never a rewrite that
-  pretends the earlier version did not exist (git history alone is not
-  enough). When a versioned doc (Doc ID + `Хувилбар`) changes in substance:
+- **Current docs show only the current state; history lives in Git (D-17).**
+  A reader of a document must see only what is valid now. When a versioned doc
+  (Doc ID + `Хувилбар`) changes in substance:
   - bump its version: MINOR for added or amended content, MAJOR for a
     restructure, none for typo-level fixes;
-  - add a row to its change-history table (`Өөрчлөлтийн түүх` / Changelog),
-    creating the table if missing;
-  - for a changed requirement, decision or contract, keep the old wording in
-    an `Өмнөх (vX)` / "Previous" line next to the new one;
-  - mark superseded items `legacy` or "Resolved/Amended by …" instead of
-    deleting them, and update the version in [docs/README.md](docs/README.md).
+  - add one short row to its change-history table (`Өөрчлөлтийн түүх` /
+    Changelog): version, date, a one-line summary and the source decision;
+  - rewrite the changed requirement, decision reference or contract in place.
+    Do not keep the old wording next to it: no `Өмнөх (vX)` / "Previous" lines,
+    no struck-out text, no "Resolved/Amended by …" notes;
+  - remove requirements that are dropped (Won't, legacy, superseded) from the
+    current doc instead of marking them. If the scope needs it, name them in one
+    line of the out-of-scope list, without the full requirement text;
+  - the previous version stays readable in Git: commit each change separately
+    with a clear message, and tag the repo (for example `srs-v2.7`) before a
+    MAJOR change or a large cleanup. Update the version in
+    [docs/README.md](docs/README.md).
+  The decisions log (DECISIONS.md), TASKS.md and ERRORS.md are history by design
+  and stay append-only.
 
 - Append a concise dated result and next step to TASKS.md after each task;
   record actual errors with cause/fix in ERRORS.md. These are historical logs.
