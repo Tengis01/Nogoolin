@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: sprint
+last_reviewed: 2026-12-07
+next_review: 2026-12-21
+---
+
 # API documentation
 
 | Баримт | Агуулга | Төлөв |

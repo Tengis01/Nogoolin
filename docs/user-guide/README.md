@@ -1,6 +1,10 @@
 ---
 title: "Хэрэглэгчийн гарын авлага"
 type: index
+owner: "@Tengis01"
+cadence: sprint
+last_reviewed: 2026-12-07
+next_review: 2026-12-21
 ---
 
 Эх: ICSI438 Sem7-ийн Diátaxis site ([`c83be9e`](https://gitlab.com/Tengis01/icsi438-nogoolin/-/tree/c83be9e/sem7/docs)).

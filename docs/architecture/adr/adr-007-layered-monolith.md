@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # ADR-007 — Layered Monolith-ийг microservices-ээс сонгох
 
 - **Status:** Accepted

@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # Architecture workspace — Nogoolin
 
 [arc42 architecture](arc42-nogoolin.md) · [20-row architecture traceability](architecture-traceability.md) · [Seminar 4 package](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blob/main/sem4/README.md)

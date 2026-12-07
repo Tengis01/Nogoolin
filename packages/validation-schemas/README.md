@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: sprint
+last_reviewed: 2026-12-07
+next_review: 2026-12-21
+---
+
 # @nogoolin/validation-schemas
 
 Web, API, mobile гурвын хуваалцдаг Zod validation schema-ийн package (`package.json`: «single source of truth»). Client тал дээрх шалгалт нь зөвхөн UX-д зориулагдсан; API нь client шалгасан эсэхээс үл хамааран хүсэлт бүрийг дахин шалгана (`src/index.ts`, docs/phase-0/08 §7.1).

@@ -2,6 +2,10 @@ openapi: 3.0.3
 info:
   title: Nogoolin inquiry and catalog API — Seminar 5 slice
   version: 0.1.0
+  x-doc-owner: "@Tengis01"
+  x-doc-cadence: sprint
+  x-doc-last-reviewed: "2026-12-07"
+  x-doc-next-review: "2026-12-21"
   description: >-
     Five implemented operations selected from the Nogoolin API for ICSI438.
     Examples illustrate the contract and are not captured server responses.

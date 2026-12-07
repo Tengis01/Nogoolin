@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # SDD загвар - Nogoolin
 
 **M2 · Тэнгис · 2026-09-21 · v0.2 · Бөглөх загвар**
