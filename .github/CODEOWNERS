@@ -1,0 +1,8 @@
+# Sem13: every docs path has a named owner (solo project: owner reviews all).
+*                 @Tengis01
+/docs/            @Tengis01
+/docs/requirements/ @Tengis01
+/docs/architecture/ @Tengis01
+/docs/api/        @Tengis01
+/docs/user-guide/ @Tengis01
+/README.md        @Tengis01
