@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Project Vision
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [төслийн зорилго](../project/project-goals.md).
 
 **Document:** `docs/phase-0/01-vision.md`  
 **Project:** Nogoolin — Premium Religious Product Catalog Platform  

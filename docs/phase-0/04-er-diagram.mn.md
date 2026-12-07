@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Entity-Relationship Диаграм
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [диаграмын эх (ARC-07)](../diagrams/README.md).
 
 **Баримт бичиг:** `docs/phase-0/04-er-diagram.mn.md`  
 **Төсөл:** Ногоолин — Шашны Бүтээгдэхүүний Каталог Платформ  

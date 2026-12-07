@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Premium Religious Product Catalog Platform — Master Plan
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [төслийн зорилго](project/project-goals.md).
 
 > This document explains the full project vision, confirmed technical decisions, architecture, development process, and roadmap.  
 > It is written so that another AI agent, developer, or technical assistant can immediately understand what the project is about and continue helping with planning, documentation, design, or implementation.

@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Nogoolin Software Requirements Specification
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [SRS v2](srs-v2.md).
 
 **ICSI438 · Seminar 3 / M3 · Тэнгис · v1.0 draft · 2026-09-22**
 

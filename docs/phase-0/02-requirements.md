@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Software Requirements Specification
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [SRS v2](../requirements/srs-v2.md).
 
 **Document:** `docs/phase-0/02-requirements.md`  
 **Project:** Nogoolin — Premium Religious Product Catalog Platform  

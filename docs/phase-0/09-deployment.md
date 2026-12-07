@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Deployment Guide
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [root README (setup)](../../README.md).
 
 **Document:** `docs/phase-0/09-deployment.md`  
 **Project:** Nogoolin — Premium Religious Product Catalog Platform  

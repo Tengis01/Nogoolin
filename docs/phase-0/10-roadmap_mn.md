@@ -1,3 +1,8 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Хөгжүүлэлтийн Замын Зураг (Development Roadmap)
 
 > **Legacy (2026-10-18).** Superseded by [Roadmap v2](../project/roadmap.md) (PH0–PH8). Kept as source material; phase numbers here are the old scheme.

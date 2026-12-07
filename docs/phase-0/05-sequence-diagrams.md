@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Sequence Diagrams
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [диаграмын эх (ARC-07)](../diagrams/README.md).
 
 **Document:** `docs/phase-0/05-sequence-diagrams.md`  
 **Project:** Nogoolin — Premium Religious Product Catalog Platform  

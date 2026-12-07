@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Entity-Relationship Diagram
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [диаграмын эх (ARC-07)](../diagrams/README.md).
 
 **Document:** `docs/phase-0/04-er-diagram.md`  
 **Project:** Nogoolin — Premium Religious Product Catalog Platform  

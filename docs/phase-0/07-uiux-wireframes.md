@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # 07 — UI/UX Wireframes & Design Specification
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [SRS v2](../requirements/srs-v2.md).
 
 | Field | Value |
 |---|---|

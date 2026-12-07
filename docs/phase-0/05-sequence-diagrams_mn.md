@@ -1,4 +1,11 @@
+---
+status: archived
+cadence: frozen
+---
+
 # Дараалал (Sequence) Диаграмууд
+
+> **Archived (frozen).** Энэ баримт түүхэн эх бөгөөд шинэчлэгдэхгүй. Одоогийн эх: [диаграмын эх (ARC-07)](../diagrams/README.md).
 
 **Баримт бичиг:** `docs/phase-0/05-sequence-diagrams_mn.md`  
 **Төсөл:** Ногоолин — Шашны Бүтээгдэхүүний Каталог Платформ  
