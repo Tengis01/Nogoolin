@@ -2,6 +2,10 @@
 title: "Public REST API Reference"
 type: reference
 status: planned
+owner: "@Tengis01"
+cadence: sprint
+last_reviewed: 2026-12-07
+next_review: 2026-12-21
 ---
 
 > **Зорилтот contract.** Nogoolin-д одоогоор эхнээс нь дуустал ажилладаг урсгал байхгүй.

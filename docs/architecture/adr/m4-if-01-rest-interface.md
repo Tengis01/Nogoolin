@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # M4-IF-01 — REST interface ба shared validation contract
 
 - **Status:** Accepted — existing implementation documented

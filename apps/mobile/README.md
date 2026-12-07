@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # apps/mobile — FROZEN (D-11)
 
 Native mobile (React Native + Expo) is deferred by **D-11 (2026-10-30)**. This

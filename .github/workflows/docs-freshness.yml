@@ -1,0 +1,26 @@
+# Docs freshness gate (ICSI438 Sem13): fails when an Active page's next_review
+# has passed. Runs on doc PRs and weekly, so stale pages show up without a code change.
+name: Docs Freshness
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - "docs/api/openapi.yaml"
+      - "scripts/docs-freshness.mjs"
+      - ".github/workflows/docs-freshness.yml"
+  schedule:
+    - cron: "0 1 * * 1" # Monday 09:00 Ulaanbaatar
+  workflow_dispatch:
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check next_review dates
+        run: node scripts/docs-freshness.mjs

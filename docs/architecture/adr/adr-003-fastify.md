@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # ADR-003 — Fastify-г API framework болгон сонгох
 
 - **Status:** Accepted

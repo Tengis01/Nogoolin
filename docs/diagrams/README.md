@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # Diagram sources
 
 ## Canonical: M8 diagram suite (ARC-07)

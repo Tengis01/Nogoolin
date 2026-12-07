@@ -1,3 +1,10 @@
+---
+owner: "@Tengis01"
+cadence: release
+last_reviewed: 2026-12-07
+next_review: 2027-01-31
+---
+
 # Roadmap v2
 
 **Doc ID:** PRJ-02 · **Төрөл:** Process · **Уншигч:** owner/хөгжүүлэгч, хичээлийн багш · **Хувилбар:** v0.3 draft · **Огноо:** 2026-10-30 (v0.2: 2026-10-27, v0.1: 2026-10-18) · **Owner:** Тэнгис
