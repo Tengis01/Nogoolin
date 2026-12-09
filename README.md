@@ -1,4 +1,5 @@
 ---
+lang: en
 title: Nogoolin — overview and local setup
 owner: "@Tengis01"
 cadence: sprint
@@ -7,6 +8,8 @@ next_review: 2026-12-21
 ---
 
 # Nogoolin
+
+**Language:** English · [Монгол](docs/mn/README.md)
 
 Premium religious product catalog platform for the Mongolian market —
 public web catalog, admin panel and REST API. Customers browse and send
