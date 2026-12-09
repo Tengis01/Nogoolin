@@ -19,8 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # translation sync check reads the history of source files
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Check next_review dates
+      - name: Check next_review dates and translation sync
         run: node scripts/docs-freshness.mjs
