@@ -1,0 +1,57 @@
+# EN/MN user documentation site (ICSI438 Sem14). Only docs/en and docs/mn are built;
+# the rest of docs/ (SRS, ADR, register) stays on GitHub and in the TypeDoc site.
+site_name: Nogoolin docs
+site_url: https://icsi438-nogoolin-442a5f.gitlab.io/docs/
+repo_url: https://github.com/Tengis01/Nogoolin
+docs_dir: docs
+site_dir: site-docs
+exclude_docs: |
+  /*
+  !/en/
+  !/mn/
+hooks:
+  - scripts/mkdocs_hooks.py # drop the GitHub language line; send links outside en/ and mn/ to GitHub
+validation:
+  links:
+    not_found: warn
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - search.suggest
+plugins:
+  - search
+  - i18n:
+      docs_structure: folder
+      fallback_to_default: true
+      reconfigure_material: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+          build: true
+        - locale: mn
+          name: Монгол
+          build: true
+          nav_translations:
+            Tutorial: Tutorial
+            How-to guides: Заавар
+            Reference: Лавлах
+            Glossary: Нэр томьёо
+            Translation status: Орчуулгын төлөв
+nav:
+  - Home: index.md
+  - Tutorial:
+      - tutorials/first-inquiry.md
+  - How-to guides:
+      - how-to/publish-product.md
+      - how-to/handle-inquiry.md
+      - how-to/add-product-images.md
+  - Reference:
+      - reference/public-api.md
+  - Glossary: glossary.md
+  - Translation status: status.md
+markdown_extensions:
+  - tables
+  - admonition

@@ -8,7 +8,7 @@ last_reviewed: 2026-12-07
 next_review: 2026-12-21
 ---
 
-**Хэл:** Монгол · [English](../en/user-guide/README.md)
+**Хэл:** Монгол · [English](../en/index.md)
 
 Эх: ICSI438 Sem7-ийн Diátaxis site ([`c83be9e`](https://gitlab.com/Tengis01/icsi438-nogoolin/-/tree/c83be9e/sem7/docs)).
 2026-11-24-нд M9-ийн хүрээнд энэ repo-д Markdown хэлбэрээр шилжүүлсэн. Агуулгыг өөрчлөөгүй.
@@ -33,6 +33,6 @@ Nogoolin бол Монголын зах зээлд зориулсан сүсэг
 
 ## Reference: хайж олох
 
-- [Public REST API](../api/public-api.md): 11 endpoint, параметр, хариу, алдааны хүснэгт.
+- [Public REST API](reference/public-api.md): 11 endpoint, параметр, хариу, алдааны хүснэгт.
 
 Хуудас бүрийн дээд талын хайлтаар tutorial, how-to, reference бүгдээс хайж болно.

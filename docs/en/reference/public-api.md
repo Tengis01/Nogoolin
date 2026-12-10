@@ -1,8 +1,8 @@
 ---
 lang: en
-translation_of: docs/api/public-api.md
+translation_of: docs/mn/reference/public-api.md
 source_commit: 912f930763edb0184f62a38591f01102feab96ef
-translation_status: revision-pending
+translation_tier: raw
 title: "Public REST API Reference"
 type: reference
 status: planned
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-07
 next_review: 2026-12-21
 ---
 
-**Language:** [Монгол](../../api/public-api.md) · English — translation of the Mongolian source at `912f930`; revision by a second person is pending ([translation guide](../../translation-guide.md)).
+**Language:** [Монгол](../../mn/reference/public-api.md) · English — machine translation of the Mongolian source at `912f930`, tier **raw** ([translation guide](../../translation-guide.md)).
 
 > **Target contract.** Nogoolin does not yet have a flow that works from start to finish.
 > This page describes the contract written in [06-api-spec](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/06-api-spec.yaml) and in the controllers and Zod schemas of commit `56b7c4e`
@@ -59,7 +59,7 @@ also include a `details` field.
 |---|---|---|
 | 429 | `RATE_LIMIT_EXCEEDED` | General limit |
 
-**Used in:** [Tutorial, step 6](../user-guide/tutorials/first-inquiry.md).
+**Used in:** [Tutorial, step 6](../tutorials/first-inquiry.md).
 Source: [health.controller.ts](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/backend/api/src/controllers/health.controller.ts).
 
 ## GET /settings/public
@@ -121,7 +121,7 @@ Source: [category.controller.ts](https://github.com/Tengis01/Nogoolin/blob/56b7c
 |---|---|---|
 | 400 | `VALIDATION_ERROR` | Invalid query parameter |
 
-**Used in:** [Publish a product](../user-guide/how-to/publish-product.md).
+**Used in:** [Publish a product](../how-to/publish-product.md).
 Source: [product.controller.ts](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/backend/api/src/controllers/product.controller.ts).
 
 ## GET /products/{slug}
@@ -136,8 +136,8 @@ Source: [product.controller.ts](https://github.com/Tengis01/Nogoolin/blob/56b7c4
 |---|---|---|
 | 404 | `PRODUCT_NOT_FOUND` | Does not exist, or is not `published` |
 
-**Used in:** [Publish a product → Verify](../user-guide/how-to/publish-product.md),
-[Add images](../user-guide/how-to/add-product-images.md).
+**Used in:** [Publish a product → Verify](../how-to/publish-product.md),
+[Add images](../how-to/add-product-images.md).
 
 ## POST /inquiries
 
@@ -159,8 +159,8 @@ The returned `Inquiry`: `id, product_id, customer_id, customer_name, phone, mess
 | 404 | `PRODUCT_NOT_FOUND` | `product_id` was not found |
 | 429 | `RATE_LIMIT_EXCEEDED` | More than 3 per hour from one IP address |
 
-**Used in:** [Tutorial, step 7](../user-guide/tutorials/first-inquiry.md),
-[Handle an inquiry](../user-guide/how-to/handle-inquiry.md).
+**Used in:** [Tutorial, step 7](../tutorials/first-inquiry.md),
+[Handle an inquiry](../how-to/handle-inquiry.md).
 Source: [inquiry.controller.ts](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/backend/api/src/controllers/inquiry.controller.ts).
 Note: since 2026-10-30 (D-10, `8efd908`), both the web form and the API require exactly 8 digits; `+976`, spaces and hyphens return `400`.
 

@@ -2,7 +2,7 @@
 lang: mn-Cyrl
 translation_of: README.md
 source_commit: 912f930763edb0184f62a38591f01102feab96ef
-translation_status: revision-pending
+translation_tier: raw
 title: Nogoolin — тойм ба локал орчин
 owner: "@Tengis01"
 cadence: sprint
@@ -12,17 +12,17 @@ next_review: 2026-12-21
 
 # Nogoolin
 
-**Хэл:** [English](../../README.md) · Монгол — англи эхийн `912f930` хувилбарын орчуулга; өөр хүний revision хүлээгдэж байна ([орчуулгын дүрэм](../translation-guide.md)).
+**Хэл:** [English](README.md) · Монгол — англи эхийн `912f930` хувилбарын машин орчуулга, tier **raw** ([орчуулгын дүрэм](docs/translation-guide.md)).
 
 Монголын зах зээлд зориулсан шашны бүтээгдэхүүний премиум каталог платформ:
 нийтийн web каталог, admin панел ба REST API. Хэрэглэгч бүртгэлгүйгээр бүтээгдэхүүн
 үзэж, асуулга илгээнэ; зөвхөн админ нэвтэрнэ (D-16).
 
-> 📚 **Баримтыг түрүүлж бичдэг төсөл.** Бүх тодорхойлолт [`docs/`](../)-д байна.
-> Баримтын бүртгэл [`docs/README.md`](../README.md) болон одоогийн roadmap
-> [`docs/project/roadmap.md`](../project/roadmap.md)-ээс эхэлнэ. Phase 0-ийн анхны
-> материал [`docs/phase-0/`](../phase-0/README.md)-д archive болж үлдсэн.
-> AI agent-ийн заавар [`AGENTS.md`](../../AGENTS.md)-д байна.
+> 📚 **Баримтыг түрүүлж бичдэг төсөл.** Бүх тодорхойлолт [`docs/`](docs/)-д байна.
+> Баримтын бүртгэл [`docs/README.md`](docs/README.md) болон одоогийн roadmap
+> [`docs/project/roadmap.md`](docs/project/roadmap.md)-ээс эхэлнэ. Phase 0-ийн анхны
+> материал [`docs/phase-0/`](docs/phase-0/README.md)-д archive болж үлдсэн.
+> AI agent-ийн заавар [`AGENTS.md`](AGENTS.md)-д байна.
 
 ## Stack
 
@@ -35,7 +35,7 @@ next_review: 2026-12-21
 | Validation | Zod (`packages/validation-schemas`-аар хуваалцана) |
 
 Native mobile (`apps/mobile`, React Native + Expo) нь D-11-ээр **хөлдөөгдсөн** бөгөөд
-root script-д ордоггүй; [apps/mobile/README.md](../../apps/mobile/README.md)-г үзнэ үү.
+root script-д ордоггүй; [apps/mobile/README.md](apps/mobile/README.md)-г үзнэ үү.
 
 ## Monorepo-ийн бүтэц
 
@@ -67,7 +67,7 @@ Root script (repo-ийн root-оос ажиллуулна; `apps/mobile` орд�
 | `pnpm lint` | Одоохондоо ижил TypeScript шалгалт (тусдаа linter байхгүй) |
 | `pnpm test` | API integration тест (локал Supabase-гүй бол алгасна); бусад package «no tests yet» хэвлэнэ |
 | `pnpm build` | Production build |
-| `pnpm run docs` | TypeDoc site-ийг `site/`-д үүсгэнэ ([Docs CI](../README.md#docs-ci)) |
+| `pnpm run docs` | TypeDoc site-ийг `site/`-д үүсгэнэ ([Docs CI](docs/README.md#docs-ci)) |
 
 ## Локал database — Supabase CLI (offline, cloud project-гүй)
 
@@ -119,8 +119,8 @@ pnpm dev:web      # Next.js, http://localhost:3000 (каталог, асуулг
 
 ## Төлөв
 
-Бүртгэгдсэн бүтээгдэхүүний milestone-ийг [agent-context/PROGRESS.md](../../agent-context/PROGRESS.md)-ийн
-огноотой хураангуйгаас, дараалсан ажлыг [TASKS.md](../../agent-context/TASKS.md)-ээс үзнэ.
+Бүртгэгдсэн бүтээгдэхүүний milestone-ийг [agent-context/PROGRESS.md](agent-context/PROGRESS.md)-ийн
+огноотой хураангуйгаас, дараалсан ажлыг [TASKS.md](agent-context/TASKS.md)-ээс үзнэ.
 Түүхэн тестийн тоо, ажиллагааны тайлбар нь шинэ шалгалт биш.
 Хичээлийн явцыг [ICSI438](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blob/main/COURSE-HOME.md)-д тусад нь хөтөлдөг.
 
@@ -134,6 +134,6 @@ pnpm dev:web      # Next.js, http://localhost:3000 (каталог, асуулг
 
 ## Баримт / ICSI438
 
-[Баримтын индекс](../README.md) · [M2 багц](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blob/main/sem2/README.md) · [SRS v2](../requirements/srs-v2.md) · [SRS загвар](../requirements/srs-template.md) · [SDD загвар](../architecture/sdd-template.md).
+[Баримтын индекс](docs/README.md) · [M2 багц](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blob/main/sem2/README.md) · [SRS v2](docs/requirements/srs-v2.md) · [SRS загвар](docs/requirements/srs-template.md) · [SDD загвар](docs/architecture/sdd-template.md).
 
-Phase 0-ийн 01–10 цувралын эхүүд [docs/phase-0](../phase-0/README.md)-д (archive), хичээлийн эхүүд [ICSI438 GitLab repo](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blob/main/README.md)-д байна.
+Phase 0-ийн 01–10 цувралын эхүүд [docs/phase-0](docs/phase-0/README.md)-д (archive), хичээлийн эхүүд [ICSI438 GitLab repo](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blob/main/README.md)-д байна.

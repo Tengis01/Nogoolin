@@ -11,82 +11,97 @@ next_review: 2027-01-31
 
 **Doc ID:** DOC-03 · **Хувилбар:** v1.0 draft · **Огноо:** 2026-12-09 · **Owner:** Тэнгис
 
-Nogoolin-ийн хэрэглэгчид зориулсан баримтыг монгол, англи хоёр хэлээр хэрхэн хөтлөхийг тогтооно. Нэр томьёо нь [DOC-02 толь](glossary-en-mn.md)-д байна. ICSI438 Seminar 14-ийн хүрээнд гаргав.
+Nogoolin-ийн хэрэглэгчид зориулсан баримтыг монгол, англи хоёр хэлээр хэрхэн хөтлөхийг тогтооно. Нэр томьёо нь [`termbase.csv`](termbase.csv)-д (DOC-02) байна. ICSI438 Seminar 14, Lab 14, Homework 14-ийн хүрээнд гаргав.
 
-## 1. Хамрах хүрээ
+## 1. Бүтэц ба хамрах хүрээ
 
-Хэрэглэгч шууд уншдаг хуудсуудыг л орчуулна. SRS, ADR, audit, phase-0 archive зэрэг дотоод баримтыг орчуулахгүй: эдгээрийг уншдаг хүмүүс (owner, хөгжүүлэгч, багш) нэг хэлээр уншдаг, хоёр хувилбар хөтлөх зардал нь ашгаасаа их.
+Хэрэглэгч шууд уншдаг хуудсуудыг л хоёр хэлээр хөтөлнө. SRS, ADR, audit, phase-0 archive зэрэг дотоод баримтыг орчуулахгүй: эдгээрийг owner, хөгжүүлэгч, багш нэг хэлээр уншдаг тул хоёр хувилбар хөтлөх зардал нь ашгаасаа их.
 
-| Эх (source of truth) | Эх хэл | Орчуулга | Орчуулгын хэл |
-|---|---|---|---|
-| `README.md` | `en` | [`docs/mn/README.md`](mn/README.md) | `mn-Cyrl` |
-| `docs/user-guide/README.md` | `mn-Cyrl` | [`docs/en/user-guide/README.md`](en/user-guide/README.md) | `en` |
-| `docs/user-guide/tutorials/first-inquiry.md` | `mn-Cyrl` | [`docs/en/user-guide/tutorials/first-inquiry.md`](en/user-guide/tutorials/first-inquiry.md) | `en` |
-| `docs/user-guide/how-to/publish-product.md` | `mn-Cyrl` | [`docs/en/user-guide/how-to/publish-product.md`](en/user-guide/how-to/publish-product.md) | `en` |
-| `docs/user-guide/how-to/handle-inquiry.md` | `mn-Cyrl` | [`docs/en/user-guide/how-to/handle-inquiry.md`](en/user-guide/how-to/handle-inquiry.md) | `en` |
-| `docs/user-guide/how-to/add-product-images.md` | `mn-Cyrl` | [`docs/en/user-guide/how-to/add-product-images.md`](en/user-guide/how-to/add-product-images.md) | `en` |
-| `docs/api/public-api.md` | `mn-Cyrl` | [`docs/en/api/public-api.md`](en/api/public-api.md) | `en` |
+```
+README.md            эх: en       (GitHub-ийн нүүр)
+README.mn.md         орчуулга: mn
+docs/termbase.csv    нэр томьёоны эх (5 багана)
+docs/en/  docs/mn/   ижил нэртэй зэрэгцээ мод
+  index.md                         эх: mn
+  tutorials/first-inquiry.md       эх: mn
+  how-to/publish-product.md        эх: mn
+  how-to/handle-inquiry.md         эх: mn
+  how-to/add-product-images.md     эх: mn
+  reference/public-api.md          эх: mn
+  glossary.md                      termbase.csv-ээс үүсгэнэ
+  status.md                        site build-ийн үед үүсгэнэ (commit хийхгүй)
+```
+
+Эдгээр хуудсын эх нь монгол, учир нь Nogoolin-ийн хэрэглэгчийн баримт анхнаасаа монголоор бичигдсэн. Root README л англи эхтэй. Хоёр модны файлын нэр яг ижил байх ёстой: хэл сэлгэгч болон CI нэрээр нь тулгадаг.
 
 Эх нь үргэлж нэг л файл. Агуулгын өөрчлөлтийг эхэд хийж, дараа нь орчуулгыг шинэчилнэ. Орчуулгад шууд агуулга нэмэхгүй.
 
-Орчуулга эхийнхээ хавтасны бүтцийг давтана (`docs/en/…`, `docs/mn/…`). Ингэснээр харьцангуй холбоос ижил хэвээр үлдэж, эх ↔ орчуулгыг замаар нь олно.
-
 ## 2. Хэлний шошго (BCP 47)
 
-- Хэлийг [BCP 47](https://www.rfc-editor.org/info/bcp47) (RFC 5646)-ийн шошгоор тэмдэглэнэ. Front matter-ийн `lang` болон HTML-ийн `lang` attribute ижил утгатай.
+- Хэлийг [BCP 47](https://www.rfc-editor.org/info/bcp47) (RFC 5646)-ийн шошгоор front matter-ийн `lang`-д тэмдэглэнэ.
 - Англи: `en`. [IANA registry](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry)-д `en`-д `Suppress-Script: Latn` байгаа тул script subtag нэмэхгүй.
-- Монгол: `mn-Cyrl`. `mn` нь `Suppress-Script`-гүй (монгол хэлийг кирилл ба монгол бичгээр бичдэг) тул бичгийг `Cyrl`-ээр ялгана ([W3C: Language tags](https://www.w3.org/International/articles/language-tags/)). Улсын subtag (`-MN`) нэмэхгүй.
+- Монгол: `mn-Cyrl`. `mn` нь `Suppress-Script`-гүй (монгол хэлийг кирилл ба монгол бичгээр бичдэг) тул бичгийг `Cyrl`-ээр ялгана ([W3C: Language tags](https://www.w3.org/International/articles/language-tags/)).
+- Сайтын HTML-д MkDocs Material-ийн locale `mn` (`<html lang="mn">`) ордог. Theme нь `mn-Cyrl` locale-гүй тул энэ зөрүүг хүлээн зөвшөөрөв.
 
-## 3. Front matter
+## 3. Front matter ба tier
 
 Эх хуудас `lang`-тай. Орчуулга нэмж гурван талбартай:
 
 ```yaml
 lang: en
-translation_of: docs/user-guide/how-to/handle-inquiry.md   # эхийн repo-root зам
-source_commit: 0123abc…                                     # эхийг хамгийн сүүлд өөрчилсөн commit (бүтэн hash)
-translation_status: revision-pending                        # revision-pending | revised
+translation_of: docs/mn/how-to/handle-inquiry.md   # эхийн repo-root зам
+source_commit: 0123abc…                             # эхийг хамгийн сүүлд өөрчилсөн commit (бүтэн hash)
+translation_tier: raw                               # raw | reviewed | approved
 ```
 
-`owner`, `cadence`, `last_reviewed`, `next_review`, `type`, `status` нь эхтэй ижил ([review-guidelines](review-guidelines.md)). `title`-ийг орчуулна.
+| Tier | Утга |
+|---|---|
+| `raw` | Засваргүй машин орчуулга |
+| `reviewed` | Termbase-тэй тулгаж шалгасан; засвар бүр verification log-д бичигдсэн |
+| `approved` | Owner (эх хэлтэн, домэйны эзэн) баталсан |
+
+`owner`, `cadence`, `last_reviewed`, `next_review`, `type`, `status` нь эхтэй ижил ([review-guidelines](review-guidelines.md)). `title`-ийг орчуулна. Сайт дээр орчуулга бүрийн эхэнд tier-тэй тэмдэглэл гарна (`scripts/mkdocs_hooks.py`).
 
 ## 4. Процесс
 
-AI ноорог ашигладаг тул процесс нь хоёр стандартын хослол: [ISO 18587:2017](https://www.iso.org/standard/62970.html) (машин орчуулгын post-editing) ба [ISO 17100:2015](https://www.iso.org/standard/59149.html) (орчуулгын үйлчилгээ)-ийн алхмууд. Стандартын бүтэн текстийг (төлбөртэй) уншаагүй; алхмын нэр, тодорхойлолтыг ISO 17100-ийн [албан ёсны preview](https://cdn.standards.iteh.ai/samples/59149/e4d013e55e06445488dcc2f7ef7f3d6f/ISO-17100-2015.pdf) (§2.2.5–2.2.8, §5.3)-оос авав.
+AI ноорог ашигладаг тул [ISO 18587:2017](https://www.iso.org/standard/62970.html) (машин орчуулгыг хүн засах, post-editing)-ийн санааг дагана. Стандартын бүтэн текстийг (төлбөртэй) уншаагүй.
 
-| # | Алхам | Хэн | Нотолгоо |
+| # | Алхам | Нотолгоо | Tier |
 |---|---|---|---|
-| 1 | Бэлтгэл: эх, толь, энэ дүрмийг AI-д өгнө | Owner | ICSI438 `sem14/prompts/`, `sem14/inputs/` |
-| 2 | Ноорог (machine translation) | AI | ICSI438 `sem14/runs/<id>/output/` — засваргүй |
-| 3 | Бүрэн post-editing + check: утга, орхигдол, толь, код хэвээр эсэх | Owner (Тэнгис) | PR diff (run ↔ repo), PR-ийн checklist |
-| 4 | Revision: эх ↔ орчуулгыг хоёр хэлээр харьцуулах, **өөр хүн** | Хоёр дахь хүн | PR review, `translation_status: revised` |
-| 5 | Эцсийн шалгалт: CI (Vale, freshness, холбоос) ногоон | CI + owner | PR checks |
+| 1 | Бэлтгэл: эх, termbase, энэ дүрмийг prompt-д өгнө | ICSI438 `sem14/prompts/` | — |
+| 2 | Машин орчуулга | ICSI438 `sem14/runs/<id>/` — prompt, засваргүй output, загвар, огноо | `raw` |
+| 3 | Termbase-тэй тулгаж засах: нэр томьёо, орхигдол, утга, код хэвээр эсэх, байгалийн найруулга | Verification log (засвар бүр) | `reviewed` |
+| 4 | Owner батлах | Verification log-ийн гарын үсэг, огноо | `approved` |
+| 5 | CI ногоон: `scripts/i18n.mjs`, Vale, mkdocs build | PR checks | — |
 
-Хоёр дахь хүн олдоогүй бол 4-р алхмыг хийсэн гэж бичихгүй. `translation_status: revision-pending` хэвээр үлдэнэ.
+Хуудасны эрсдэлээр нь хэр гүн шалгахыг шийднэ: setup, tutorial, API reference нь `approved` хүртэл явна; дотоод тэмдэглэл `raw` байж болно.
 
 ## 5. Найруулга ба формат
 
+- **Нэр томьёо:** [`termbase.csv`](termbase.csv)-ийн шийдвэрийг дагана: `translate` (орчуулна), `transliterate` (галиглана), `keep` (англиар үлдээнэ).
 - **Орчуулахгүй:** код, command, path, route (`/api/v1/inquiries`), field (`customer_name`), алдааны `code` (`PRODUCT_NOT_FOUND`), env хувьсагч, ID (FR-, NFR-, D-, UC-, ADR-), commit hash, бүтээгдэхүүн ба хэрэгслийн нэр (Nogoolin, Supabase, Next.js). Code block-ийн доторх тайлбарыг (comment) орчуулна, кодыг хөндөхгүй.
-- **UI текст:** вэб UI одоогоор зөвхөн монгол. Англи орчуулгад товч, цэсний нэрийг дэлгэцэн дээр харагдаж буйгаар нь бичиж, англи утгыг хаалтад өгнө: **Хүсэлтүүд** (Inquiries). Монгол орчуулгад англи UI текстийг мөн хэвээр нь үлдээнэ.
-- **Огноо, цаг:** [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) `YYYY-MM-DD`. «December 9» гэх мэт хэлээс хамаарсан хэлбэр хэрэглэхгүй.
-- **Тоо, нэгж:** тоог цифрээр, нэгжийг тоотой зайгаар (`5 MB`, `15 минут`). Мянгатын тусгаарлагч хэрэглэхгүй.
+- **UI текст:** вэб UI одоогоор зөвхөн монгол. Англи орчуулгад товч, цэсний нэрийг дэлгэцэн дээр харагдаж буйгаар нь бичиж, англи утгыг хаалтад өгнө: **Хүсэлтүүд** (Inquiries).
+- **Огноо, цаг:** [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) `YYYY-MM-DD`.
+- **Тоо, нэгж:** тоог цифрээр, нэгжийг тоотой зайгаар (`5 MB`, `15 минут`).
 - **Хашилт:** монголд «…», англид "…". Кодын string-ийн хашилтыг өөрчлөхгүй.
-- **Англи найруулга:** [Google developer style guide — Write for a global audience](https://developers.google.com/style/translation)-ийн дагуу богино өгүүлбэр, идэвхтэй хэвшил, одоо цаг, уншигчид «you» гэж хандана. Vale-ийн хориотой үг (`simply`, `obviously`, `just works`) хэрэглэхгүй.
-- **Монгол найруулга:** эхийн найруулгыг дагана; уншигчид «та»-гаар хандана.
+- **Англи найруулга:** [Google developer style guide — Write for a global audience](https://developers.google.com/style/translation)-ийн дагуу богино өгүүлбэр, идэвхтэй хэвшил, уншигчид «you» гэж хандана.
 - **Нотолгооны тэмдэглэл:** «Төлөвлөсөн урсгал», «шалгаагүй» зэрэг анхааруулгыг хэзээ ч зөөлрүүлж, хасаж орчуулахгүй.
+- **Файл:** UTF-8, BOM-гүй.
 
-## 6. Синк ба freshness
+## 6. CI ба сайт
 
-- Эх өөрчлөгдсөн PR дотор орчуулгыг шинэчилж, `source_commit`-ийг шинэ commit болгоно. Амжихгүй бол PR-д тэмдэглэнэ; орчуулга «хоцорсон» гэж CI-д харагдана.
-- [`scripts/docs-freshness.mjs`](../scripts/docs-freshness.mjs) нь орчуулга бүрийн `source_commit`-оос хойш эх нь өөрчлөгдсөн эсэхийг `git log`-оор шалгаж, «Translations behind source»-д жагсаана. `--strict-translations` өгвөл алдаа (exit 1) болно; энгийн горимд эхийн PR-ийг хаахгүй.
-- Хоцорсон орчуулгыг унших хүн мэдэхийн тулд орчуулга бүрийн эхэнд эх рүү холбоос байна.
+- [`scripts/i18n.mjs`](../scripts/i18n.mjs) `check`: termbase-ийн 5 багана, шийдвэр, төлөв, ≥ 20 мөр; `docs/en` ба `docs/mn`-д ижил нэртэй хуудас байгаа эсэх (**missing** бол exit 1); эх нь `source_commit`-оос хойш өөрчлөгдсөн орчуулгыг **outdated** гэж жагсаана (`--strict` үед exit 1).
+- `glossary --check`: `docs/{en,mn}/glossary.md` нь `termbase.csv`-тэй таарч байгаа эсэх.
+- `.github/workflows/docs-i18n.yml` нь PR бүр дээр дээрх хоёрыг ажиллуулж, `mkdocs build --strict` хийнэ.
+- Сайт: [`mkdocs.yml`](../mkdocs.yml) (MkDocs Material + `mkdocs-static-i18n`, хувилбарыг [`requirements-docs.txt`](../requirements-docs.txt)-д түгжсэн). Англи нь default хэл; монгол хуудас байхгүй бол англи руу fallback хийнэ. ICSI438 GitLab Pages-ийн `/docs/`-д байршина.
+- Эх өөрчлөгдсөн PR дотор орчуулгыг шинэчилж, `source_commit`-ийг шинэ commit болгоно. Амжихгүй бол сайтын «Translation status» хуудсанд **outdated** гэж харагдана.
 
 ## 7. Нээлттэй асуулт
 
-- **Inquiry-ийн монгол нэр.** DOC-02 v0.1 «Асуулга» гэсэн боловч admin UI (`apps/web/src/app/admin/layout.tsx`: «Хүсэлтүүд») ба user guide «хүсэлт» гэж бичдэг. «Хүсэлт» нь HTTP request-ийн нэртэй давхцдаг (public-api.md: «15 минутад 100 хүсэлт»). Owner шийдтэл англи орчуулгад «inquiry»-г хэрэглэж, монгол эхийг өөрчлөхгүй.
+- **Inquiry-ийн монгол нэр.** Termbase-д «асуулга» `draft` байна. Admin UI (`layout.tsx`: «Хүсэлтүүд») ба хэрэглэгчийн баримт «хүсэлт» гэж бичдэг. «Хүсэлт» нь HTTP request-тэй давхцдаг. «Захиалга» нь D-12-ийн очиж авах захиалгын нэр тул inquiry-д хэрэглэхгүй. Owner шийдэх хүртэл англи орчуулгад «inquiry», API баримтад «HTTP хүсэлт» гэж ялгана.
 
 ## Өөрчлөлтийн түүх
 
 | Хувилбар | Огноо | Өөрчлөлт |
 |---|---|---|
-| v1.0 | 2026-12-09 | Анхны хувилбар (ICSI438 Sem14): хүрээ, BCP 47 шошго, front matter, ISO 18587/17100 процесс, найруулга, синк. |
+| v1.0 | 2026-12-09 | Анхны хувилбар (ICSI438 Sem14): `docs/en` + `docs/mn` зэрэгцээ мод, BCP 47 шошго, front matter ба tier, ISO 18587 процесс, найруулга, `i18n.mjs` CI, MkDocs сайт. |

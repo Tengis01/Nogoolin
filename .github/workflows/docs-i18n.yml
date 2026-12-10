@@ -1,0 +1,41 @@
+# EN/MN docs gate (ICSI438 Sem14, docs/translation-guide.md): fails on termbase errors,
+# a page that exists in only one of docs/en and docs/mn, or a stale generated glossary.
+# Outdated translations (source changed after source_commit) are listed, not failed.
+name: Docs i18n
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/en/**"
+      - "docs/mn/**"
+      - "docs/termbase.csv"
+      - "README.md"
+      - "README.mn.md"
+      - "mkdocs.yml"
+      - "scripts/i18n.mjs"
+      - ".github/workflows/docs-i18n.yml"
+  workflow_dispatch:
+
+jobs:
+  i18n-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # outdated check reads the history of source files
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Termbase, missing and outdated pages
+        run: node scripts/i18n.mjs check
+      - name: Generated glossary is up to date
+        run: node scripts/i18n.mjs glossary --check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the EN/MN site
+        run: |
+          pip install -r requirements-docs.txt
+          node scripts/i18n.mjs status
+          mkdocs build --strict

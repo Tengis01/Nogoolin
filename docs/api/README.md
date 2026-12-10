@@ -9,7 +9,7 @@ next_review: 2026-12-21
 
 | Баримт | Агуулга | Төлөв |
 |---|---|---|
-| [public-api.md](public-api.md) | Admin биш 11 route-ийн reference (эх: ICSI438 Sem7) | planned урсгал, `56b7c4e`-ийн кодтой тулгасан |
+| [public-api.md](../mn/reference/public-api.md) | Admin биш 11 route-ийн reference (эх: ICSI438 Sem7) | planned урсгал, `56b7c4e`-ийн кодтой тулгасан |
 | [openapi.yaml](openapi.yaml) | OpenAPI 3.0.3, хэрэгжсэн 5 operation (эх: ICSI438 Sem5) | draft |
 | Code reference (TypeDoc) | `backend/api/src/services`-ийн JSDoc; `pnpm run docs`-ийн site-д «Modules» хэсэг | автоматаар үүснэ |
 | [Phase 0 OpenAPI](../phase-0/06-api-spec.yaml) | Анхны бүрэн contract | legacy |

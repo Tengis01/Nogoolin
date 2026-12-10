@@ -50,3 +50,8 @@ coverage/
 
 # TypeDoc documentation site (pnpm run docs)
 site/
+
+# Generated at site build time (scripts/i18n.mjs status) and the EN/MN site output
+docs/en/status.md
+docs/mn/status.md
+site-docs/

@@ -9,7 +9,7 @@ last_reviewed: 2026-12-07
 next_review: 2026-12-21
 ---
 
-**Хэл:** Монгол · [English](../en/api/public-api.md)
+**Хэл:** Монгол · [English](../../en/reference/public-api.md)
 
 > **Зорилтот contract.** Nogoolin-д одоогоор эхнээс нь дуустал ажилладаг урсгал байхгүй.
 > Энэ хуудас нь [06-api-spec](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/06-api-spec.yaml) болон `56b7c4e`
@@ -56,7 +56,7 @@ Access token 15 минутын хугацаатай.
 |---|---|---|
 | 429 | `RATE_LIMIT_EXCEEDED` | Ерөнхий хязгаар |
 
-**Ашигладаг заавар:** [Tutorial, алхам 6](../user-guide/tutorials/first-inquiry.md).
+**Ашигладаг заавар:** [Tutorial, алхам 6](../tutorials/first-inquiry.md).
 Эх: [health.controller.ts](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/backend/api/src/controllers/health.controller.ts).
 
 ## GET /settings/public
@@ -118,7 +118,7 @@ Access token 15 минутын хугацаатай.
 |---|---|---|
 | 400 | `VALIDATION_ERROR` | Query параметр буруу |
 
-**Ашигладаг заавар:** [Бүтээгдэхүүн нийтлэх](../user-guide/how-to/publish-product.md).
+**Ашигладаг заавар:** [Бүтээгдэхүүн нийтлэх](../how-to/publish-product.md).
 Эх: [product.controller.ts](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/backend/api/src/controllers/product.controller.ts).
 
 ## GET /products/{slug}
@@ -133,8 +133,8 @@ Access token 15 минутын хугацаатай.
 |---|---|---|
 | 404 | `PRODUCT_NOT_FOUND` | Байхгүй эсвэл `published` биш |
 
-**Ашигладаг заавар:** [Бүтээгдэхүүн нийтлэх → Шалгах](../user-guide/how-to/publish-product.md),
-[Зураг нэмэх](../user-guide/how-to/add-product-images.md).
+**Ашигладаг заавар:** [Бүтээгдэхүүн нийтлэх → Шалгах](../how-to/publish-product.md),
+[Зураг нэмэх](../how-to/add-product-images.md).
 
 ## POST /inquiries
 
@@ -156,8 +156,8 @@ Token өгвөл `customer_id` холбогдоно; өгөхгүй бол зо�
 | 404 | `PRODUCT_NOT_FOUND` | `product_id` олдоогүй |
 | 429 | `RATE_LIMIT_EXCEEDED` | Нэг IP-аас цагт 3-аас олон |
 
-**Ашигладаг заавар:** [Tutorial, алхам 7](../user-guide/tutorials/first-inquiry.md),
-[Хүсэлт хариуцах](../user-guide/how-to/handle-inquiry.md).
+**Ашигладаг заавар:** [Tutorial, алхам 7](../tutorials/first-inquiry.md),
+[Хүсэлт хариуцах](../how-to/handle-inquiry.md).
 Эх: [inquiry.controller.ts](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/backend/api/src/controllers/inquiry.controller.ts).
 Тэмдэглэл: 2026-10-30-аас (D-10, `8efd908`) web form, API хоёулаа яг 8 цифр шаардана; `+976`, зай, зураас `400` буцаана.
 

@@ -1,8 +1,8 @@
 ---
 lang: en
-translation_of: docs/user-guide/how-to/add-product-images.md
+translation_of: docs/mn/how-to/add-product-images.md
 source_commit: 912f930763edb0184f62a38591f01102feab96ef
-translation_status: revision-pending
+translation_tier: raw
 title: "Add images to a product"
 type: how-to
 status: planned
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-07
 next_review: 2026-12-21
 ---
 
-**Language:** [Монгол](../../../user-guide/how-to/add-product-images.md) · English — translation of the Mongolian source at `912f930`; revision by a second person is pending ([translation guide](../../../translation-guide.md)).
+**Language:** [Монгол](../../mn/how-to/add-product-images.md) · English — machine translation of the Mongolian source at `912f930`, tier **raw** ([translation guide](../../translation-guide.md)).
 
 > **Planned flow.** There is no fully working flow yet. This guide is based on
 > [UC-ADM-005](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/03-use-cases.md#uc-adm-005--upload-product-images).

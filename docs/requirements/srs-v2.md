@@ -215,7 +215,7 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 
 **Төлөвлөсөн (кодонд байхгүй):** `POST /orders/otp` (код илгээх), `POST /orders` (захиалах), `POST /orders/lookup` (шалгах), `GET /admin/orders`, `GET /admin/orders/:no`, `PATCH /admin/orders/:no/status`, `PATCH /admin/settings/ordering_enabled`. Нэр нь санал; API-02-оор эцэслэнэ.
 
-Кодонд `GET /inquiries/mine` болон `GET/POST/DELETE /cart` үлдсэн; D-16-аар хасагдана. Хэрэгжсэн route-уудын reference: [public-api.md](../api/public-api.md), [openapi.yaml](../api/openapi.yaml) (API-02).
+Кодонд `GET /inquiries/mine` болон `GET/POST/DELETE /cart` үлдсэн; D-16-аар хасагдана. Хэрэгжсэн route-уудын reference: [public-api.md](../mn/reference/public-api.md), [openapi.yaml](../api/openapi.yaml) (API-02).
 
 ### 3.3 Харилцаа ба өгөгдлийн формат
 
