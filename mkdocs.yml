@@ -5,10 +5,14 @@ site_url: https://icsi438-nogoolin-442a5f.gitlab.io/docs/
 repo_url: https://github.com/Tengis01/Nogoolin
 docs_dir: docs
 site_dir: site-docs
+# exclude_docs also applies to theme files, so the theme's assets/ and search/ must be
+# re-included explicitly; otherwise the site builds without its CSS and JavaScript.
 exclude_docs: |
   /*
   !/en/
   !/mn/
+  !/assets/
+  !/search/
 hooks:
   - scripts/mkdocs_hooks.py # drop the GitHub language line; send links outside en/ and mn/ to GitHub
 validation:

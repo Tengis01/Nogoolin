@@ -39,3 +39,5 @@ jobs:
           pip install -r requirements-docs.txt
           node scripts/i18n.mjs status
           mkdocs build --strict
+          # theme CSS/JS must be in the output (exclude_docs can drop them silently)
+          ls site-docs/assets/stylesheets/main.*.min.css site-docs/search/search_index.json
