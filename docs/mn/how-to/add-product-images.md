@@ -1,4 +1,5 @@
 ---
+lang: mn-Cyrl
 title: "Бүтээгдэхүүнд зураг нэмэх"
 type: how-to
 status: planned
@@ -7,6 +8,8 @@ cadence: sprint
 last_reviewed: 2026-12-07
 next_review: 2026-12-21
 ---
+
+**Хэл:** Монгол · [English](../../en/how-to/add-product-images.md)
 
 > **Төлөвлөсөн урсгал.** Одоогоор бүрэн ажилладаг урсгал байхгүй. Энэ заавар нь
 > [UC-ADM-005](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/03-use-cases.md#uc-adm-005--upload-product-images)-д тулгуурласан.

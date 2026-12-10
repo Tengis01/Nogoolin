@@ -14,8 +14,6 @@
     "docs/architecture/*.md",
     "docs/architecture/adr/*.md",
     "docs/api/README.md",
-    "docs/api/public-api.md",
-    "docs/user-guide/**/*.md",
     "docs/diagrams/README.md"
   ],
   "highlightLanguages": [
@@ -55,6 +53,7 @@
     "source-order"
   ],
   "navigationLinks": {
-    "GitHub": "https://github.com/Tengis01/Nogoolin"
+    "GitHub": "https://github.com/Tengis01/Nogoolin",
+    "User docs (EN/MN)": "https://icsi438-nogoolin-442a5f.gitlab.io/docs/"
   }
 }

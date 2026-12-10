@@ -7,7 +7,7 @@ next_review: 2027-01-31
 
 # Nogoolin documentation — Document Register
 
-**Doc ID:** DOC-00 · **Хувилбар:** v1.15 draft · **Огноо:** 2026-12-07 · **Owner:** Тэнгис
+**Doc ID:** DOC-00 · **Хувилбар:** v1.16 draft · **Огноо:** 2026-12-09 · **Owner:** Тэнгис
 
 Энэ бол төслийн бүх **албан ёсны баримтын** нэгдсэн бүртгэл. Хичээлийн (ICSI438) хувилбар бүр нь [icsi438-nogoolin](https://gitlab.com/Tengis01/icsi438-nogoolin) repo-д `semN_merged.pdf` хэлбэрээр хэвээр үлдэнэ. Харин төслийн хүчинтэй хувилбар нь **зөвхөн энд** бүртгэгдэнэ.
 
@@ -15,6 +15,7 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Өөрчлөлт |
 |---|---|---|
+| v1.16 | 2026-12-09 | ICSI438 Sem14 (EN/MN): хэрэглэгчийн баримт `docs/mn/` (эх) ба `docs/en/` (орчуулга) зэрэгцээ мод болсон (`user-guide/` → `mn/`, `api/public-api.md` → `mn/reference/`); `README.mn.md`. DOC-03 орчуулгын дүрэм нэмсэн, DOC-02 v0.1 → v2.0 (`termbase.csv`, 53 нэр томьёо). QA-08 `scripts/i18n.mjs` + `docs-i18n.yml`, EN/MN MkDocs сайт. TypeDoc-оос user guide-ийг хассан (MkDocs-д шилжсэн). Sem1 мөрийг Sem1 v2.0 (Nogoolin)-д нийцүүлсэн. |
 | v1.15 | 2026-12-07 | OPS-03 CI workflow-ийн лавлах нэмсэн; `packages/shared-types` README ([#19](https://github.com/Tengis01/Nogoolin/issues/19)). |
 | v1.14 | 2026-12-07 | Sem13 audit ([#14](https://github.com/Tengis01/Nogoolin/issues/14), [#18](https://github.com/Tengis01/Nogoolin/issues/18)): «legacy»-г «archived» болгож, owner-ийн Active/Archive ангиллыг тусгасан (RES-01/02, REQ-03, ARC-03, QA-05 → archived); DOC-01 review-guidelines, DOC-02 glossary, QA-06 audit report, QA-07 docs freshness нэмсэн; API-02, DEV-02, QA-04-ийн зөрчилтэй «planned» мөрүүдийг засав; «өмнө нь» бичвэрийг хассан (D-17). Archive 30 хуудас `status: archived` front matter ба одоогийн эх руу холбоостой. |
 | v1.13 | 2026-11-24 | M9 docs-as-code (ICSI438 Sem12): `user-guide/` (Sem7 Diátaxis-аас Markdown), `api/openapi.yaml` + `api/public-api.md`, Sem10 диаграмын эхийг `diagrams/`-д canonical болгосон. TypeDoc site (`typedoc.json`, `pnpm run docs`), Vale (`.vale.ini`), lychee (`lychee.toml`). QA-04, DEV-02, API-02 planned → draft. [Docs CI](#docs-ci) хэсэг нэмсэн. |
@@ -121,7 +122,7 @@ next_review: 2027-01-31
 |---|---|---|---|---|---|---|---|
 | API-01 | OpenAPI (Phase 0) | Developer | Хөгжүүлэгч, client | — | archived (одоогийн reference нь API-02, API-04) | — | [phase-0/06-api-spec.yaml](phase-0/06-api-spec.yaml) |
 | API-02 | OpenAPI 3.0.3 (хэрэгжсэн 5 operation) | Developer | Хөгжүүлэгч, client | 0.1.0 | draft (PH2-т бүх route-ээр өргөтгөнө) | Sem5 | [api/openapi.yaml](api/openapi.yaml) |
-| API-04 | Public REST API reference (11 route) | Developer | Хөгжүүлэгч, client | — | draft (төлөвлөсөн урсгал, `56b7c4e`) | Sem7 | [api/public-api.md](api/public-api.md) |
+| API-04 | Public REST API reference (11 route) | Developer | Хөгжүүлэгч, client | — | draft (төлөвлөсөн урсгал, `56b7c4e`) | Sem7 | [mn/reference/public-api.md](mn/reference/public-api.md) |
 | API-03 | API workspace тэмдэглэл | Developer | Хөгжүүлэгч | — | draft | Sem5 | [api/README.md](api/README.md) |
 
 ### Developer — `developer/`
@@ -144,7 +145,9 @@ next_review: 2027-01-31
 | QA-06 | Баримтын RAG audit (Template 1), 5-Whys, freshness metric | Process | Owner, reviewer, багш | — | draft | Sem13 (W13) | [audit-report.md](audit-report.md) |
 | QA-07 | Docs freshness шалгалт (`next_review`, Cadence Coverage) | Developer | Хөгжүүлэгч | — | draft (CI: doc PR, долоо хоног бүр) | Sem13 | `scripts/docs-freshness.mjs`, `.github/workflows/docs-freshness.yml` |
 | DOC-01 | Баримтын review-ийн дүрэм: үүрэг, давтамж, checklist, DoD, RFC | Process | Owner, хөгжүүлэгч | v0.1 | draft | Sem13 | [review-guidelines.md](review-guidelines.md), `.github/CODEOWNERS` |
-| DOC-02 | Нэр томьёоны толь EN ↔ MN | Developer | Орчуулагч, хөгжүүлэгч | v0.1 | draft | Sem13 (W14 бэлтгэл) | [glossary-en-mn.md](glossary-en-mn.md) |
+| DOC-02 | Нэр томьёоны толь EN ↔ MN (termbase) | Developer | Орчуулагч, хөгжүүлэгч | v2.0 | draft | Sem13, Sem14 | [termbase.csv](termbase.csv), [glossary-en-mn.md](glossary-en-mn.md) |
+| DOC-03 | Орчуулгын дүрэм: бүтэц, BCP 47, front matter ба tier, ISO 18587 процесс, CI, сайт | Process | Owner, орчуулагч | v1.0 | draft | Sem14 | [translation-guide.md](translation-guide.md); [en/](en/index.md), [mn/](mn/index.md), [README.mn.md](../README.mn.md) |
+| QA-08 | EN/MN шалгалт (termbase, missing, outdated) ба сайт | Developer | Хөгжүүлэгч | — | draft | Sem14 | `scripts/i18n.mjs`, `.github/workflows/docs-i18n.yml`, `mkdocs.yml` |
 
 ### Operations — `operations/`
 
@@ -164,7 +167,7 @@ next_review: 2027-01-31
 
 | Хичээлийн ажил (ICSI438) | Албан ёсны баримт |
 |---|---|
-| Sem1 W01: баримтын төрөл, persona, curse of knowledge | Бүртгэлийн «Төрөл», «Уншигч» багана. PRJ-06 (planned). Sem1 нь өөр төсөл (RAG chatbot) дээр хийгдсэн тул зөвхөн аргачлалыг авна. |
+| Sem1 W01: баримтын төрөл, persona, curse of knowledge (v2.0: Nogoolin; Medusa/Saleor/Strapi жишиг) | Бүртгэлийн «Төрөл», «Уншигч» багана. PRJ-06 (planned). README-ийн Before/After нь PR #20. |
 | Sem2: scope charter, SRS/SDD загвар, 5 шаардлага, traceability | REQ-04, REQ-08, ARC-04. Шаардлагууд нь REQ-01-д шилжсэн (REQ-03-ийн mapping). |
 | Sem3: SRS v1.0 | REQ-01 SRS v2. v1.0 нь REQ-05 (archived). |
 | Sem4: arc42, C4, MADR | ARC-01…ARC-03 |
@@ -176,9 +179,10 @@ next_review: 2027-01-31
 | Sem9: ADR-012 inquiry-ийн утасны дүрэм ([ADR](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blob/main/sem9/adr-012-inquiry-phone-validation.md), Accepted (A), 2026-11-03) | ARC-02 (MADR). D-10 (2026-10-30), SRS FR-INQ-140, код `8efd908`. |
 | Sem10 (W10): M8 diagram suite | ARC-07 (canonical диаграм). |
 | W11 maintenance | DEV-03, OPS-02 |
-| Sem12 (W12, M9): docs-as-code pipeline | QA-04, DEV-02, API-02, API-04, `user-guide/`. Pipeline нь ICSI438 GitLab-д `product/` submodule дээр ажиллана. |
+| Sem12 (W12, M9): docs-as-code pipeline | QA-04, DEV-02, API-02, API-04, хэрэглэгчийн баримт (одоо `mn/`, `en/`). Pipeline нь ICSI438 GitLab-д `product/` submodule дээр ажиллана. |
 | W12–W13 metric memo, sprint review | PRJ-07 |
 | Sem13 (W13): documentation maintenance, RAG audit | QA-06, QA-07, DOC-01, DOC-02, `.github/CODEOWNERS`, бүх хуудасны front matter |
+| Sem14 (W14): EN/MN баримт, termbase, AI орчуулга | DOC-03, DOC-02 v2.0, QA-08, `en/`, `mn/`, `README.mn.md` |
 
 ## Баримтын ойлгомжтой байдлын checklist
 
@@ -205,7 +209,9 @@ docs/
   .vale/           Vale style (glossary, хориотой үг)
   design/          DESIGN.md, components, microcopy, wireframe v2   (planned)
   api/             OpenAPI, public API reference
-  user-guide/      tutorial, how-to (Diátaxis)
+  mn/              хэрэглэгчийн баримт (эх): index, tutorials/, how-to/, reference/ (Diátaxis)
+  en/              ижил нэртэй англи орчуулга (DOC-03)
+  termbase.csv     нэр томьёо (DOC-02)
   developer/       code reference, setup                             (planned)
   quality/         тест, usability, perf                             (planned)
   operations/      runbook                                           (planned)
