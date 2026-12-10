@@ -1,7 +1,7 @@
 ---
 lang: mn-Cyrl
 translation_of: README.md
-source_commit: 912f930763edb0184f62a38591f01102feab96ef
+source_commit: 8162c38f0a816d3d38c39bd6764116e47faa352e
 translation_tier: raw
 title: Nogoolin — тойм ба локал орчин
 owner: "@Tengis01"
@@ -12,7 +12,7 @@ next_review: 2026-12-21
 
 # Nogoolin
 
-**Хэл:** [English](README.md) · Монгол — англи эхийн `912f930` хувилбарын машин орчуулга, tier **raw** ([орчуулгын дүрэм](docs/translation-guide.md)).
+**Хэл:** [English](README.md) · Монгол — англи эхийн `8162c38` хувилбарын машин орчуулга, tier **raw** ([орчуулгын дүрэм](docs/translation-guide.md)).
 
 Монголын зах зээлд зориулсан шашны бүтээгдэхүүний премиум каталог платформ:
 нийтийн web каталог, admin панел ба REST API. Хэрэглэгч бүртгэлгүйгээр бүтээгдэхүүн

@@ -1,7 +1,7 @@
 ---
 lang: en
 translation_of: docs/mn/tutorials/first-inquiry.md
-source_commit: 912f930763edb0184f62a38591f01102feab96ef
+source_commit: 8162c38f0a816d3d38c39bd6764116e47faa352e
 translation_tier: raw
 title: "Send your first inquiry: the planned Nogoolin flow"
 type: tutorial
@@ -12,7 +12,7 @@ last_reviewed: 2026-12-07
 next_review: 2026-12-21
 ---
 
-**Language:** [Монгол](../../mn/tutorials/first-inquiry.md) · English — machine translation of the Mongolian source at `912f930`, tier **raw** ([translation guide](../../translation-guide.md)).
+**Language:** [Монгол](../../mn/tutorials/first-inquiry.md) · English — machine translation of the Mongolian source at `8162c38`, tier **raw** ([translation guide](../../translation-guide.md)).
 
 > **Planned flow.** Nogoolin does not yet have a flow that works fully from start to
 > finish. This page is based on [UC-G-007](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/03-use-cases.md#uc-g-007--submit-product-inquiry),

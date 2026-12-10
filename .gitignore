@@ -55,3 +55,4 @@ site/
 docs/en/status.md
 docs/mn/status.md
 site-docs/
+__pycache__/

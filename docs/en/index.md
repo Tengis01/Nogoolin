@@ -1,7 +1,7 @@
 ---
 lang: en
 translation_of: docs/mn/index.md
-source_commit: 912f930763edb0184f62a38591f01102feab96ef
+source_commit: 8162c38f0a816d3d38c39bd6764116e47faa352e
 translation_tier: raw
 title: "User guide"
 type: index
@@ -11,7 +11,7 @@ last_reviewed: 2026-12-07
 next_review: 2026-12-21
 ---
 
-**Language:** [Монгол](../mn/index.md) · English — machine translation of the Mongolian source at `912f930`, tier **raw** ([translation guide](../translation-guide.md)).
+**Language:** [Монгол](../mn/index.md) · English — machine translation of the Mongolian source at `8162c38`, tier **raw** ([translation guide](../translation-guide.md)).
 
 Source: the Diátaxis site of ICSI438 Sem7 ([`c83be9e`](https://gitlab.com/Tengis01/icsi438-nogoolin/-/tree/c83be9e/sem7/docs)).
 Moved into this repo as Markdown on 2026-11-24 as part of M9. The content was not changed.
