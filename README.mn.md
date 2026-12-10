@@ -2,7 +2,7 @@
 lang: mn-Cyrl
 translation_of: README.md
 source_commit: 8162c38f0a816d3d38c39bd6764116e47faa352e
-translation_tier: raw
+translation_tier: reviewed
 title: Nogoolin — тойм ба локал орчин
 owner: "@Tengis01"
 cadence: sprint
@@ -12,11 +12,11 @@ next_review: 2026-12-21
 
 # Nogoolin
 
-**Хэл:** [English](README.md) · Монгол — англи эхийн `8162c38` хувилбарын машин орчуулга, tier **raw** ([орчуулгын дүрэм](docs/translation-guide.md)).
+**Хэл:** [English](README.md) · Монгол — англи эхийн `8162c38` хувилбарын машин орчуулга, tier **reviewed** ([орчуулгын дүрэм](docs/translation-guide.md)).
 
 Монголын зах зээлд зориулсан шашны бүтээгдэхүүний премиум каталог платформ:
-нийтийн web каталог, admin панел ба REST API. Хэрэглэгч бүртгэлгүйгээр бүтээгдэхүүн
-үзэж, асуулга илгээнэ; зөвхөн админ нэвтэрнэ (D-16).
+нийтийн web каталог, админ панел ба REST API. Хэрэглэгч бүртгэлгүйгээр бүтээгдэхүүн
+үзэж, хүсэлт илгээнэ; зөвхөн админ нэвтэрнэ (D-16).
 
 > 📚 **Баримтыг түрүүлж бичдэг төсөл.** Бүх тодорхойлолт [`docs/`](docs/)-д байна.
 > Баримтын бүртгэл [`docs/README.md`](docs/README.md) болон одоогийн roadmap
@@ -71,12 +71,12 @@ Root script (repo-ийн root-оос ажиллуулна; `apps/mobile` орд�
 
 ## Локал database — Supabase CLI (offline, cloud project-гүй)
 
-Локал хөгжүүлэлтэд Supabase stack (Postgres + Auth + Storage + Studio)-ийг
+Локал хөгжүүлэлтэд Supabase-ийн локал орчныг (Postgres + Auth + Storage + Studio)
 Supabase CLI (dev dependency болж суусан)-аар Docker дээр ажиллуулна.
 Phase 6 хүртэл cloud Supabase project ашиглахгүй.
 
 ```bash
-# Локал stack-ийг асаана (Docker ажиллаж байх ёстой).
+# Локал орчныг асаана (Docker ажиллаж байх ёстой).
 # Эхний удаа image татаж, supabase/migrations/ дахь бүгдийг ажиллуулна.
 pnpm exec supabase start
 
@@ -86,7 +86,7 @@ pnpm exec supabase start
 #   service_role key → SUPABASE_SERVICE_ROLE_KEY (зөвхөн server-т, хэзээ ч commit хийхгүй)
 # Studio (DB browser): http://127.0.0.1:54323
 
-# Stack-ийг зогсооно (локал өгөгдлийг устгах бол --no-backup нэмнэ)
+# Локал орчныг зогсооно (локал өгөгдлийг устгах бол --no-backup нэмнэ)
 pnpm exec supabase stop
 
 # Migration-уудыг эхнээс нь дахин ажиллуулна (локал өгөгдлийг устгана)
@@ -100,7 +100,7 @@ pnpm exec supabase migration new <name>
 
 ```bash
 pnpm dev:api      # Fastify, http://localhost:3001 (GET /api/v1/health)
-pnpm dev:web      # Next.js, http://localhost:3000 (каталог, асуулга, /admin)
+pnpm dev:web      # Next.js, http://localhost:3000 (каталог, хүсэлт, /admin)
 ```
 
 > `supabase start`-ын хэвлэдэг локал түлхүүрүүд нь олонд мэдэгдсэн, зөвхөн хөгжүүлэлтэд
@@ -108,7 +108,7 @@ pnpm dev:web      # Next.js, http://localhost:3000 (каталог, асуулг
 
 ## Админ нэвтрэлт
 
-Зөвхөн админ локал stack-д имэйл, нууц үгээр нэвтэрнэ
+Зөвхөн админ локал орчинд имэйл, нууц үгээр нэвтэрнэ
 (15 минутын access token, 7 хоногийн эргэлддэг refresh — `supabase/config.toml`).
 Админ эрх `public.users.role = 'admin'`-аас ирнэ; repo-д seed админ бүртгэл
 байхгүй. Нууц үг сэргээх имэйл <http://127.0.0.1:54324> дахь локал тест inbox-д

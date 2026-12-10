@@ -11,7 +11,7 @@ stock status,нөөцийн төлөв,"`in_stock`, `out_of_stock` or `pre_order
 product image,бүтээгдэхүүний зураг,"JPG, JPEG, PNG or WebP file up to 5 MB (`product_images`)",translate,draft
 thumbnail,зургийн жижиг хувилбар (thumbnail),Small preview image in the admin list,translate,draft
 slug,slug,URL name of a product or category,keep,draft
-inquiry,асуулга,"Name, phone and message a guest sends about a product; not an order. Mongolian term still open: UI uses «хүсэлт»",translate,draft
+inquiry,хүсэлт,"Name, phone and message a guest sends about one product (FR-INQ-002); not an order. Matches the admin UI «Хүсэлтүүд»; the owner will revisit the name with the ordering decision",translate,draft
 guest,зочин,Visitor without an account (D-16),translate,draft
 admin,админ,"User who manages catalog, inquiries and orders",transliterate,draft
 cart,сагс,Guest basket kept in browser local storage,translate,draft
@@ -21,12 +21,12 @@ order number,захиалгын дугаар,"Order identifier, for example `NG-
 one-time code (OTP),нэг удаагийн код (SMS код),"6-digit SMS code, valid for 5 minutes",translate,draft
 online ordering (setting),онлайн захиалга (тохиргоо),Admin setting `ordering_enabled`,translate,draft
 delivery,хүргэлт,Shipping to an address; disabled in this release (`delivery_enabled=false`),translate,draft
-inbox,ирсэн асуулга (inbox),Admin list of incoming inquiries,translate,draft
+inbox,ирсэн хүсэлт (inbox),Admin list of incoming inquiries,translate,draft
 status: new / contacted / closed,шинэ / холбогдсон / хаагдсан,Inquiry statuses,translate,draft
 reopen,дахин нээх,Admin action that returns a closed inquiry to contacted,translate,draft
 intro,интро,3D introduction on the home page,transliterate,draft
 endpoint,endpoint,"One API route, for example `GET /api/v1/products`",keep,draft
-HTTP request,HTTP хүсэлт,One call to the API; always write «HTTP» so it is not confused with an inquiry,translate,draft
+HTTP request,HTTP хүсэлт,One call to the API; always write «HTTP хүсэлт» so it is not confused with an inquiry,translate,draft
 response,хариу,What the API returns for a request,translate,draft
 access token,access token,"Bearer token for protected routes, valid for 15 minutes",keep,draft
 rate limit,хүсэлтийн хязгаар,Maximum number of HTTP requests per IP address (`RATE_LIMIT_EXCEEDED`),translate,draft
