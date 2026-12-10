@@ -7,6 +7,9 @@
 //   node scripts/i18n.mjs status    write docs/{en,mn}/status.md (site build only, gitignored)
 // A page is "outdated" when its source changed after the source_commit in its front matter
 // (needs full Git history), and "missing" when docs/en and docs/mn do not have the same path.
+// Project docs outside docs/en and docs/mn are translated next to their source:
+// X.md (source) + X.en.md or X.mn.md (translation, same front matter keys). check also
+// verifies those pairs; they are optional per page (rollout in phases).
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -79,8 +82,8 @@ function pages(lang) {
   return walk(join('docs', lang)).map((f) => relative(join('docs', lang), f)).filter((p) => !GENERATED.has(p)).sort();
 }
 
-function pageState(lang, page) {
-  const file = join('docs', lang, page);
+function pageState(lang, page, direct) {
+  const file = direct || join('docs', lang, page);
   if (!existsSync(file)) return { state: 'missing', tier: '—', source: '—' };
   const m = meta(file);
   if (!m.translation_of) return { state: 'current', tier: 'source', source: lang };
@@ -90,6 +93,22 @@ function pageState(lang, page) {
     log = execFileSync('git', ['log', '--format=%h %ad', '--date=short', `${m.source_commit}..HEAD`, '--', m.translation_of], { encoding: 'utf8' }).trim();
   } catch { return { state: 'outdated', tier: m.translation_tier || '?', source: m.translation_of, note: 'source_commit not in history' }; }
   return { state: log ? 'outdated' : 'current', tier: m.translation_tier || '?', source: m.translation_of, note: log ? `source changed: ${log.split('\n')[0]}` : '' };
+}
+
+function pairs() {
+  // X.en.md / X.mn.md with translation_of, outside the user-guide trees
+  return walk('docs')
+    .filter((f) => !/^docs\/(en|mn)\//.test(f) && /\.(en|mn)\.md$/.test(f))
+    .filter((f) => meta(f).translation_of)
+    .sort();
+}
+
+function pairState(file) {
+  const m = meta(file);
+  const src = file.replace(/\.(en|mn)\.md$/, '.md');
+  if (m.translation_of !== src) return { state: 'error', note: `translation_of should be ${src}` };
+  const s = pageState(null, null, file);
+  return s;
 }
 
 function allPages() {
@@ -178,7 +197,19 @@ if (cmd === 'glossary') {
   if (errors.length) console.log(`Termbase errors:\n  ${errors.join('\n  ')}`);
   if (missing.length) console.log(`MISSING (add the page or remove its counterpart):\n  ${missing.join('\n  ')}`);
   if (outdated.length) console.log(`Outdated translations:\n  ${outdated.join('\n  ')}`);
-  process.exit(errors.length || missing.length || (flags.includes('--strict') && outdated.length) ? 1 : 0);
+  const pairErrors = [];
+  const pairOutdated = [];
+  const tiers = {};
+  for (const f of pairs()) {
+    const s = pairState(f);
+    tiers[s.tier] = (tiers[s.tier] || 0) + 1;
+    if (s.state === 'error') pairErrors.push(`${f}: ${s.note}`);
+    else if (s.state === 'outdated') pairOutdated.push(`${f} (${s.note})`);
+  }
+  console.log(`Project doc translations: ${pairs().length} (${Object.entries(tiers).map(([k, v]) => `${k} ${v}`).join(', ')}), outdated ${pairOutdated.length}, errors ${pairErrors.length}`);
+  if (pairErrors.length) console.log(`Translation errors:\n  ${pairErrors.join('\n  ')}`);
+  if (pairOutdated.length) console.log(`Outdated project doc translations:\n  ${pairOutdated.join('\n  ')}`);
+  process.exit(errors.length || missing.length || pairErrors.length || (flags.includes('--strict') && (outdated.length || pairOutdated.length)) ? 1 : 0);
 } else {
   console.error('usage: node scripts/i18n.mjs check [--strict] | glossary [--check] | status');
   process.exit(2);

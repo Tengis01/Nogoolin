@@ -1549,3 +1549,8 @@ Confirmed `docs/nogoolin-prototype-a-v4.html` exists and is linked from the docu
     changelog.
   - Register docs/README.md v1.0→v1.1, with versions synced and the audit
     added as QA-05 v1.0.
+
+## 2026-12-10 — Docs translation, phase 1 (ICSI438 Pages)
+- Owner decision: all docs readable in MN and EN; phased. Phase 1: 17 translations next to their sources (`X.en.md` / `X.mn.md`, tier raw, Claude via Hermes): SRS v2, traceability v2, scope charter, requirements, project goals, roadmap, arc42, 4 ADRs, architecture README + traceability, API README, review/translation guides, docs register. DOC-03 v1.1, DOC-00 v1.17; `i18n.mjs check` now verifies the pairs.
+- Verified: per-file heading/table/list/fence counts, ID sets and inline code equal to the source; `i18n.mjs check` 17 raw, 0 outdated. Owner review pending (tier stays raw).
+- Next: phase 2 (audit, quality, research, diagrams, operations, phase-0 archive).
