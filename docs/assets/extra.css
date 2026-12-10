@@ -1,0 +1,8 @@
+/* EN/MN docs site colours, matching the Nogoolin brand and the ICSI438 hub (#1B4634 / #3A9D6E). */
+:root {
+  --md-primary-fg-color: #1B4634;
+  --md-primary-fg-color--light: #2F7F58;
+  --md-primary-fg-color--dark: #143528;
+  --md-accent-fg-color: #3A9D6E;
+  --md-typeset-a-color: #2F7F58;
+}

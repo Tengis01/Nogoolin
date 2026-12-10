@@ -21,6 +21,9 @@ validation:
 theme:
   name: material
   language: en
+  palette:
+    primary: custom
+    accent: custom
   features:
     - navigation.sections
     - search.suggest
@@ -56,6 +59,8 @@ nav:
       - reference/public-api.md
   - Glossary: glossary.md
   - Translation status: status.md
+extra_css:
+  - assets/extra.css
 markdown_extensions:
   - tables
   - admonition
