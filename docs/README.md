@@ -7,7 +7,7 @@ next_review: 2027-01-31
 
 # Nogoolin documentation — Document Register
 
-**Doc ID:** DOC-00 · **Хувилбар:** v1.16 draft · **Огноо:** 2026-12-09 · **Owner:** Тэнгис
+**Doc ID:** DOC-00 · **Хувилбар:** v1.17 draft · **Огноо:** 2026-12-10 · **Owner:** Тэнгис
 
 Энэ бол төслийн бүх **албан ёсны баримтын** нэгдсэн бүртгэл. Хичээлийн (ICSI438) хувилбар бүр нь [icsi438-nogoolin](https://gitlab.com/Tengis01/icsi438-nogoolin) repo-д `semN_merged.pdf` хэлбэрээр хэвээр үлдэнэ. Харин төслийн хүчинтэй хувилбар нь **зөвхөн энд** бүртгэгдэнэ.
 
@@ -15,6 +15,7 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Өөрчлөлт |
 |---|---|---|
+| v1.17 | 2026-12-10 | Үндсэн 16 баримтын орчуулга (`X.en.md` / `X.mn.md`, tier raw): SRS v2, traceability v2, scope, requirements, project, arc42, ADR, API, дүрэм, энэ бүртгэл. DOC-03 v1.1. |
 | v1.16 | 2026-12-09 | ICSI438 Sem14 (EN/MN): хэрэглэгчийн баримт `docs/mn/` (эх) ба `docs/en/` (орчуулга) зэрэгцээ мод болсон (`user-guide/` → `mn/`, `api/public-api.md` → `mn/reference/`); `README.mn.md`. DOC-03 орчуулгын дүрэм нэмсэн, DOC-02 v0.1 → v2.0 (`termbase.csv`, 53 нэр томьёо). QA-08 `scripts/i18n.mjs` + `docs-i18n.yml`, EN/MN MkDocs сайт. TypeDoc-оос user guide-ийг хассан (MkDocs-д шилжсэн). Sem1 мөрийг Sem1 v2.0 (Nogoolin)-д нийцүүлсэн. |
 | v1.15 | 2026-12-07 | OPS-03 CI workflow-ийн лавлах нэмсэн; `packages/shared-types` README ([#19](https://github.com/Tengis01/Nogoolin/issues/19)). |
 | v1.14 | 2026-12-07 | Sem13 audit ([#14](https://github.com/Tengis01/Nogoolin/issues/14), [#18](https://github.com/Tengis01/Nogoolin/issues/18)): «legacy»-г «archived» болгож, owner-ийн Active/Archive ангиллыг тусгасан (RES-01/02, REQ-03, ARC-03, QA-05 → archived); DOC-01 review-guidelines, DOC-02 glossary, QA-06 audit report, QA-07 docs freshness нэмсэн; API-02, DEV-02, QA-04-ийн зөрчилтэй «planned» мөрүүдийг засав; «өмнө нь» бичвэрийг хассан (D-17). Archive 30 хуудас `status: archived` front matter ба одоогийн эх руу холбоостой. |
@@ -146,7 +147,7 @@ next_review: 2027-01-31
 | QA-07 | Docs freshness шалгалт (`next_review`, Cadence Coverage) | Developer | Хөгжүүлэгч | — | draft (CI: doc PR, долоо хоног бүр) | Sem13 | `scripts/docs-freshness.mjs`, `.github/workflows/docs-freshness.yml` |
 | DOC-01 | Баримтын review-ийн дүрэм: үүрэг, давтамж, checklist, DoD, RFC | Process | Owner, хөгжүүлэгч | v0.1 | draft | Sem13 | [review-guidelines.md](review-guidelines.md), `.github/CODEOWNERS` |
 | DOC-02 | Нэр томьёоны толь EN ↔ MN (termbase) | Developer | Орчуулагч, хөгжүүлэгч | v2.0 | draft | Sem13, Sem14 | [termbase.csv](termbase.csv), [glossary-en-mn.md](glossary-en-mn.md) |
-| DOC-03 | Орчуулгын дүрэм: бүтэц, BCP 47, front matter ба tier, ISO 18587 процесс, CI, сайт | Process | Owner, орчуулагч | v1.0 | draft | Sem14 | [translation-guide.md](translation-guide.md); [en/](en/index.md), [mn/](mn/index.md), [README.mn.md](../README.mn.md) |
+| DOC-03 | Орчуулгын дүрэм: бүтэц, BCP 47, front matter ба tier, ISO 18587 процесс, CI, сайт | Process | Owner, орчуулагч | v1.1 | draft | Sem14 | [translation-guide.md](translation-guide.md); [en/](en/index.md), [mn/](mn/index.md), [README.mn.md](../README.mn.md) |
 | QA-08 | EN/MN шалгалт (termbase, missing, outdated) ба сайт | Developer | Хөгжүүлэгч | — | draft | Sem14 | `scripts/i18n.mjs`, `.github/workflows/docs-i18n.yml`, `mkdocs.yml` |
 
 ### Operations — `operations/`
