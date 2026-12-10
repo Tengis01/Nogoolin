@@ -3,7 +3,7 @@ status: archived
 cadence: frozen
 lang: mn-Cyrl
 translation_of: docs/architecture/architecture-traceability.md
-source_commit: d25820af9ed2e6fd8ec58ed40ae3083082e37e8b
+source_commit: b12e7426eb577a771c5787ae830c605f67d9e28d
 translation_tier: raw
 ---
 

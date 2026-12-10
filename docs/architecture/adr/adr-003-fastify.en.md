@@ -5,7 +5,7 @@ last_reviewed: 2026-12-07
 next_review: 2027-01-31
 lang: en
 translation_of: docs/architecture/adr/adr-003-fastify.md
-source_commit: d25820af9ed2e6fd8ec58ed40ae3083082e37e8b
+source_commit: b12e7426eb577a771c5787ae830c605f67d9e28d
 translation_tier: raw
 ---
 
