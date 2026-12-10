@@ -38,4 +38,3 @@ following Diátaxis. Each type answers a different question.
 
 - [Public REST API](reference/public-api.md): 11 endpoints, parameters, responses and error tables.
 
-Use the search at the top of each page to search across tutorials, how-to guides and reference.

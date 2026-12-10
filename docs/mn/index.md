@@ -35,4 +35,3 @@ Nogoolin бол Монголын зах зээлд зориулсан сүсэг
 
 - [Public REST API](reference/public-api.md): 11 endpoint, параметр, хариу, алдааны хүснэгт.
 
-Хуудас бүрийн дээд талын хайлтаар tutorial, how-to, reference бүгдээс хайж болно.
