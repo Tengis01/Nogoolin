@@ -1,17 +1,22 @@
 @startuml c4-context
-' US-1 · C4 Level 1 — Nogoolin болон гадаад систем
+' US-1 · C4 Level 1 — Nogoolin, хэрэглэгчид ба гадаад систем
+' Supabase нь Nogoolin-ий өөрийн өгөгдлийн сан (local-first, ADR-011) тул энд биш, C2-т container болж харагдана.
+' SMS provider: FR-ORD-170/230 (planned), нэр дэвшигч verify.mn (D-14).
 !include <C4/C4_Context>
 
-Person(guest, "Зочин", "Бүртгэлгүй: каталог үзэж, inquiry илгээнэ")
-Person(admin, "Админ", "Нэвтэрч inquiry inbox, бүтээгдэхүүн удирдана")
+AddElementTag("planned", $borderStyle=DashedLine())
+AddRelTag("planned", $lineStyle=DashedLine())
 
-System(nogoolin, "Nogoolin", "Шашны бараа үзүүлэх каталог, inquiry, admin (web/PWA)")
+Person(guest, "Зочин", "Бүртгэлгүй: каталог үзэж, «Асуулт асуух»-аар хүсэлт илгээнэ")
+Person(admin, "Админ", "Нэвтэрч хүсэлт, бүтээгдэхүүн, тохиргоог удирдана")
 
-System_Ext(supabase, "Supabase", "Auth (зөвхөн admin), PostgreSQL, Storage")
+System(nogoolin, "Nogoolin", "Шашны барааны каталог, хүсэлт, admin (web/PWA)")
 
-Rel(guest, nogoolin, "Каталог үзэх, inquiry илгээх")
-Rel(admin, nogoolin, "Inquiry status, бүтээгдэхүүн")
-Rel(nogoolin, supabase, "Auth, өгөгдөл, media")
+System_Ext(sms, "SMS provider", "Нэг удаагийн код, мэдэгдэл (төлөвлөсөн; нэр дэвшигч verify.mn)", $tags="planned")
+
+Rel(guest, nogoolin, "Каталог үзэх, хүсэлт илгээх", "HTTPS")
+Rel(admin, nogoolin, "Хүсэлтийн төлөв, бүтээгдэхүүн", "HTTPS")
+Rel(nogoolin, sms, "OTP, «Авахад бэлэн» SMS илгээх", "HTTPS", $tags="planned")
 
 SHOW_LEGEND()
 @enduml

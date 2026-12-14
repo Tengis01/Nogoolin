@@ -1554,3 +1554,9 @@ Confirmed `docs/nogoolin-prototype-a-v4.html` exists and is linked from the docu
 - Owner decision: all docs readable in MN and EN; phased. Phase 1: 17 translations next to their sources (`X.en.md` / `X.mn.md`, tier raw, Claude via Hermes): SRS v2, traceability v2, scope charter, requirements, project goals, roadmap, arc42, 4 ADRs, architecture README + traceability, API README, review/translation guides, docs register. DOC-03 v1.1, DOC-00 v1.17; `i18n.mjs check` now verifies the pairs.
 - Verified: per-file heading/table/list/fence counts, ID sets and inline code equal to the source; `i18n.mjs check` 17 raw, 0 outdated. Owner review pending (tier stays raw).
 - Next: phase 2 (audit, quality, research, diagrams, operations, phase-0 archive).
+
+## 2026-12-14 — Diagram fixes (teacher feedback: activity ≠ flowchart, C4 Context)
+- US-5 `bpmn-process.puml`: decisions without questions, guards on every outgoing edge; IP rate-limit, confirmation and audit-log steps added (FR-INQ-110/140/150/160/330); inquiry → «хүсэлт».
+- US-1 `c4-context.puml`: Supabase removed as external system (own local-first stack, ADR-011); SMS provider added as planned external system (FR-ORD-170/230, D-14). US-2 made consistent (Supabase containers inside Nogoolin). US-3 guards/messages.
+- Verified: PlantUML `-failfast2` and mermaid-cli render OK; PNGs inspected. Owner review pending.
+- Next: ICSI438 Sem10 report/deck images use the new renders.

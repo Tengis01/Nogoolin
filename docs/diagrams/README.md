@@ -19,10 +19,10 @@ Nogoolin-ийн гол диаграмууд энэ хавтаст байна. Ш
 | US | Файл | Агуулга |
 |---|---|---|
 | US-1 | [c4-context.puml](c4-context.puml) | Хэн ашигладаг, ямар гадаад системтэй холбогддог |
-| US-2 | [c4-container.puml](c4-container.puml) | Web (PWA), Mobile (frozen, D-11), API, Supabase ба тэдгээрийн протокол |
-| US-3 | [sequence-inquiry.mmd](sequence-inquiry.mmd) | Inquiry илгээх урсгал, 400/429 алдааны замтай |
+| US-2 | [c4-container.puml](c4-container.puml) | Web (PWA), Mobile (frozen, D-11), API, Supabase (Nogoolin дотор, ADR-011), SMS provider (planned) ба протокол |
+| US-3 | [sequence-inquiry.mmd](sequence-inquiry.mmd) | Хүсэлт илгээх урсгал, 400/429 алдааны замтай |
 | US-4 | [data-model.mmd](data-model.mmd) | Үндсэн 5 хүснэгт, PK/FK, холбоос |
-| US-5 | [bpmn-process.puml](bpmn-process.puml) | Inquiry-г хүлээн авахаас хаах хүртэлх процесс, 3 lane |
+| US-5 | [bpmn-process.puml](bpmn-process.puml) | Хүсэлтийг хүлээн авахаас хаах хүртэлх процесс, 3 lane (UML activity) |
 
 ## US-1 · C4 Context
 ![C4 Context](rendered/c4-context.svg)
@@ -30,16 +30,16 @@ Nogoolin-ийн гол диаграмууд энэ хавтаст байна. Ш
 ## US-2 · C4 Container
 ![C4 Container](rendered/c4-container.svg)
 
-## US-3 · Sequence: inquiry илгээх
+## US-3 · Sequence: хүсэлт илгээх
 ![Sequence](rendered/sequence-inquiry.svg)
 
 ## US-4 · Data model
 ![ER](rendered/data-model.svg)
 
-## US-5 · Inquiry боловсруулах процесс
+## US-5 · Хүсэлт боловсруулах процесс
 ![BPMN](rendered/bpmn-process.svg)
 
-US-5 нь PlantUML activity + swimlane хэлбэртэй; бүрэн BPMN 2.0 тэмдэглэгээ биш.
+US-5 нь PlantUML activity + swimlane хэлбэртэй; бүрэн BPMN 2.0 тэмдэглэгээ биш. Activity-ийн дүрэм: үйлдэл үйл үгээр төгсөнө, decision дээр асуулт бичихгүй, гарах сум бүрт guard (`[хүчинтэй]`).
 
 ## Frozen: хадгална, шинэчлэхгүй
 
@@ -53,6 +53,7 @@ US-5 нь PlantUML activity + swimlane хэлбэртэй; бүрэн BPMN 2.0 �
 
 | Огноо | Өөрчлөлт |
 |---|---|
+| 2026-12-14 | Багшийн зөвлөгөө (activity ≠ flowchart, C4 Context): US-5-ыг guard-тай activity болгож, IP-ийн хязгаар, баталгаа, audit log алхам нэмсэн (FR-INQ-110/140/150/160/330). US-1: Supabase-ийг гадаад системээс хасаж (ADR-011, local-first), SMS provider (planned, FR-ORD-170/230, D-14) нэмсэн; US-2-т Supabase-ийг Nogoolin дотор container болгож C1-тэй нийцүүлсэн. US-3: guard, мессеж. inquiry → «хүсэлт» (termbase). SVG дахин үүсгэсэн. |
 | 2026-12-07 | D-16 (Sem13 audit [#16](https://github.com/Tengis01/Nogoolin/issues/16)): US-1, US-2-оос Customer, OAuth provider; US-3-аас Customer, `optionalAuth`, `customer_id`-ийг хассан, SVG дахин үүсгэсэн. US-4 нь одоогийн DB schema-г (`cart_items`, `inquiries.customer_id`) харуулсан хэвээр; migration-аар хасагдахад шинэчилнэ. |
 | 2026-11-24 | M9: Sem10-ийн 5 эх, SVG, `render.sh`-ийг энэ хавтаст хуулж, canonical байршлыг ICSI438-аас энд шилжүүлсэн. |
 | 2026-10-30 | Sem10-ийн diagram suite-ийг canonical болгож, бусдыг frozen гэж тэмдэглэсэн. |
