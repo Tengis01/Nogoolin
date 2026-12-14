@@ -1560,3 +1560,8 @@ Confirmed `docs/nogoolin-prototype-a-v4.html` exists and is linked from the docu
 - US-1 `c4-context.puml`: Supabase removed as external system (own local-first stack, ADR-011); SMS provider added as planned external system (FR-ORD-170/230, D-14). US-2 made consistent (Supabase containers inside Nogoolin). US-3 guards/messages.
 - Verified: PlantUML `-failfast2` and mermaid-cli render OK; PNGs inspected. Owner review pending.
 - Next: ICSI438 Sem10 report/deck images use the new renders.
+
+## 2026-12-14 — ADR section complete (ICSI438 task 7.4)
+- Added `docs/architecture/adr/README.md` (index of ADR-001…012 + M4-IF-01 as a non-ADR record) and records for ADR-001, 002, 004, 006, 008, 009, 010, 011 built only from their DECISIONS.md rows (no invented options); ADR-012 copied from ICSI438 Sem9.
+- arc42 v0.4 (§9 points to the index; version field fixed), architecture README link, register v1.18.
+- Verified: i18n check 0 outdated; docs-freshness --strict 100%; ICSI438 portal mkdocs --strict OK, sidebar shows ADR-001…012. Owner review pending.

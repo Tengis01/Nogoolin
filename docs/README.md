@@ -7,7 +7,7 @@ next_review: 2027-01-31
 
 # Nogoolin documentation — Document Register
 
-**Doc ID:** DOC-00 · **Хувилбар:** v1.17 draft · **Огноо:** 2026-12-10 · **Owner:** Тэнгис
+**Doc ID:** DOC-00 · **Хувилбар:** v1.18 draft · **Огноо:** 2026-12-14 · **Owner:** Тэнгис
 
 Энэ бол төслийн бүх **албан ёсны баримтын** нэгдсэн бүртгэл. Хичээлийн (ICSI438) хувилбар бүр нь [icsi438-nogoolin](https://gitlab.com/Tengis01/icsi438-nogoolin) repo-д `semN_merged.pdf` хэлбэрээр хэвээр үлдэнэ. Харин төслийн хүчинтэй хувилбар нь **зөвхөн энд** бүртгэгдэнэ.
 
@@ -15,6 +15,7 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Өөрчлөлт |
 |---|---|---|
+| v1.18 | 2026-12-14 | ARC-02: ADR index (`architecture/adr/README.md`), ADR-001, 002, 004, 006, 008…012-ийн бичлэг (decision log-оос; ADR-012 Sem9-ээс). ARC-01 arc42 v0.4. |
 | v1.17 | 2026-12-10 | Үндсэн 16 баримтын орчуулга (`X.en.md` / `X.mn.md`, tier raw): SRS v2, traceability v2, scope, requirements, project, arc42, ADR, API, дүрэм, энэ бүртгэл. DOC-03 v1.1. |
 | v1.16 | 2026-12-09 | ICSI438 Sem14 (EN/MN): хэрэглэгчийн баримт `docs/mn/` (эх) ба `docs/en/` (орчуулга) зэрэгцээ мод болсон (`user-guide/` → `mn/`, `api/public-api.md` → `mn/reference/`); `README.mn.md`. DOC-03 орчуулгын дүрэм нэмсэн, DOC-02 v0.1 → v2.0 (`termbase.csv`, 53 нэр томьёо). QA-08 `scripts/i18n.mjs` + `docs-i18n.yml`, EN/MN MkDocs сайт. TypeDoc-оос user guide-ийг хассан (MkDocs-д шилжсэн). Sem1 мөрийг Sem1 v2.0 (Nogoolin)-д нийцүүлсэн. |
 | v1.15 | 2026-12-07 | OPS-03 CI workflow-ийн лавлах нэмсэн; `packages/shared-types` README ([#19](https://github.com/Tengis01/Nogoolin/issues/19)). |
@@ -94,8 +95,8 @@ next_review: 2027-01-31
 
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
-| ARC-01 | arc42 + C4 | Developer | Хөгжүүлэгч, reviewer | v0.3 | draft (PH2-т D-08/SRS v2-тай нийцүүлнэ). Доторх Sem4 C4 диаграм **frozen**: canonical нь ARC-07 | Sem4 | [architecture/arc42-nogoolin.md](architecture/arc42-nogoolin.md) |
-| ARC-02 | MADR (ADR-003, 005, 007, IF-01) | Developer | Хөгжүүлэгч | — | draft | Sem4 | [architecture/README.md](architecture/README.md) |
+| ARC-01 | arc42 + C4 | Developer | Хөгжүүлэгч, reviewer | v0.4 | draft (PH2-т D-08/SRS v2-тай нийцүүлнэ). Доторх Sem4 C4 диаграм **frozen**: canonical нь ARC-07 | Sem4 | [architecture/arc42-nogoolin.md](architecture/arc42-nogoolin.md) |
+| ARC-02 | ADR-001…012 + M4-IF-01 ([index](architecture/adr/README.md)) | Developer | Хөгжүүлэгч | — | draft | Sem4 | [architecture/README.md](architecture/README.md) |
 | ARC-03 | Architecture traceability (v1 ID) | Developer | Хөгжүүлэгч | — | archived | Sem4 | [architecture/architecture-traceability.md](architecture/architecture-traceability.md) |
 | ARC-04 | SDD загвар | Process | Баримт бичигч | v0.2 | approved | Sem2 | [architecture/sdd-template.md](architecture/sdd-template.md) |
 | ARC-05 | ER, sequence диаграм (phase-0, `agent-context/diagrams/`) | Developer | Хөгжүүлэгч | — | **frozen**; canonical нь ARC-07 | — | [diagrams/README.md](diagrams/README.md), [phase-0/04](phase-0/04-er-diagram.md), [phase-0/05](phase-0/05-sequence-diagrams.md) |
