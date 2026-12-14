@@ -70,16 +70,18 @@ Follow the user's current instructions and applicable nested AGENTS.md.
   (least privilege per role, as in `20261030120000_explicit_table_grants.sql`).
   Never rely on Supabase default privileges: they changed between CLI
   versions and caused C1 (ERRORS.md 2026-10-30).
-- Keep `delivery_enabled=false` until the owner authorizes activation.
-  Delivery means shipping to an address. Under D-12/D-13 (owner, 2026-11-08), guest
-  orders with **store pickup** are allowed in this release (phone + SMS
-  code, no account). They are gated by the admin setting `ordering_enabled`, which
-  is enforced in the service layer, not only hidden in the UI. Designed
-  order/delivery tables do not prove checkout/API implementation. Check the
-  current source before assuming the order API exists.
-  *Previous (until 2026-11-08):* "Designed order/delivery tables do not prove
-  checkout/API implementation; the current cart service is a saved list, not
-  checkout. Gate delivery behavior at the service layer when implementing it."
+- **D-18 (2026-12-14): Nogoolin is a catalog + ordering system with
+  delivery, and it launches with ordering and delivery on.** Inquiry
+  («Асуулт асуух») is a secondary channel, not the main flow. Who delivers
+  (own couriers or a delivery company) is open (D-19): keep the provider
+  behind config, do not hard-code one. Until launch, `delivery_enabled` stays
+  `false` in code; the owner flips it at launch. Delivery means shipping to an
+  address. Guest orders need no account (D-16: phone + SMS code) and are
+  gated by the admin setting `ordering_enabled`, which is enforced in the
+  service layer, not only hidden in the UI. Designed order/delivery tables do
+  not prove checkout/API implementation. Check the current source before
+  assuming the order API exists. Docs that still describe an inquiry-first
+  catalog are out of date (TASKS.md).
 - Before web/Three.js changes read [design.md](agent-context/design.md) and
   relevant [asset contracts](agent-context/ASSET_SPECS.md). Deity stays fixed;
   no lateral camera translation: use camera.setViewOffset with the approved
