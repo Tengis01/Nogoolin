@@ -11,6 +11,8 @@ next_review: 2027-01-31
 
 ## MADR index — M4
 
+Бүх ADR-ийн (001…012) жагсаалт: [adr/README.md](adr/README.md).
+
 | Category | Record | Persona backward link |
 |---|---|---|
 | Tech Stack | [ADR-003: Fastify](adr/adr-003-fastify.md) | W1 P3 → P-NG-03 |

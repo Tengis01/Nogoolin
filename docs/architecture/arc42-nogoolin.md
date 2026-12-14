@@ -7,10 +7,11 @@ next_review: 2027-01-31
 
 # Nogoolin архитектурын баримт бичиг
 
-**arc42 v9 lean profile · ICSI438 Seminar 4 / M4 · Тэнгис · v0.3 draft · 2026-12-07**
+**arc42 v9 lean profile · ICSI438 Seminar 4 / M4 · Тэнгис · v0.4 draft · 2026-12-14**
 
 | Хувилбар | Огноо | Өөрчлөлт | Эх |
 |---|---|---|---|
+| v0.4 | 2026-12-14 | §9: бүх ADR (001…012)-ын жагсаалт [adr/README.md](adr/README.md)-д; Хувилбар талбарыг засав | Ажил 7.4 (ICSI438) |
 | v0.3 | 2026-12-07 | Customer бүртгэл, OAuth, wishlist-ийг хасаж (§6.2 устсан), native mobile-ийг frozen болгосон; coverage-ийг үлдсэн 8 FR-ээр дахин тооцсон | D-16, D-11, D-17; Sem13 audit #11 |
 | v0.2 | 2026-11-15 | Номын UE-4 дасгалын дурдлагыг хассан | ICSI438 Sem4 v0.2 |
 | v0.1 | 2026-09-28 | Анхны хувилбар (M4) | — |
@@ -23,7 +24,7 @@ next_review: 2027-01-31
 |---|---|
 | Төсөл | Nogoolin |
 | Зохиогч | Тэнгис |
-| Хувилбар | v0.2 draft |
+| Хувилбар | v0.4 draft |
 | Requirements baseline | [SRS v1.0](../requirements/srs-v1.0.md) (archive; энэ баримтын FR/NFR ID нь v1.0-ийнх). Одоогийн шаардлага: [SRS v2](../requirements/srs-v2.md) |
 | Public repository | <https://github.com/Tengis01/Nogoolin> |
 | Аргачлал | [arc42 v9](https://arc42.org/download/), [C4 model](https://c4model.com/) ба ADR |
@@ -212,7 +213,7 @@ US-4.3-ийн Tech Stack, Persistence, Interface ангилал бүрд нэг 
 | [ADR-005](adr/adr-005-supabase.md) | Supabase over Firebase/self-hosted PostgreSQL | Accepted | FR-01, FR-07…09, NFR-01/05; бүх data/auth view |
 | [M4-IF-01](adr/m4-if-01-rest-interface.md) | Versioned REST + shared Zod contract | Accepted, existing implementation | FR-01, FR-03…05, FR-07…09, NFR-01/03; C4-02/03 |
 
-ADR-006 Next.js, ADR-010 manual EAS build (D-11-ээр dormant), ADR-011 local-first DB нь [decision log](../../agent-context/DECISIONS.md)-д хэвээр бөгөөд энэ M4-д бүрэн карт болгон давтаагүй.
+Бүх ADR (ADR-001…012), тэдгээрийн одоогийн статус [ADR index](adr/README.md)-д байна: ADR-006 Next.js, ADR-010 manual EAS build (D-11-ээр dormant), ADR-011 local-first DB гэх мэт.
 
 # 10. Чанарын шаардлага
 
