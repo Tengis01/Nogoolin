@@ -7,7 +7,7 @@ next_review: 2027-01-31
 
 # Nogoolin documentation — Document Register
 
-**Doc ID:** DOC-00 · **Хувилбар:** v1.18 draft · **Огноо:** 2026-12-14 · **Owner:** Тэнгис
+**Doc ID:** DOC-00 · **Хувилбар:** v1.19 draft · **Огноо:** 2026-12-14 · **Owner:** Тэнгис
 
 Энэ бол төслийн бүх **албан ёсны баримтын** нэгдсэн бүртгэл. Хичээлийн (ICSI438) хувилбар бүр нь [icsi438-nogoolin](https://gitlab.com/Tengis01/icsi438-nogoolin) repo-д `semN_merged.pdf` хэлбэрээр хэвээр үлдэнэ. Харин төслийн хүчинтэй хувилбар нь **зөвхөн энд** бүртгэгдэнэ.
 
@@ -15,6 +15,7 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Өөрчлөлт |
 |---|---|---|
+| v1.19 | 2026-12-14 | PRJ-01 v0.4 → v0.5: гол зорилго, G2 захиалга + хүргэлт (D-18), хүргэгч нээлттэй R6 (D-19). |
 | v1.18 | 2026-12-14 | ARC-02: ADR index (`architecture/adr/README.md`), ADR-001, 002, 004, 006, 008…012-ийн бичлэг (decision log-оос; ADR-012 Sem9-ээс). ARC-01 arc42 v0.4. |
 | v1.17 | 2026-12-10 | Үндсэн 16 баримтын орчуулга (`X.en.md` / `X.mn.md`, tier raw): SRS v2, traceability v2, scope, requirements, project, arc42, ADR, API, дүрэм, энэ бүртгэл. DOC-03 v1.1. |
 | v1.16 | 2026-12-09 | ICSI438 Sem14 (EN/MN): хэрэглэгчийн баримт `docs/mn/` (эх) ба `docs/en/` (орчуулга) зэрэгцээ мод болсон (`user-guide/` → `mn/`, `api/public-api.md` → `mn/reference/`); `README.mn.md`. DOC-03 орчуулгын дүрэм нэмсэн, DOC-02 v0.1 → v2.0 (`termbase.csv`, 53 нэр томьёо). QA-08 `scripts/i18n.mjs` + `docs-i18n.yml`, EN/MN MkDocs сайт. TypeDoc-оос user guide-ийг хассан (MkDocs-д шилжсэн). Sem1 мөрийг Sem1 v2.0 (Nogoolin)-д нийцүүлсэн. |
@@ -61,7 +62,7 @@ next_review: 2027-01-31
 
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
-| PRJ-01 | Төслийн зорилго (SMART) | Process | Owner, багш | v0.4 | draft | Төслийн менежмент | [project/project-goals.md](project/project-goals.md) |
+| PRJ-01 | Төслийн зорилго (SMART) | Process | Owner, багш | v0.5 | draft | Төслийн менежмент | [project/project-goals.md](project/project-goals.md) |
 | PRJ-02 | Roadmap v2 (PH0–PH8) | Process | Owner, багш | v0.3 | draft | Төслийн менежмент | [project/roadmap.md](project/roadmap.md) |
 | PRJ-03 | Vision | Process | Бүгд | 1.4.0 | archived | — | [phase-0/01-vision.md](phase-0/01-vision.md) |
 | PRJ-04 | Master plan | Process | AI agent, хөгжүүлэгч | — | archived | — | [premium_religious_product_platform_master_plan.md](premium_religious_product_platform_master_plan.md) |
