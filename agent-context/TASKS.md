@@ -1565,3 +1565,8 @@ Confirmed `docs/nogoolin-prototype-a-v4.html` exists and is linked from the docu
 - Added `docs/architecture/adr/README.md` (index of ADR-001…012 + M4-IF-01 as a non-ADR record) and records for ADR-001, 002, 004, 006, 008, 009, 010, 011 built only from their DECISIONS.md rows (no invented options); ADR-012 copied from ICSI438 Sem9.
 - arc42 v0.4 (§9 points to the index; version field fixed), architecture README link, register v1.18.
 - Verified: i18n check 0 outdated; docs-freshness --strict 100%; ICSI438 portal mkdocs --strict OK, sidebar shows ADR-001…012. Owner review pending.
+
+## 2026-12-14 — D-18 ordering + delivery scope recorded (D-19 open)
+- Owner: Nogoolin is a catalog + ordering system with delivery, launching with ordering on; delivery provider (own couriers vs contracted company) open, assumed resolved before launch. Recorded D-18 (amends D-14 (1)–(2)) and Deferred D-19; AGENTS.md product constraint rewritten.
+- Root cause: an earlier chat decision was never written to DECISIONS.md, so docs and the ICSI438 deck kept the inquiry-first wording.
+- Next (D-17 rewrite in place, one commit each): SRS v2.8 → ordering/delivery as Must for launch; project-goals G1/G2 + SMART metric (inquiry → order); scope charter; roadmap; arc42 §1/§3; ADR-002 status (toggle on at launch); public-api; glossary. Owner to supply new SMART metrics — do not invent them.
