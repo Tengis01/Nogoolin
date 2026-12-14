@@ -1,23 +1,27 @@
 @startuml c4-container
 ' US-2 · C4 Level 2 — c4-context.puml-ийн Nogoolin хайрцгийг задлав
+' Supabase-ийн хэсгүүд Nogoolin-ий дотор: local-first өөрийн stack (ADR-011), гадаад систем биш.
+' SMS provider нь C1-тэй ижил гадаад систем (planned, FR-ORD-170/230).
 !include <C4/C4_Container>
 
-Person(guest, "Зочин", "Каталог, inquiry")
-Person(admin, "Админ", "Inquiry inbox")
+AddElementTag("planned", $borderStyle=DashedLine())
+AddRelTag("planned", $lineStyle=DashedLine())
+
+Person(guest, "Зочин", "Каталог, хүсэлт")
+Person(admin, "Админ", "Хүсэлтийн inbox")
 
 System_Boundary(nogoolin, "Nogoolin") {
-  Container(web, "Web + Admin (PWA)", "Next.js 15, TypeScript", "Нийтийн каталог, inquiry form, /admin; PWA manifest, service worker төлөвлөсөн (D-11)")
+  Container(web, "Web + Admin (PWA)", "Next.js 15, TypeScript", "Нийтийн каталог, хүсэлтийн form, /admin; PWA manifest, service worker төлөвлөсөн (D-11)")
   Container(mobile, "Mobile — frozen (D-11)", "Expo, React Native", "Код хадгалагдсан; энэ release-д хөгжүүлэхгүй")
   Container(api, "REST API", "Fastify 5, Node.js", "/api/v1 — Zod шалгалт, RBAC, rate limit")
+  Container(auth, "Auth (Supabase)", "GoTrue, JWT", "Зөвхөн admin session (email)")
+  ContainerDb(db, "PostgreSQL (Supabase)", "Postgres + RLS", "products, categories, inquiries, users (admin)")
+  Container(storage, "Storage (Supabase)", "Object storage", "Бүтээгдэхүүний зураг, GLB")
 }
 
-System_Boundary(supabase, "Supabase (гадаад платформ)") {
-  Container_Ext(auth, "Supabase Auth", "GoTrue, JWT", "Admin session (email)")
-  ContainerDb_Ext(db, "PostgreSQL", "Postgres + RLS", "products, categories, inquiries, users (admin)")
-  Container_Ext(storage, "Storage", "Object storage", "Бүтээгдэхүүний зураг, GLB")
-}
+System_Ext(sms, "SMS provider", "Төлөвлөсөн; нэр дэвшигч verify.mn", $tags="planned")
 
-Rel(guest, web, "Үзэх, inquiry", "HTTPS")
+Rel(guest, web, "Үзэх, хүсэлт илгээх", "HTTPS")
 Rel(admin, web, "/admin", "HTTPS")
 Rel(web, api, "Дуудах", "JSON/REST, HTTPS")
 Rel(mobile, api, "Дуудах (frozen)", "JSON/REST, HTTPS")
@@ -26,6 +30,7 @@ Rel(mobile, auth, "Нэвтрэх (frozen)", "supabase-js, HTTPS")
 Rel(api, auth, "JWT шалгах (getUser)", "HTTPS")
 Rel(api, db, "Унших/бичих", "supabase-js, PostgREST/HTTPS")
 Rel(api, storage, "Media URL, устгах", "HTTPS")
+Rel(api, sms, "OTP, мэдэгдэл илгээх", "HTTPS", $tags="planned")
 
 SHOW_LEGEND()
 @enduml

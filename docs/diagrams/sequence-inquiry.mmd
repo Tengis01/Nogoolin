@@ -1,19 +1,19 @@
-%% US-3 · Inquiry илгээх (POST /api/v1/inquiries)
+%% US-3 · Хүсэлт илгээх (POST /api/v1/inquiries) — FR-INQ-110, 140, 150, 160
 sequenceDiagram
   autonumber
   actor U as Зочин
   participant W as Web (Next.js)
   participant A as REST API (Fastify)
   participant D as PostgreSQL (Supabase)
-  U->>W: Inquiry form бөглөж илгээх
+  U->>W: «Асуулт асуух» form бөглөж илгээнэ
   W->>A: POST /api/v1/inquiries {customer_name, phone, message, product_id}
   A->>A: Zod шалгалт, rate limit
-  alt Буруу өгөгдөл эсвэл лимит хэтэрсэн
-    A-->>W: 400 VALIDATION_ERROR / 429
+  alt алдаатай эсвэл хязгаар хэтэрсэн
+    A-->>W: 400 VALIDATION_ERROR / 429 RATE_LIMIT_EXCEEDED
     W-->>U: Алдааны мессеж
-  else Хүчинтэй
+  else хүчинтэй
     A->>D: INSERT inquiries (status = new)
-    D-->>A: Шинэ inquiry мөр
+    D-->>A: Шинэ хүсэлтийн мөр
     A-->>W: 201 {data: inquiry}
-    W-->>U: Амжилттай илгээгдсэн
+    W-->>U: Хүсэлтийн дугаар, баталгаа
   end
