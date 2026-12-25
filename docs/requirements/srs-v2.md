@@ -1,13 +1,13 @@
 ---
 owner: "@Tengis01"
 cadence: release
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-25
 next_review: 2027-01-31
 ---
 
 # Nogoolin Software Requirements Specification v2
 
-**Doc ID:** REQ-01 · **Төрөл:** Developer · **Стандарт:** ISO/IEC/IEEE 29148 бүтэц, NFR-ийн ангилал нь ISO/IEC 25010 · **Хувилбар:** v2.8 draft · **Огноо:** 2026-12-07 · **Owner:** Тэнгис
+**Doc ID:** REQ-01 · **Төрөл:** Developer · **Стандарт:** ISO/IEC/IEEE 29148 бүтэц, NFR-ийн ангилал нь ISO/IEC 25010 · **Хувилбар:** v2.9 draft · **Огноо:** 2026-12-25 · **Owner:** Тэнгис
 
 ## Баримтын төлөв
 
@@ -27,6 +27,7 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Төрөл | Өөрчлөлт | Эх |
 |---|---|---|---|---|
+| v2.9 | 2026-12-25 | MINOR | Нээлтийн захиалга, хүргэлт, зочны урсгал, онцлох бараа болон шаардлагын тодруулгууд | D-16, D-18, D-33, D-35 |
 | v2.8 | 2026-12-07 | MINOR | Хэрэглэгчийн бүртгэлтэй холбоотой шаардлагыг хасаж (customer нэвтрэлт, OAuth, профайл, өөрийн inquiry түүх, wishlist), auth-ийг admin-only болгосон; Won't шаардлагыг §1.2-ийн жагсаалт руу шилжүүлж, «Өмнөх» мөрүүдийг хассан; §4.8, §4.12 хасагдсан (дугаарлалт тогтвортой) | D-16, D-17, owner 2026-12-07; Sem13 audit #9 |
 | v2.7 | 2026-11-08 | MINOR | OTP-ийн утга (NIST, OWASP), цуцлалтын шалтгаан, `ordering_enabled=false` default, wishlist Won't | D-14 |
 | v2.6 | 2026-11-08 | MINOR | Зочны дэлгүүрээс авах захиалга (FR-ORD, FR-SET-150, FR-ADM-510…640), шүүлтүүр, үйлдлийн өнгө `#1B4634` | D-12, D-13 |
@@ -67,11 +68,11 @@ next_review: 2027-01-31
 | Admin panel (`/admin`), зөвхөн admin нэвтэрнэ (D-16) | ✅ | |
 | Fastify REST API, Supabase | ✅ | |
 | Inquiry («Асуулт асуух»), бүртгэлгүй | ✅ | |
-| Зочны захиалга: сагс төхөөрөмж дээр, SMS код, дэлгүүрээс очиж авах, төлбөр дэлгүүрт (D-12, D-13) | ✅ `ordering_enabled`-ээр нээж/хаана | Хүргэлт, онлайн төлбөр |
-| Admin: захиалгын удирдлага, «Онлайн захиалга» тохиргоо (D-13) | ✅ | Хүргэлтийн тохиргоо (түгжээтэй) |
+| Зочны захиалга: сагс төхөөрөмж дээр, SMS код, хаягаар хүргэлт (D-18) | Нээлтэд заавал | Онлайн төлбөрийн үйлчилгээ сонгоогүй |
+| Admin: захиалгын удирдлага, захиалга ба хүргэлтийн тохиргоо | ✅ | |
 | PWA: суулгах, offline, үзсэн каталог (D-11) | ✅ G7 | Push мэдэгдэл |
 | Native mobile app (Expo) | | D-11 gate: G7 PWA амжилттай болсны дараа (G6) |
-| Хүргэлт, хүргэгч оноох, онлайн төлбөр | | `delivery_enabled=false` |
+| Хаягаар хүргэх зочны захиалга | Нээлтэд заавал | D-18, D-35. Хүргэгч, бүс, үнэ, хугацааг нээлтээс өмнө шийднэ (D-19). |
 | Бүтээгдэхүүн бүрийн 360° viewer | | D-07 |
 | Зургаар хайх, EN хэл | | PH8, D-05 |
 
@@ -106,7 +107,7 @@ next_review: 2027-01-31
 | Admin | Каталог, inquiry, захиалга, тохиргоог удирдах эрхтэй бүртгэл (role `admin`) |
 | Inquiry | Бүтээгдэхүүний тухай нэр, утас, зурвастай асуулга. Захиалга биш. |
 | Сагс | Зочны захиалгын сагс: тухайн browser-ийн local storage-д, бүртгэлгүй (FR-ORD-150). |
-| Очиж авах (pickup) | Захиалагч барааг дэлгүүрээс өөрөө авч, төлбөрөө тэнд төлөх арга. Энэ release-ийн цорын ганц арга. |
+| Очиж авах (pickup) | Захиалагч барааг дэлгүүрээс өөрөө авах арга. Нээлтийн хүргэлтийг орлохгүй. |
 | OTP | SMS-ээр илгээх 6 оронтой, 5 минут хүчинтэй, нэг удаагийн код. Захиалагчийн утсыг баталгаажуулна (FR-ORD-170, NIST SP 800-63B-ийн out-of-band secret). |
 | Захиалгын дугаар | Захиалгын хүн уншихуйц дугаар, жишээ `NG-261108-1234` (FR-ORD-111) |
 | `ordering_enabled` | Admin-ы «Онлайн захиалга» тохиргоо. `false` үед сагс, захиалга нуугдана (FR-SET-150) |
@@ -163,7 +164,7 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 |---|---|
 | Ганц хөгжүүлэгч, семестрийн ачаалал | Хүрээ хатуу. WIP ≤ 2. |
 | Free/starter tier (Supabase, Vercel, Railway) | Хэмжээ, connection-ий хязгаартай. Launch-ийн өмнө тооцно (PH7). |
-| `delivery_enabled=false` (ADR-002) | Хүргэлт идэвхгүй, admin UI-д түгжээтэй (FR-SET-240). Очиж авах захиалгыг `ordering_enabled` тусад нь хаана. |
+| Нээлтийн тохиргоо | Туршилтад хүргэлт хаалттай. Эзэн нээлтээр `ordering_enabled=true`, `delivery_enabled=true` болгоно. |
 | D-07 | Бүтээгдэхүүн бүрийн 3D viewer байхгүй. Зөвхөн зургийн gallery. |
 | D-08, D-13 | Concept C нь үндсэн дизайн. Нэг тогтмол палитр, үндсэн товч `#1B4634`, радиус 6/10/16 px — NFR-MAINT-460. |
 | D-16 | Хэрэглэгчийн бүртгэл байхгүй: асуулга, захиалга, захиалга шалгах нь нэр + утас + SMS кодоор. Нэвтрэлт зөвхөн admin. |
@@ -178,8 +179,8 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 | Owner бодит фото (≥ 3 / бүтээгдэхүүн) болон GLB-г 2026-12-15 гэхэд өгнө | G1/G3-ийн огноо хойшилно ([R1](../project/project-goals.md#7-таамаг-ба-эрсдэл)) |
 | Admin нь энгийн цахим бичиг үсэгтэй | Админы заавар хэрэгтэй болно |
 | Хэрэглэгчид гол төлөв mobile browser-оор орно | Responsive web болон mobile perf нь Must хэвээр |
-| Launch-д төлбөр шаардлагагүй (төлбөрийг дэлгүүрт авахдаа төлнө, D-13) | Төлбөрийн шаардлага PH8-аас урагшилна. Ирээдүйн онлайн төлбөрийн нэр дэвшигч Bonum ↔ QPay (§8, R-01) |
-| SMS gateway PH5-ийн төгсгөлөөс өмнө сонгогдож ажиллана | `ordering_enabled=false`-ээр launch хийж, «Асуулт асуух» үндсэн суваг болно (FR-PUB-430). Энэ нь owner-ийн шийдвэр (D-14) |
+| Төлбөрийн нөхцөлийг нээлтээс өмнө шийднэ | Онлайн төлбөрийн хувилбаруудыг R-01-ээр үнэлнэ. |
+| SMS gateway PH5-ийн төгсгөлөөс өмнө сонгогдож ажиллана | SMS баталгаажуулалт ажиллахгүй бол нээлтийг хойшлуулна. Хүсэлт нь захиалгыг орлохгүй. |
 | Тест local Supabase-тай ажиллана | DB-гүй үед integration тест pass гэж тооцогдохгүй (NFR-MAINT) |
 
 ## 3. Гадаад интерфэйс
@@ -196,7 +197,7 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 | Захиалга `/order/{дугаар}`, `/order-status` (planned) | Баталгаа, захиалга шалгах, явц (FR-ORD-111, 310, 320) |
 | `/admin` | Бүтээгдэхүүн, ангилал, зураг, inquiry inbox, захиалга, тохиргоо («Онлайн захиалга», FR-ADM-510…640) |
 
-Харагдах байдлын эх: [Prototype C](../nogoolin-prototype-c.html) (D-08), [Prototype E](../nogoolin-prototype-e.html) (D-12, D-13). Wireframe v2 нь PH2-т гарна. Кодонд `/signup`, `/profile`, `/wishlist` хуудас үлдсэн; D-16-аар хасагдана.
+Нийтийн вебийн загвар: NG-R4.9.1. Нийтийн веб бүртгэл, профайл, хадгалсан барааны хуудасгүй. Зөвхөн админ нэвтэрнэ (D-16, D-35).
 
 ### 3.2 Программын интерфэйс (`/api/v1`)
 
@@ -310,8 +311,8 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 
 #### FR-AUTH-310 — Эрхийн утгууд
 **Statement:** Систем `user_role` утгуудыг `customer`, `admin`, `delivery_staff` болгон хадгална **shall**. `customer` нь эрхгүй анхдагч утга (FR-AUTH-340); `delivery_staff` нь хүргэлт хүртэл нөөцөлсөн. Аль аль нь ямар ч route эрх өгөхгүй **shall**. `guest` нь нэвтрээгүй төлөв бөгөөд DB-д мөргүй.
-- **Rationale:** Enum-ийг migration-гүйгээр хадгалж, эрхийг зөвхөн `admin`-д өгнө (D-16, ADR-002).
-- **Source:** Phase0 FR-AUTH-008; D-16; code `supabase/migrations/20260716154417_init_schema.sql:9`
+- **Rationale:** Enum-ийг migration-гүйгээр хадгалж, эрхийг зөвхөн `admin`-д өгнө (D-16, ADR-002). `customer` нь зөвхөн «эрхгүй» гэсэн утгатай дотоод нэр; хэрэглэгчийн бүртгэл гэсэн утга агуулахгүй (D-33).
+- **Source:** Phase0 FR-AUTH-008; D-16; D-33; code `supabase/migrations/20260716154417_init_schema.sql:9`
 - **Priority · Phase · Status:** Must · PH3 · implemented (`supabase/migrations/20260716154417_init_schema.sql`)
 - **Verification:** Inspection — enum болон `requireAdmin`-ийг шалгана.
 - **Acceptance:** Enum нь яг 3 утгатай. `customer` эсвэл `delivery_staff` эрхтэй хэрэглэгч `/api/v1/admin/*`-д `403` авна.
@@ -392,11 +393,11 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 
 #### FR-CAT-131 — Идэвхгүй ангиллын бүтээгдэхүүн
 **Statement:** Идэвхгүй ангилалд хамаарах `published` бүтээгдэхүүнийг систем нийтийн жагсаалт, хайлт, sitemap-д харуулахгүй байна **shall**. Шууд slug URL-аар хандахад `404`-ийг буцаана **shall**.
-- **Rationale:** FR-CAT-130-ийн «нийтийн сайтад харагдахгүй» гэсэн утгыг бүрэн болгоно (Complete).
+- **Rationale:** FR-CAT-130-ийн «нийтийн сайтад харагдахгүй» гэсэн утгыг бүрэн болгоно. Owner баталсан (D-33).
 - **Source:** Phase0 FR-CAT-003-ийн тайлбар; одоогийн код нь бүтээгдэхүүнийг ангиллын `is_active`-аар шүүдэггүй (`backend/api/src/repositories/supabase/product.repository.ts`)
 - **Priority · Phase · Status:** Should · PH3 · planned
 - **Verification:** Test — идэвхгүй ангиллын published бүтээгдэхүүнийг жагсаалт, хайлт, slug, sitemap-аар шалгах
-- **Acceptance:** 4 замын аль нь ч уг бүтээгдэхүүнийг харуулахгүй бол pass. (Owner батлах — OPEN.)
+- **Acceptance:** 4 замын аль нь ч уг бүтээгдэхүүнийг харуулахгүй бол pass.
 
 #### FR-CAT-140 — Хоосон ангилал устгах
 **Statement:** Admin бүтээгдэхүүнгүй ангиллыг устгахад систем `204`-ийг буцааж мөрийг устгана **shall**. Бүтээгдэхүүнтэй ангилалд `409 CATEGORY_NOT_EMPTY`-г буцааж юуг ч устгахгүй **shall**.
@@ -701,12 +702,16 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **States:** loading — `loading.tsx` skeleton; empty — FR-PUB-150; error — FR-PUB-150; success — картын grid.
 
 #### FR-PUB-120 — Ангиллаар шүүх
-**Statement:** `/products` хуудасны шүүлтүүрийн «Ангилал» бүлэгт (FR-PUB-180) зочин нэг буюу хэд хэдэн ангиллын checkbox сонгоход систем `/products?category={slug}[,{slug}…]` URL-аар зөвхөн сонгосон ангиллын бүтээгдэхүүнийг харуулж, сонголтыг checkbox-ийн төлвөөр харуулна **shall**. «Ангилал» үндсэн цэсэнд байхгүй (цэс: Нүүр · Бүтээгдэхүүн · Бидний тухай) **shall**.
-- **Rationale:** Phase 0-ийн `/categories/[slug]` URL (FR-PUB-008) хэрэгжээгүй. Одоогийн query-string загвар нь хуваалцах боломжтой бөгөөд sitemap-тай нийцдэг. D-12 (1)(2): ангилал нь цэснээс шүүлтүүрийн бүлэг болсон.
-- **Source:** Phase0 FR-PUB-002, FR-PUB-008; `category-chips.tsx`, `sitemap.ts`; D-12; Prototype E `#/products`
-- **Priority · Phase · Status:** Must · PH5 · partial (нэг ангиллын `?category=` шүүлт implemented, `category-chips.tsx`; олон сонголт, checkbox UI, API-ийн олон `category_slug` planned)
-- **Verification:** Test — нэг ба хоёр ангилал сонгоход URL болон тоо өөрчлөгдөхийг шалгах
-- **Acceptance:** Хариунд сонгоогүй ангиллын бүтээгдэхүүн байхгүй; хоёр ангилал сонгоход хоёулангийнх нь бараа (OR). URL-ыг шинэ tab-д нээхэд ижил үр дүн гарна.
+**Statement:** Ангиллын хуудас `/categories/{slug}` нь тухайн идэвхтэй ангиллын published бүтээгдэхүүнийг харуулна **shall**. `/products` хуудасны шүүлтүүрийн «Ангилал» бүлэгт (FR-PUB-180) зочин нэг ангилал сонгоход систем `/categories/{slug}` руу шилжинэ **shall**. Хоёр ба түүнээс олон ангилал сонгоход систем `/products?category={slug},{slug}…` URL-аар зөвхөн сонгосон ангиллын бүтээгдэхүүнийг харуулж, сонголтыг checkbox-ийн төлвөөр харуулна **shall**. Нэг ангиллын `/products?category={slug}` URL нь `/categories/{slug}` руу `308`-аар шилжинэ **shall**. Идэвхгүй эсвэл байхгүй slug-д `404` буцаана **shall**. «Ангилал» үндсэн цэсэнд байхгүй (цэс: Нүүр · Бүтээгдэхүүн · Бидний тухай) **shall**.
+- **Rationale:** Ангилал бүр хайлтын системд тусдаа, тогтвортой URL-тай байна (D-33; Phase 0 FR-PUB-008). Олон ангиллын хослол нь шүүлтүүр тул query-string-ээр үлдэнэ. D-12 (1)(2): ангилал нь цэснээс шүүлтүүрийн бүлэг болсон.
+- **Source:** Phase0 FR-PUB-002, FR-PUB-008; `category-chips.tsx`, `sitemap.ts`; D-12; D-33; Prototype E `#/products`
+- **Priority · Phase · Status:** Must · PH5 · partial (нэг ангиллын `?category=` шүүлт implemented, `category-chips.tsx`; `/categories/[slug]` route, `308` шилжүүлэлт, олон сонголт, checkbox UI, API-ийн олон `category_slug` planned)
+- **Verification:** Test — `/categories/{slug}`, нэг ба хоёр ангилал сонгох, хуучин URL-ын шилжүүлэлт, идэвхгүй slug
+- **Acceptance:**
+  1. `/categories/{slug}` зөвхөн тухайн ангиллын бараа харуулна.
+  2. Хоёр ангилал сонгоход хоёулангийнх нь бараа (OR) гарна. URL-ыг шинэ tab-д нээхэд ижил үр дүн гарна.
+  3. `/products?category={slug}` → `308` `/categories/{slug}`.
+  4. Идэвхгүй эсвэл байхгүй slug → `404`.
 - **States:** busy — шилжилтийн үед хуучин үр дүн нуугдахгүй; empty — FR-PUB-150.
 
 #### FR-PUB-130 — Ангиллын жагсаалт харуулах
@@ -842,16 +847,16 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Verification:** children
 
 #### FR-PUB-310 — Онцлох бүтээгдэхүүн нүүрэнд
-**Statement:** Нүүр хуудас `is_featured=true` published бүтээгдэхүүнээс 4–8-ыг карт хэлбэрээр харуулна **shall**. Featured бүтээгдэхүүн 0 байвал энэ хэсгийг нууж, каталог руу орох холбоосыг харуулна **shall**.
-- **Rationale:** G1, G3. Одоогийн нүүр хуудас placeholder.
-- **Source:** Phase0 FR-PUB-006; `apps/web/src/app/page.tsx`
-- **Priority · Phase · Status:** Must · PH5 · planned
+**Statement:** Нүүр хуудас `is_featured=true` published бүтээгдэхүүнээс хамгийн ихдээ 4-ийг карт хэлбэрээр харуулна **shall**. Featured бүтээгдэхүүн 0 байвал энэ хэсгийг нууж, каталог руу орох холбоосыг харуулна **shall**.
+- **Rationale:** G1, G3. Каталогийн эхний хуудаснаас үл хамааран онцлох барааг сонгоно.
+- **Source:** Phase0 FR-PUB-006; D-33 (4 бараа); `apps/web/src/components/public/home-catalog.tsx`
+- **Priority · Phase · Status:** Must · PH5 · implemented
 - **Verification:** Test — 0, 3, 10 featured fixture-ээр
-- **Acceptance:** 0 → хэсэг нуугдана. 3 → 3 карт. 10 → 8 карт.
+- **Acceptance:** 0 → хэсэг нуугдана. 3 → 3 карт. 10 → 4 карт.
 - **States:** empty — хэсэг нуугдаж холбоос үлдэнэ; error — хэсэг нуугдаж, интро/нүүр эвдрэхгүй; success — картууд.
 
 #### FR-PUB-320 — Ангиллын мөр нүүрэнд
-**Statement:** Нүүр хуудас бүх идэвхтэй ангиллыг нэг мөрөнд харуулж, ангилал бүр `/products?category={slug}` руу хөтөлнө **shall**.
+**Statement:** Нүүр хуудас бүх идэвхтэй ангиллыг нэг мөрөнд харуулж, ангилал бүр `/categories/{slug}` руу хөтөлнө **shall**.
 - **Source:** WF-HOME-01; D-01
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Demonstration — 6, 8, 10 ангилалтай үед
@@ -868,7 +873,7 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Source:** Phase0 FR-PUB-009; `backend/api/src/controllers/settings.controller.ts`; D-13
 - **Priority · Phase · Status:** Must · PH5 · partial (`delivery_enabled` implemented; `ordering_enabled` planned)
 - **Verification:** Test — token-гүй GET (planned; одоогийн integration suite-д байхгүй)
-- **Acceptance:** `200`, `delivery_enabled=false`, `ordering_enabled` нь DB-ийн утгатай тэнцүү.
+- **Acceptance:** `200`, `delivery_enabled`, `ordering_enabled` нь DB-ийн утгатай тэнцүү.
 
 #### FR-PUB-420 — Захиалгын UI нуух
 **Statement:** `delivery_enabled=false` үед web болон mobile нь хүргэлтийн сонголт, хүргэлтийн хаяг, онлайн төлбөрийн UI-г харуулахгүй байна **shall**. Сагс, checkout-ыг харуулах эсэхийг `ordering_enabled` (FR-PUB-430) шийднэ **shall**.
@@ -1011,14 +1016,16 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **States:** empty-filter нь FR-INQ-310-ийг үз.
 
 #### FR-INQ-330 — Төлөв шинэчлэх
-**Statement:** Admin `PATCH /api/v1/admin/inquiries/{id}/status`-аар `new`, `contacted`, `closed`-ийн аль нэгийг өгөхөд систем шинэ төлөвтэй мөрийг `200`-аар буцааж, audit log-д бүртгэнэ **shall**. Буруу утганд `400`, байхгүй ID-д `404 INQUIRY_NOT_FOUND` буцаана **shall**. Web хүснэгт нь мөр бүрт дараагийн алхмыг (new→«Холбогдсон», contacted→«Хаах») санал болгож, `closed`-ийг `contacted` руу дахин нээх боломж олгоно **shall**.
-- **Rationale:** Хариу өгсөн эсэхийг хянах (G2 хэмжүүр).
-- **Source:** Phase0 FR-INQ-005; v1.0 FR-09; code `backend/api/src/services/inquiry.service.ts:114`, `apps/web/src/components/admin/inquiry-table.tsx:23-28`
-- **Priority · Phase · Status:** Must · PH4 · implemented (`backend/api/src/services/inquiry.service.ts`)
-- **Verification:** Test — `inquiry-cart.integration.test.ts` («PATCH … → 200; unknown 404; customer 403»). Audit мөрийн шалгалт planned.
+**Statement:** Admin `PATCH /api/v1/admin/inquiries/{id}/status`-аар төлөвийг зөвхөн `new → contacted`, `contacted → closed` гэсэн дарааллаар солино **shall**. Зөвшөөрөгдсөн шилжилтэд систем шинэ төлөвтэй мөрийг `200`-аар буцааж, audit log-д бүртгэнэ **shall**. Бусад шилжилтэд (`new → closed`, буцах, `closed`-оос гарах, ижил төлөв) `409` буцааж, төлөвийг өөрчлөхгүй **shall**. Шилжилтийн дүрмийг service давхаргад шалгана **shall**. Буруу утганд `400`, байхгүй ID-д `404 INQUIRY_NOT_FOUND` буцаана **shall**. Web хүснэгт нь мөр бүрт зөвхөн дараагийн алхмыг (new→«Холбогдсон», contacted→«Хаах») санал болгоно; `closed` мөрөнд төлөв солих товч байхгүй **shall**.
+- **Rationale:** Хариу өгсөн эсэхийг хянах (G2 хэмжүүр). Хаагдсан асуулгыг дахин нээхгүй (D-33): шинэ хүсэлт бол шинэ асуулга.
+- **Source:** Phase0 FR-INQ-005; v1.0 FR-09; D-33; code `backend/api/src/services/inquiry.service.ts:114`, `apps/web/src/components/admin/inquiry-table.tsx:23-28`
+- **Priority · Phase · Status:** Must · PH4 · partial (төлөвийн утгын шалгалт ба audit implemented, `backend/api/src/services/inquiry.service.ts`; дарааллын шалгалт `409` planned — одоогийн код ямар ч шилжилтийг зөвшөөрч, UI нь `closed`-ийг дахин нээх товчтой)
+- **Verification:** Test — `inquiry-cart.integration.test.ts` («PATCH … → 200; unknown 404; customer 403»). Шилжилт бүрийн `409` болон audit мөрийн шалгалт planned.
 - **Acceptance:**
-  1. Зөв утга бүрт `200` буцаж, audit-д `action`, `entity_id`, шинэ status бүхий мөр нэмэгдэнэ.
-  2. `status=done` → `400`. Байхгүй ID → `404`. customer → `403`.
+  1. `new → contacted`, `contacted → closed` бүрт `200` буцаж, audit-д `action`, `entity_id`, шинэ status бүхий мөр нэмэгдэнэ.
+  2. `new → closed`, `contacted → new`, `closed → *` → `409`, DB-ийн төлөв өөрчлөгдөхгүй, audit мөр нэмэгдэхгүй.
+  3. `status=done` → `400`. Байхгүй ID → `404`. Эрхгүй хэрэглэгч → `403`.
+  4. `closed` мөрөнд төлөв солих товч 0.
 - **States:**
   - busy: тухайн мөрийн товч идэвхгүй;
   - error: мөр дээр inline мессеж, төлөв хуучнаараа;
@@ -1031,6 +1038,18 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Priority · Phase · Status:** Could · PH5 · planned
 - **Verification:** Test — 2 ажлын өдрийн өмнө үүссэн `new` fixture дээр шалгана.
 - **Acceptance:** Шошго зөвхөн хугацаа хэтэрсэн `new` мөр дээр гарна. Өнгөөр дангаар бус, текстээр илэрхийлэгдэнэ.
+
+#### FR-INQ-350 — Шинэ асуулгын email мэдэгдэл
+**Statement:** Шинэ асуулга амжилттай үүсэх бүрт (FR-INQ-110) систем тохиргоонд заасан admin email хаяг руу нэг email илгээнэ **should**. Email нь зөвхөн асуулгын ID, үүссэн огноо, тухайн асуулгыг admin inbox-д шууд нээх холбоосыг агуулна **shall**. Захиалагчийн нэр, утас, зурвас, бүтээгдэхүүний нэр email-д орохгүй **shall**. Email илгээлт бүтэлгүйтвэл асуулга хадгалагдаж, зочинд `201` хэвээр буцаж, алдаа server log-д бүртгэгдэнэ **shall**. Admin email хаяг тохируулаагүй үед email илгээхгүй **shall**.
+- **Rationale:** G2-ийн «1 ажлын өдөрт хариулах» зорилт. Admin шинэ асуулгыг inbox-оо нээлгүйгээр мэдэж, холбоосоор шууд буцаж холбогдоно. Хувийн мэдээлэл email-ээр дамжихгүй, зөвхөн нэвтэрсэн admin inbox-оос харагдана (D-33, NFR-SEC-500).
+- **Source:** D-33 (owner 2026-12-15); project-goals G2
+- **Priority · Phase · Status:** Should · PH5 · planned. Email үйлчилгээ сонгогдоогүй (§8).
+- **Verification:** Test — email provider mock: асуулга үүсгэхэд 1 дуудлага; email-ийн биед нэр, утас, зурвас 0; provider алдаатай үед `201` ба inquiry мөр 1.
+- **Acceptance:**
+  1. Нэг асуулгад email ≤ 1.
+  2. Email-ийн холбоос нь нэвтэрсэн admin-д тухайн асуулгыг нээнэ, нэвтрээгүй үед admin нэвтрэх хуудас руу шилжинэ.
+  3. Email-д хувийн мэдээллийн талбар 0.
+  4. Provider алдаа нь асуулга үүсгэхийг бүтэлгүйтүүлэхгүй.
 
 ### 4.9 Admin панел (FR-ADM)
 
@@ -1130,10 +1149,10 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Acceptance:** 1) «Болих» үед утга өөрчлөгдөхгүй. 2) Амжилттай үед нийтийн хариу FR-SET-150-ийн хугацаанд шинэчлэгдэж, audit-д 1 мөр. 3) API алдааны үед switch хуучин төлөвтэй.
 - **States:** busy — switch disabled, «Хадгалж байна…»; error — «Хадгалж чадсангүй. Дахин оролдоно уу.»; success — «Хадгалагдлаа».
 
-#### FR-ADM-520 — Хүргэлтийн түгжээтэй тохиргоо
-**Statement:** Тохиргооны хуудас «Хүргэлт» тохиргоог идэвхгүй (disabled) control-оор, «Унтраалттай. Хүргэлт идэвхжих хүртэл түгжээтэй.» тайлбартай харуулна **shall**. Түүнийг UI-аас өөрчлөх боломжгүй **shall** (FR-SET-240).
-- **Rationale:** D-13 (3); ADR-002.
-- **Source:** D-13; Prototype E `#/admin/settings`
+#### FR-ADM-520 — Хүргэлтийн төлөв
+**Statement:** Админ дэлгэц хүргэлтийн бодит төлөвийг зөвхөн унших горимоор харуулна **shall** (FR-SET-240).
+- **Rationale:** Нээлтийн тохиргоог эзэн удирдана.
+- **Source:** D-18, D-35
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Inspection — control `disabled`, тайлбар `aria-describedby`-аар холбогдсон
 - **Acceptance:** Control дарагдахгүй, API хүсэлт явахгүй.
@@ -1282,13 +1301,13 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Verification:** Test — toggle `false`: UI-гүй шууд захиалга, OTP хүсэлт → `403`, `orders` мөр 0, SMS mock дуудлага 0; lookup ба admin төлөв солих → ажиллана
 - **Acceptance:** Дээрх 3 нөхцөл бүгд хангагдана.
 
-#### FR-SET-240 — Хүргэлтийн түгжээ
-**Statement:** Энэ release-д `delivery_enabled`-ийг өөрчлөх admin API endpoint байхгүй, admin UI-д түгжээтэй (FR-ADM-520) байна **shall**. API нь `fulfilment=delivery`-тэй захиалгыг `403 FEATURE_DISABLED`-ээр татгалзана **shall**.
-- **Rationale:** ADR-002; AGENTS.md: owner зөвшөөрөх хүртэл `delivery_enabled=false`. D-13 (3): хүргэлт нь түгжээтэй, идэвхгүй тохиргоо.
-- **Source:** D-13; ADR-002
+#### FR-SET-240 — Хүргэлтийг нээлтээр идэвхжүүлэх
+**Statement:** Эзэн нээлтээр `delivery_enabled`-ийг асаана. Админ UI болон API-аар энэ утгыг өөрчлөхгүй **shall**. Хүргэлт хаалттай үед API хүргэлтийн захиалгыг `403 FEATURE_DISABLED`-ээр татгалзана **shall**.
+- **Rationale:** Анхны seed болон нээлтийн тохиргоо ялгаатай.
+- **Source:** D-18, D-35
 - **Priority · Phase · Status:** Must · PH5 · planned
-- **Verification:** Inspection — settings endpoint нь зөвхөн `ordering_enabled`-ийг өөрчилнө; Test — `fulfilment=delivery` → `403`
-- **Acceptance:** `delivery_enabled`-ийг API-аар өөрчлөх зам 0. Хүргэлттэй захиалга 0.
+- **Verification:** Хоёр тохиргооны бүх хослолоор хүргэлтийн хүсэлт шалгана.
+- **Acceptance:** Аль нэг хаалттай бол `403`, хоёул нээлттэй бөгөөд хүсэлт хүчинтэй бол `201`.
 
 ### 4.11 Нээлтийн интро (FR-INTRO)
 
@@ -1464,12 +1483,14 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Verification:** children
 
 #### FR-AUD-110 — Өөрчлөх үйлдлийг бүртгэх
-**Statement:** Admin бүтээгдэхүүн, ангилал, зураг, inquiry-ийн төлөв, захиалгын төлөв (цуцлах шалтгаан орно), тохиргоог үүсгэх, засах, устгах үйлдэл бүр амжилттай болсны дараа систем нэг audit мөр нэмнэ **shall**.
-- **Rationale:** Хариуцлага, алдааны шинжилгээ.
-- **Source:** Phase0 FR-AUD-001; code `backend/api/src/services/product.service.ts:153`, `media.service.ts:190`, `category.service.ts`, `inquiry.service.ts`
-- **Priority · Phase · Status:** Must · PH3 · implemented (`backend/api/src/services/product.service.ts`; захиалга, тохиргооны хэсэг planned). Үндсэн бичилт ба audit бичилт нь атомик биш (кодын тайлбар).
-- **Verification:** Test — CRUD үйлдэл бүрийн дараа `audit_logs`-ийн мөрийн тоог шалгана (planned).
-- **Acceptance:** Амжилттай үйлдэл бүрт яг 1 мөр нэмэгдэнэ. Бүтэлгүй (4xx) үйлдэлд мөр нэмэгдэхгүй.
+**Statement:** Admin бүтээгдэхүүн, ангилал, зураг, inquiry-ийн төлөв, захиалгын төлөв (цуцлах шалтгаан орно), тохиргоог үүсгэх, засах, устгах үйлдэл бүр амжилттай болсны дараа систем нэг audit мөр нэмнэ **shall**. Үндсэн өөрчлөлт болон түүний audit мөр нэг DB transaction-д (DB function) бичигдэх бөгөөд аль нэг нь бүтэлгүйтвэл хоёулаа хадгалагдахгүй **shall**.
+- **Rationale:** Хариуцлага, алдааны шинжилгээ. Audit-гүй өөрчлөлт үлдэхгүй (D-33).
+- **Source:** Phase0 FR-AUD-001; D-33; code `backend/api/src/services/product.service.ts:153`, `media.service.ts:190`, `category.service.ts`, `inquiry.service.ts`
+- **Priority · Phase · Status:** Must · PH3 · partial (audit бичилт implemented, `backend/api/src/services/product.service.ts`; атомик transaction, захиалга, тохиргооны хэсэг planned — одоогийн код үндсэн бичилт ба audit-ийг тусад нь бичдэг)
+- **Verification:** Test — CRUD үйлдэл бүрийн дараа `audit_logs`-ийн мөрийн тоог шалгана; audit insert-ийг хүчээр бүтэлгүйтүүлж үндсэн өөрчлөлт rollback болохыг шалгана (planned).
+- **Acceptance:**
+  1. Амжилттай үйлдэл бүрт яг 1 мөр нэмэгдэнэ. Бүтэлгүй (4xx) үйлдэлд мөр нэмэгдэхгүй.
+  2. Audit бичилт бүтэлгүйтвэл үндсэн өөрчлөлт DB-д 0, API нь `500` буцаана.
 
 #### FR-AUD-120 — Бүртгэлийн талбарууд
 **Statement:** Audit мөр бүр `admin_id`, `action`, `entity_type`, `entity_id`, `metadata` (JSON), `created_at`-тай байна **shall**.
@@ -1480,12 +1501,12 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Acceptance:** 6 багана байна. `admin_id`, `action`, `entity_type`, `created_at` нь `not null`.
 
 #### FR-AUD-130 — Зөвхөн нэмэх (append-only)
-**Statement:** `anon` болон `authenticated` (admin орно) role-ууд audit мөрийг засах эсвэл устгах боломжгүй байна **shall**. API-д audit засах/устгах endpoint байхгүй **shall**.
-- **Rationale:** Бүртгэлийн итгэлцэл.
-- **Source:** Phase0 FR-AUD-003; code `supabase/migrations/20260716154420_rls_policies.sql:254-266` (UPDATE/DELETE policy байхгүй)
-- **Priority · Phase · Status:** Must · PH3 · implemented (`supabase/migrations/20260716154420_rls_policies.sql`; `supabase/migrations/20261030120000_explicit_table_grants.sql`: `service_role` ч зөвхөн `select, insert`). Append-only нь одоо DB grant-аар бүх role-д хатуужсан.
-- **Verification:** Test — admin session-ээр `update`/`delete` оролдоно. Inspection — repository-д update/delete функц байхгүй эсэхийг шалгана.
-- **Acceptance:** Оролдлого бүр 0 мөрөнд нөлөөлнө эсвэл алдаа буцаана. `audit-log.repository.ts`-д зөвхөн `log` байна.
+**Statement:** `anon` болон `authenticated` (admin орно) role-ууд audit мөрийг засах эсвэл устгах боломжгүй байна **shall**. API-д audit засах/устгах endpoint байхгүй **shall**. `audit_logs` хүснэгтэд `UPDATE`, `DELETE`, `TRUNCATE`-ийг бүх role-д (`service_role` орно) татгалзах DB trigger байна **shall**.
+- **Rationale:** Бүртгэлийн итгэлцэл. Grant нь өөрчлөгдөж болох тул trigger нь хоёр дахь хамгаалалт (D-33).
+- **Source:** Phase0 FR-AUD-003; D-33; code `supabase/migrations/20260716154420_rls_policies.sql:254-266` (UPDATE/DELETE policy байхгүй)
+- **Priority · Phase · Status:** Must · PH3 · partial (grant implemented: `supabase/migrations/20260716154420_rls_policies.sql`, `supabase/migrations/20261030120000_explicit_table_grants.sql` — `service_role` ч зөвхөн `select, insert`; DB trigger planned, шинэ migration)
+- **Verification:** Test — admin session болон `service_role`-оор `update`/`delete`/`truncate` оролдоно. Inspection — repository-д update/delete функц байхгүй эсэхийг шалгана.
+- **Acceptance:** Оролдлого бүр алдаа буцааж 0 мөрөнд нөлөөлнө. `audit-log.repository.ts`-д зөвхөн `log` байна. Trigger-ийг migration-д шалгана.
 
 #### FR-AUD-140 — Audit log харах
 **Statement:** Admin `/admin/audit` хуудсанд audit мөрийг newest-first, 20 мөрөөр хуудаслан, `action` болон `entity_type`-аар шүүж харна **shall**.
@@ -1514,20 +1535,18 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 
 ### 4.14 Захиалга (FR-ORD)
 
-> **D-12, D-13:** Энэ release-д зочин бүртгэлгүйгээр **дэлгүүрээс очиж авах** захиалга өгнө. Захиалгыг admin `ordering_enabled`-ээр (FR-SET-150) нээж, хаана. Хүргэлт, хүргэгч оноох, онлайн төлбөр идэвхгүй хэвээр (`delivery_enabled=false`, ADR-002). Захиалгын хүснэгтүүд (`orders`, `order_items`, `delivery_assignments`) болон RLS migration-д бий, гэхдээ одоогийн schema зочны захиалгад тохирохгүй (`orders.customer_id`, `address` нь `not null`) тул шинэ migration хэрэгтэй (append-only). [Prototype E](../nogoolin-prototype-e.html) нь mock өгөгдөлтэй дизайны лавлагаа, хэрэгжилтийн нотолгоо биш. Захиалгын priority нь Should: `ordering_enabled=false`-ээр launch хийж болох бөгөөд inquiry (Must) нь баталгаат суваг хэвээр (§8).
->
-> **v2.7 (D-14):** Owner баталсан (2026-11-08): зочны захиалга **Should** хэвээр — захиалга унтраалттай үед ч сайт нээгдэж, каталог болон «Асуулт асуух»-ыг харуулна. `ordering_enabled`-ийн default `false`, admin асаана (FR-SET-150). OTP-ийн утгууд NIST SP 800-63B-4, OWASP-ийг дагана (FR-ORD-170, FR-ORD-171, NFR-SEC-253, NFR-SEC-270). Цуцлалт нь timeline-ийн алхам биш (FR-ORD-240, FR-ORD-320). Төлбөр энэ release-д дэлгүүрт хэвээр (FR-ORD-180 өөрчлөгдөөгүй); онлайн төлбөр, е-баримт нь §8 / R-01.
+> **D-18, D-35:** Зочны захиалга, хаягаар хүргэлт нь нээлтийн зайлшгүй нөхцөл. Хүсэлт нь нэмэлт суваг. Очиж авах хувилбар, хүргэлтийн нөхцөл D-19-өөр шийдэгдэнэ. Зочны захиалгын migration, API, SMS, хүргэлтийн бодит туршилт хийгдээгүй.
 
 #### FR-ORD-100 — Захиалга өгөх
-**Statement:** `ordering_enabled=true` үед зочин бүртгэл, нэвтрэлтгүйгээр сагсандаа бараа хийж, утсаа SMS кодоор баталгаажуулан дэлгүүрээс очиж авах захиалга өгнө **shall**. Захиалга өгөх, шалгахад нэвтрэлт шаардахгүй **shall**.
-- **Rationale:** D-12 (6), D-13. Бүртгэл үүсгэлгүйгээр бараагаа нөөцлөнө; төлбөр, хүргэлтгүй тул эрсдэл бага.
-- **Source:** Owner шийдвэр D-12 (2026-11-03), D-13 (2026-11-08); Phase0 FR-ORD-001…004; Prototype E `#/cart`, `#/checkout`, `#/order/<no>`, `#/order-status`
-- **Priority · Phase · Status:** Should · PH5 · planned
+**Statement:** Нээлтэд зочин бүртгэлгүйгээр сагсандаа бараа хийж, утсаа SMS кодоор баталгаажуулан хаягаар хүргүүлэх захиалга өгнө **shall**. Захиалга өгөх, шалгахад нэвтрэлт шаардахгүй **shall**.
+- **Rationale:** Зочин бүртгэл үүсгэлгүйгээр захиална.
+- **Source:** D-16, D-18, D-35
+- **Priority · Phase · Status:** Must · PH5 · planned
 - **Verification:** children
 
 #### FR-ORD-110 — Захиалга үүсгэх
-**Statement:** `ordering_enabled=true` үед зочин OTP-оор (FR-ORD-170) баталгаажсан утастай хүчинтэй захиалгыг `POST /api/v1/orders`-оор илгээхэд систем захиалгыг `status=received` («Хүлээн авсан»), `fulfilment=pickup`-тайгаар `orders` болон `order_items`-д нэг transaction-оор хадгалж, `201` болон захиалгын дугаарыг (FR-ORD-111) буцаана **shall**. Баталгаажаагүй утас, хүчингүй сагс эсвэл хаалттай тохиргооны (FR-SET-230) үед мөр үүсгэхгүй **shall**.
-- **Source:** Phase0 FR-ORD-001; D-12, D-13
+**Statement:** Захиалга болон хүргэлт нээлттэй үед `POST /api/v1/orders` нь OTP-оор баталгаажсан утас, хүчинтэй сагс, хаягтай захиалгыг `status=received`, `fulfilment=delivery` утгаар `orders` болон `order_items`-д нэг transaction-оор хадгалж, `201` болон захиалгын дугаар буцаана **shall**. Шалгалт амжилтгүй бол мөр үүсгэхгүй **shall**.
+- **Source:** D-16, D-18, D-35
 - **Priority · Phase · Status:** Should · PH5 · planned (захиалгын route байхгүй)
 - **Verification:** Test — API integration: баталгаажсан хүсэлт → `201`; OTP-гүй → `401`; `ordering_enabled=false` → `403 FEATURE_DISABLED`; ижил хүсэлтийг давтах
 - **Acceptance:** 1) `201`, нэг `orders` мөр, сагсны мөр бүрт нэг `order_items` мөр. 2) Алдааны үед хэсэгчилсэн мөр үлдэхгүй. 3) Нэг баталгаажуулалтаар хоёр захиалга үүсэхгүй (давтан илгээлт idempotent).
@@ -1592,28 +1611,28 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **States:** busy — «Код илгээж байна…»; error — «Код буруу байна», «Кодын хугацаа дууссан — дахин илгээнэ үү», «SMS илгээж чадсангүй. Дахин оролдоно уу.»; success — захиалга илгээгдэнэ.
 
 #### FR-ORD-171 — Код дахин илгээх ба оролдлогын хязгаар
-**Statement:** «Кодыг дахин илгээх» товч өмнөх илгээлтээс 60 секундийн дараа идэвхжиж, хүлээх хугацааг («Кодыг дахин илгээх (42 сек)») харуулна **shall**. API нь 60 секундээс өмнөх дахин илгээх хүсэлтэд SMS илгээхгүй **shall**. Нэг кодод 5 буруу оролдлогын дараа систем тухайн кодыг хүчингүй болгож, шинэ код авахыг шаардана **shall**. NFR-SEC-253-ийн хязгаар хэтэрвэл `429 RATE_LIMIT_EXCEEDED` буцааж, хүлээх хугацааг заасан мессеж («Хэт олон оролдлого хийлээ. 1 минутын дараа дахин оролдоно уу.») харуулна **shall**. Оруулсан нэр, утас хадгалагдана **shall**.
-- **Rationale:** Код таах (10⁶ хувилбар), SMS-ийн зардал, spam-аас хамгаална. Нэг утсанд цагт хамгийн ихдээ 5 код × 5 оролдлого = 25 буруу оролдлого боломжтой (NFR-SEC-253). NIST SP 800-63B-4 §3.2.2, §3.1.3.2 нь шинэ код олгоход тэглэгддэггүй, дараалсан буруу оролдлогын тоолуурыг (≤ 100) шаарддаг; цагийн хязгаар дангаараа үүнийг урт хугацаанд хангахгүй тул ийм тоолуур нэмэх эсэх нь §8-д нээлттэй.
-- **Source:** D-13; Prototype E (`RESEND_S = 60`); D-14 (owner 2026-11-08): NIST SP 800-63B-4 §3.2.2, OWASP Authentication cheat sheet (§1.5).
+**Statement:** «Кодыг дахин илгээх» товч өмнөх илгээлтээс 60 секундийн дараа идэвхжиж, хүлээх хугацааг («Кодыг дахин илгээх (42 сек)») харуулна **shall**. API нь 60 секундээс өмнөх дахин илгээх хүсэлтэд SMS илгээхгүй **shall**. Нэг кодод 5 буруу оролдлогын дараа систем тухайн кодыг хүчингүй болгож, шинэ код авахыг шаардана **shall**. Систем нэг утасны сүүлийн 24 цагийн буруу оролдлогыг шинэ код олгоход тэглэхгүйгээр тоолж, 20 хүрмэгц тухайн утсанд 24 цагийн турш код илгээх, шалгахыг түр хаана **shall**. NFR-SEC-253-ийн хязгаар хэтэрвэл `429 RATE_LIMIT_EXCEEDED` буцааж, хүлээх хугацааг заасан мессеж («Хэт олон оролдлого хийлээ. 1 минутын дараа дахин оролдоно уу.») харуулна **shall**. Оруулсан нэр, утас хадгалагдана **shall**.
+- **Rationale:** Код таах (10⁶ хувилбар), SMS-ийн зардал, spam-аас хамгаална. Нэг утсанд цагт хамгийн ихдээ 5 код × 5 оролдлого = 25 буруу оролдлого боломжтой (NFR-SEC-253). NIST SP 800-63B-4 §3.2.2, §3.1.3.2 нь шинэ код олгоход тэглэгддэггүй, дараалсан буруу оролдлогын тоолуурыг (≤ 100) шаарддаг; цагийн хязгаар дангаараа үүнийг урт хугацаанд хангахгүй тул утсанд 24 цагт 20 гэсэн тоолуур нэмсэн (D-33).
+- **Source:** D-13; Prototype E (`RESEND_S = 60`); D-14 (owner 2026-11-08): NIST SP 800-63B-4 §3.2.2, OWASP Authentication cheat sheet (§1.5); D-33 (24 цагийн тоолуур).
 - **Priority · Phase · Status:** Should · PH5 · planned
-- **Verification:** Test — 60 s-ээс өмнө дахин илгээх (UI disabled, API `429`); 6 дахь оролдлого
-- **Acceptance:** 1) Товч 60 s `aria-disabled`; тоолуур screen reader-т секунд тутам зарлагдахгүй. 2) 5 буруу оролдлогын дараа зөв код ч татгалзагдана. 3) Мессежид HTTP код байхгүй (NFR-USE-220).
+- **Verification:** Test — 60 s-ээс өмнө дахин илгээх (UI disabled, API `429`); 6 дахь оролдлого; 4 өөр кодоор нийт 20 буруу оролдлогын дараах 21 дэх хүсэлт
+- **Acceptance:** 1) Товч 60 s `aria-disabled`; тоолуур screen reader-т секунд тутам зарлагдахгүй. 2) 5 буруу оролдлогын дараа зөв код ч татгалзагдана. 3) Мессежид HTTP код байхгүй (NFR-USE-220). 4) 24 цагт 20 буруу оролдлогын дараа тухайн утсанд SMS 0, зөв код ч татгалзагдаж `429` буцна; 24 цагийн дараа дахин боломжтой.
 
-#### FR-ORD-180 — Зөвхөн очиж авах, төлбөр дэлгүүрт
-**Statement:** `delivery_enabled=false` үед checkout нь хүргэлтийн сонголтгүй, «Дэлгүүрээс очиж авна» гэсэн нэг арга болон дэлгүүрийн хаягийг харуулна **shall**. Энэ release-д онлайн төлбөр байхгүй; checkout болон баталгааны хуудас «Төлбөрийг дэлгүүрт авахдаа төлнө» гэж бичнэ **shall**. API нь `fulfilment=delivery` хүсэлтийг татгалзана (FR-SET-240) **shall**.
-- **Rationale:** D-12 (6): хүргэлт бий болох хүртэл зөвхөн очиж авна. ADR-002.
-- **Source:** D-12, D-13; ADR-002; Prototype E `#/checkout`
-- **Priority · Phase · Status:** Should · PH5 · planned
-- **Verification:** Inspection — checkout-д хүргэлт, хаяг, картын талбар байхгүй; Test — `fulfilment=delivery` → `403`
-- **Acceptance:** Хүргэлт, онлайн төлбөрийн элемент 0. Дэлгүүрийн хаяг харагдана.
+#### FR-ORD-180 — Хаягаар хүргүүлэх захиалга
+**Statement:** Нээлтэд систем хүргэлтийн хаягийг шалгаж, үйлчилгээний бүс, үнэ, хугацаа болон төлбөрийн нөхцөлийг баталгаажуулахаас өмнө харуулна **shall**. Хүргэлт хаалттай үед API хүргэлтийн захиалгыг татгалзана **shall**.
+- **Rationale:** Үйлчилгээний нөхцөлийг урьдчилан мэдэгдэнэ.
+- **Source:** D-18, D-19, D-35
+- **Priority · Phase · Status:** Must · PH5 · planned
+- **Verification:** Хаягтай, хаяггүй, бүсээс гадуур, хүргэлт хаалттай тохиолдлыг UI болон API дээр шалгана.
+- **Acceptance:** Нээлттэй үед зөв хаягтай захиалга бүртгэгдэнэ. Хаяг дутуу, бүсээс гадуур эсвэл хүргэлт хаалттай үед захиалга үүсэхгүй.
 
 #### FR-ORD-190 — Нийт дүн, далд төлбөргүй
-**Statement:** Захиалгыг батлахаас өмнө checkout нь мөр бүрийн нэр, тоо, нэгжийн үнэ, мөрийн дүн болон нийт дүнг MNT-ээр харуулна **shall**. Нийт дүн нь FR-ORD-130-ийн Σ-тэй тэнцэж, хүргэлт, үйлчилгээний хураамж зэрэг нэмэлт төлбөр агуулахгүй **shall**. Серверийн үнэ харуулсан үнээс өөр болсон бол систем захиалга үүсгэхгүйгээр шинэ дүнг харуулж, дахин батлуулна **shall**.
-- **Rationale:** D-13: далд төлбөргүй. Дэлгүүрт төлөх дүн checkout-д харсантай ижил.
+**Statement:** Баталгаажуулахын өмнө барааны нэр, тоо, нэгжийн үнэ, мөрийн дүн, хүргэлтийн үнэ, нийт дүнг MNT-ээр харуулна **shall**. Нийт дүн нь барааны нийлбэр дээр хүргэлтийн үнийг нэмсэнтэй тэнцэнэ. Үнэ өөрчлөгдвөл захиалга үүсгэхгүйгээр шинэ дүнг дахин батлуулна **shall**.
+- **Rationale:** Зочин төлөх дүнгээ урьдчилан мэднэ (D-18).
 - **Source:** D-13; Prototype E `#/checkout`
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — checkout нээсний дараа admin үнийг солиод захиалах
-- **Acceptance:** 1) UI-ийн нийт дүн = DB-ийн `total_amount`. 2) Нэмэлт төлбөрийн мөр 0. 3) Үнэ өөрчлөгдсөн үед `409`, шинэ дүн харагдаж, мөр үүсэхгүй.
+- **Acceptance:** UI-ийн нийт дүн = DB-ийн `total_amount`. Хүргэлтийн үнэ тусдаа харагдана. Үнэ өөрчлөгдвөл `409`, шинэ дүн харагдаж, мөр үүсэхгүй.
 
 #### FR-ORD-200 — Захиалгын удирдлага (admin)
 **Statement:** Admin захиалгыг харах, хайх, төлөв солих, шалтгаантай цуцлах боломжтой байна **shall**. Хүргэгч оноох нь энэ release-д байхгүй (§1.2).
@@ -1637,9 +1656,9 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Acceptance:** 1) SMS-д захиалгын дугаар орсон. 2) Нэг шилжилтэд давхар SMS 0. 3) Алдааны үед admin-д мэдэгдэл ба retry.
 
 #### FR-ORD-240 — Шалтгаантай цуцлах
-**Statement:** Admin «Авсан»-аас бусад төлөвтэй захиалгыг цуцлахдаа шалтгааныг тогтмол жагсаалтаас заавал сонгоно **shall**: `out_of_stock` («Бараа дууссан»), `customer_request` («Хэрэглэгч хүссэн»), `pickup_expired` («Авах хугацаа хэтэрсэн»), `other` («Бусад»). Admin дотоод тэмдэглэл (≤ 300 тэмдэгт) нэмж болох бөгөөд `other` сонгосон үед тэмдэглэл заавал **shall**. Систем шалтгааныг `cancel_reason`-д, тэмдэглэлийг `cancel_note`-д болон хоёуланг audit-д хадгална **shall**. Дотоод тэмдэглэл захиалагчид (FR-ORD-320, SMS) хэзээ ч харагдахгүй **shall**. Цуцалсны дараа систем захиалагчийн утас руу захиалгын дугаар, «цуцлагдсан» мэдээлэл, шалтгааны шошготой нэг SMS илгээнэ **shall**; SMS бүтэлгүйтвэл цуцлалт хадгалагдаж, FR-ORD-230-ийн адил admin-д анхааруулга, дахин илгээх боломж өгнө **shall**. Цуцлахаас өмнө FR-ADM-710-ийн баталгаажуулалт гарна **shall**. Хүргэлт идэвхжих үед (PH8) жагсаалтад `delivery_unavailable` («Хүргэх боломжгүй») нэмэгдэнэ; энэ release-д уг утга байхгүй **shall**.
+**Statement:** Admin «Авсан»-аас бусад төлөвтэй захиалгыг цуцлахдаа шалтгааныг тогтмол жагсаалтаас заавал сонгоно **shall**: `out_of_stock` («Бараа дууссан»), `customer_request` («Хэрэглэгч хүссэн»), `pickup_expired` («Авах хугацаа хэтэрсэн»), `other` («Бусад»). Admin дотоод тэмдэглэл (≤ 300 тэмдэгт) нэмж болох бөгөөд `other` сонгосон үед тэмдэглэл заавал **shall**. Систем шалтгааныг `cancel_reason`-д, тэмдэглэлийг `cancel_note`-д болон хоёуланг audit-д хадгална **shall**. Дотоод тэмдэглэл захиалагчид (FR-ORD-320, SMS) хэзээ ч харагдахгүй **shall**. `other` үед захиалагчид «Бусад» шошгын дараа «Дэлгэрэнгүйг дэлгүүрээс лавлана уу.» гэсэн тогтмол текст харагдана **shall**. Цуцалсны дараа систем захиалагчийн утас руу захиалгын дугаар, «цуцлагдсан» мэдээлэл, шалтгааны шошготой нэг SMS илгээнэ **shall**; SMS бүтэлгүйтвэл цуцлалт хадгалагдаж, FR-ORD-230-ийн адил admin-д анхааруулга, дахин илгээх боломж өгнө **shall**. Цуцлахаас өмнө FR-ADM-710-ийн баталгаажуулалт гарна **shall**. Хүргэлт идэвхжих үед (PH8) жагсаалтад `delivery_unavailable` («Хүргэх боломжгүй») нэмэгдэнэ; энэ release-д уг утга байхгүй **shall**.
 - **Rationale:** D-14: захиалагч яагаад цуцлагдсаныг ойлгомжтой, тогтмол үгээр мэднэ; чөлөөт текст нь хувийн/дотоод мэдээлэл задруулах, үг хэллэг зөрөх эрсдэлтэй тул захиалагчид зөвхөн шошго очно. «Бусад»-д тэмдэглэл заавал — дотоод бүртгэлд шалтгаан алдагдахгүй.
-- **Source:** D-13; Prototype E admin; D-14 (owner 2026-11-08: тогтмол шалтгаан, SMS). Тэмдэглэлийг захиалагчаас нуух, «Бусад»-д заавал болгох нь шаардлага бичигчийн сонголт (owner-ийн «бусад»-ыг болгоомжтой харуулах заавар) — §7.4.
+- **Source:** D-13; Prototype E admin; D-14 (owner 2026-11-08: тогтмол шалтгаан, SMS); D-33 (owner 2026-12-15: тэмдэглэл нуугдана, «Бусад»-д тогтмол текст).
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — шалтгаангүй → `400`; жагсаалтад байхгүй утга → `400`; `other` + тэмдэглэлгүй → `400`; `picked_up` → `409`; амжилттай → audit-д шалтгаан, SMS mock 1 дуудлага (тэмдэглэлгүй); provider алдаа → `cancelled` + анхааруулга
 - **Acceptance:** 1) Шалтгаангүй цуцлалт 0. 2) Цуцалсан захиалгын төлөв дахин өөрчлөгдөхгүй. 3) SMS болон lookup хариунд `cancel_note` 0. 4) Нэг цуцлалтад SMS ≤ 1.
@@ -1661,8 +1680,8 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **States:** busy; error — «Код буруу байна», хязгаар (FR-ORD-171); success — FR-ORD-320.
 
 #### FR-ORD-320 — Явцын timeline
-**Statement:** Баталгаажсан шалгалтын хариу нь FR-ORD-140-ийн 4 алхмыг (Хүлээн авсан → Бэлтгэж байна → Авахад бэлэн → Авсан) дараалан, одоогийн алхмыг текстээр (өнгөөр дангаар бус) тэмдэглэн харуулна **shall**. «Цуцалсан» нь timeline-ийн алхам биш **shall**: цуцлагдсан захиалгад timeline-ийн оронд «Захиалга цуцлагдсан» гэсэн нэг мөр, FR-ORD-240-ийн шалтгааны шошго (жишээ «Шалтгаан: Бараа дууссан») болон цуцалсан огноог харуулна **shall**. `other` үед шошго «Бусад» байх бөгөөд дотоод тэмдэглэл (`cancel_note`) харагдахгүй **shall**.
-- **Source:** D-13; Prototype E `#/order-status`; D-14 (owner 2026-11-08: timeline-ийн алхам биш, нэг мөр + шалтгаан).
+**Statement:** Баталгаажсан шалгалтын хариу нь FR-ORD-140-ийн 4 алхмыг (Хүлээн авсан → Бэлтгэж байна → Авахад бэлэн → Авсан) дараалан, одоогийн алхмыг текстээр (өнгөөр дангаар бус) тэмдэглэн харуулна **shall**. «Цуцалсан» нь timeline-ийн алхам биш **shall**: цуцлагдсан захиалгад timeline-ийн оронд «Захиалга цуцлагдсан» гэсэн нэг мөр, FR-ORD-240-ийн шалтгааны шошго (жишээ «Шалтгаан: Бараа дууссан») болон цуцалсан огноог харуулна **shall**. `other` үед «Шалтгаан: Бусад. Дэлгэрэнгүйг дэлгүүрээс лавлана уу.» гэж харуулах бөгөөд дотоод тэмдэглэл (`cancel_note`) харагдахгүй **shall**.
+- **Source:** D-13; Prototype E `#/order-status`; D-14 (owner 2026-11-08: timeline-ийн алхам биш, нэг мөр + шалтгаан); D-33.
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — төлөв бүрийн fixture, шалтгаан бүрийн цуцалсан fixture (`other` + тэмдэглэлтэй); axe
 - **Acceptance:** 1) Одоогийн алхам `aria-current="step"`-тэй. 2) Цуцалсан захиалгад timeline-ийн алхам 0, «Захиалга цуцлагдсан» мөр 1, шалтгааны шошго харагдана. 3) `cancel_note`-ийн текст DOM болон API хариунд 0.
@@ -1724,9 +1743,9 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Acceptance:** `/offline` харагдана. Сүлжээ сэргээд «Дахин оролдох» дарахад хүссэн хуудас нээгдэнэ.
 
 #### FR-PWA-230 — Үзсэн каталогийг offline-д харуулах
-**Statement:** Зочны өмнө нээсэн нийтийн `/`, `/products`, `/products/[slug]` хуудас, ангиллын өгөгдөл болон бүтээгдэхүүний зураг stale-while-revalidate стратегиар хадгалагдаж, offline үед харагдана **should**. Cache нь дээд хязгаартай (хуудас ≤ 50, зураг ≤ 200, хуучныг нь эхэлж устгана).
-- **Rationale:** Owner-ийн сонгосон хүрээ; сул сүлжээтэй орон нутагт каталог харах.
-- **Source:** D-11
+**Statement:** Зочны өмнө нээсэн нийтийн `/`, `/products`, `/products/[slug]` хуудас, ангиллын өгөгдөл болон бүтээгдэхүүний зураг stale-while-revalidate стратегиар хадгалагдаж, offline үед харагдана **should**. Cache нь дээд хязгаартай (хуудас ≤ 20, зураг ≤ 80, хуучныг нь эхэлж устгана).
+- **Rationale:** Owner-ийн сонгосон хүрээ; сул сүлжээтэй орон нутагт каталог харах. Утасны санах ойг бага эзэлнэ.
+- **Source:** D-11; D-33 (хязгаар 20/80)
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — онлайнаар 3 бүтээгдэхүүн нээгээд offline болж дахин нээх.
 - **Acceptance:** Гурвуулаа зурагтайгаа нээгдэнэ. Offline үед үнэ, нөөцийн мэдээлэл хуучирсан байж болохыг заасан жижиг тэмдэглэл харагдана. Хязгаар хэтэрвэл хамгийн хуучин бичлэг устна.
@@ -2385,7 +2404,7 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 **Statement:** `main` руу орох commit бүрийн гарчиг `feat|fix|docs|refactor|test|chore(scope)?: ` хэлбэртэй байна **shall**.
 - **Source:** Phase0 NFR-MAIN-004
 - **Priority · Phase · Status:** Should · PH3 · partial (сүүлийн 15 commit-д «sem6», «new agent chat» зэрэг дүрэм зөрчсөн гарчиг бий)
-- **Verification:** Test — commitlint эсвэл CI regex.
+- **Verification:** Inspection — release бүрийн өмнө `git log`-ийн гарчгийг regex-ээр шалгана. CI-д commitlint нэмэхгүй (D-33).
 - **Acceptance:** 2026-10-19-өөс хойшх commit-д зөрчил 0.
 
 #### NFR-MAINT-220 — Хувилбартай migration
@@ -2483,9 +2502,9 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 
 #### NFR-COMP-100 — Browser
 **Statement:** Web app нь Chrome, Firefox, Safari, Edge-ийн тест хийх үеийн хамгийн сүүлийн тогтвортой хувилбар дээр гол 3 урсгалыг алдаагүй гүйцэтгэнэ **shall**.
-- **Source:** Phase0 NFR-COM-001
+- **Source:** Phase0 NFR-COM-001; D-33 (Safari-г Playwright WebKit-ээр)
 - **Priority · Phase · Status:** Must · PH6 · unknown (not checked)
-- **Verification:** Demonstration — Playwright chromium/firefox/webkit + гараар Edge.
+- **Verification:** Demonstration — Playwright chromium/firefox/webkit + гараар Edge. Safari-г Playwright WebKit төлөөлнө; бодит iOS төхөөрөмж шаардахгүй.
 - **Acceptance:** 4 browser × 3 урсгал = 12 амжилттай; browser-ийн хувилбарыг тайланд бичнэ.
 
 #### NFR-COMP-200 — Responsive
@@ -2523,12 +2542,12 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Acceptance:** Гол 3 урсгал WebGL-гүй дуусна.
 
 #### NFR-COMP-600 — PWA платформ
-**Statement:** PWA нь Android 10+ дээрх Chrome болон iOS/iPadOS 16.4+ дээрх Safari-д нүүр дэлгэц рүү суулгагдаж, `standalone` горимд нээгдэнэ **shall**. Desktop Chrome/Edge дээр суулгах боломжтой байна **should**.
-- **Rationale:** D-11; G7. iOS 16.4 нь standalone web app-ийн орчин үеийн дэмжлэгийн суурь.
-- **Source:** Owner шийдвэр D-11 (2026-10-30).
+**Statement:** PWA нь Android 10+ дээрх Chrome-д нүүр дэлгэц рүү суулгагдаж, `standalone` горимд нээгдэнэ **shall**. Desktop Chrome/Edge дээр суулгах боломжтой байна **should**.
+- **Rationale:** D-11; G7. Owner-т бодит iPhone байхгүй тул iOS дээрх суулгалтыг шалгахгүй (D-33). iOS Safari-д нийтийн хуудас NFR-COMP-100-аар ажиллана.
+- **Source:** Owner шийдвэр D-11 (2026-10-30); D-33 (2026-12-15).
 - **Priority · Phase · Status:** Must · PH6 · planned
-- **Verification:** Demonstration — бодит Android болон iPhone төхөөрөмж дээр суулгаж, browser-ийн UI-гүй нээгдэхийг шалгана; desktop дээр DevTools → Application → Manifest-ийн installability.
-- **Acceptance:** Хоёр mobile платформ дээр суулгагдаж standalone нээгдэнэ. DevTools installability алдаа 0.
+- **Verification:** Demonstration — бодит Android төхөөрөмж дээр суулгаж, browser-ийн UI-гүй нээгдэхийг шалгана; desktop дээр DevTools → Application → Manifest-ийн installability.
+- **Acceptance:** Android дээр суулгагдаж standalone нээгдэнэ. DevTools installability алдаа 0.
 
 ### 5.7 Байршуулалт (NFR-PORT)
 
@@ -2599,10 +2618,10 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 #### NFR-SEO-140 — Canonical URL
 **Statement:** Хуудас бүр canonical URL-тэй байна **shall**:
 - бүтээгдэхүүний хуудас: `{site}/products/{slug}`;
-- ангиллаар шүүсэн каталог: `{site}/products?category={slug}`;
-- бусад шүүлтүүр (`q`, `page`)-тэй каталог: `{site}/products`.
-- **Rationale:** Одоо ангиллаар шүүсэн хуудас ч `/products`-ийг canonical болгодог. Энэ нь sitemap-д байгаа ангиллын URL-тай зөрчилдөнө (Consistent).
-- **Source:** Phase0 NFR-SEO-004; `(list)/page.tsx` (`alternates.canonical`), `sitemap.ts`
+- ангиллын хуудас: `{site}/categories/{slug}`;
+- бусад шүүлтүүр (олон ангилал, `q`, `page`)-тэй каталог: `{site}/products`.
+- **Rationale:** Ангилал бүр нэг тогтвортой URL-тай (FR-PUB-120, D-33), sitemap-тай (NFR-SEO-210) нийцнэ.
+- **Source:** Phase0 NFR-SEO-004; D-33; `(list)/page.tsx` (`alternates.canonical`), `sitemap.ts`
 - **Priority · Phase · Status:** Must · PH3 · partial (бүтээгдэхүүн implemented, ангилал planned)
 - **Verification:** Test — 3 URL төрлийн canonical
 - **Acceptance:** Дээрх 3 дүрэм биелнэ.
@@ -2614,9 +2633,9 @@ Native mobile (`apps/mobile`) нь D-11-ээр frozen. Web нэг REST API аш�
 - **Verification:** children
 
 #### NFR-SEO-210 — Sitemap
-**Statement:** `/sitemap.xml` нь нүүр, `/products`, бүх идэвхтэй ангиллын URL, бүх published бүтээгдэхүүний URL-ыг (бүх хуудсыг дамжиж) агуулна **shall**. API хүрэх боломжгүй үед статик хоёр URL-тай хүчинтэй XML буцаана **shall**.
+**Statement:** `/sitemap.xml` нь нүүр, `/products`, бүх идэвхтэй ангиллын `/categories/{slug}` URL, бүх published бүтээгдэхүүний URL-ыг (бүх хуудсыг дамжиж) агуулна **shall**. API хүрэх боломжгүй үед статик хоёр URL-тай хүчинтэй XML буцаана **shall**.
 - **Source:** Phase0 NFR-SEO-005; `apps/web/src/app/sitemap.ts`
-- **Priority · Phase · Status:** Must · PH3 · implemented
+- **Priority · Phase · Status:** Must · PH3 · partial (sitemap implemented; ангиллын URL одоо `/products?category=`, `/categories/{slug}` руу шилжүүлэх planned)
 - **Verification:** Test — 13 published (2 хуудас) fixture-ээр URL-ын тоо
 - **Acceptance:** Published бүтээгдэхүүний URL-ын тоо = published тоо. Draft URL байхгүй.
 
@@ -2707,11 +2726,11 @@ Launch-ийн өмнө бодит контентын зургуудын ≥ 90% 
 
 Багц түвшинд нэмж шалгах зүйлс: traceability, ID давхардал, хуучин ID-ийн бүрэн mapping, хүрээ.
 
-### 7.2 Багц түвшний автомат шалгалтын үр дүн (v2.8, 2026-12-07)
+### 7.2 Багц түвшний автомат шалгалтын үр дүн (2026-12-15)
 
 | Шалгалт | Үр дүн |
 |---|---|
-| Шаардлагын тоо | 308 блок, үүнээс 252 leaf шаардлага |
+| Шаардлагын тоо | 309 блок, үүнээс 253 leaf шаардлага |
 | ID давхардал | 0 |
 | Хуучин ID-ийн mapping | [mapping](id-mapping.md) нь v2.0-ийн 202 хуучин ID-г бүгдийг нь шинэ ID-тай холбосон (Phase 0: 177, v1.0: 20, M2: 5). Энэ SRS-ээс хасагдсан шинэ ID-уудыг §1.2-т нэрлэсэн. |
 | Mapping-ийн тодорхойлогдоогүй шинэ ID | 0. D-09…D-13-ийн шинэ ID-ууд хуучин ID-гүй («Шинэ шаардлага» гэж Source-д). |
@@ -2720,9 +2739,9 @@ Launch-ийн өмнө бодит контентын зургуудын ≥ 90% 
 
 **Тоолох арга:** `#### <ID> — …` гарчиг бүр нэг блок; `Verification: children`-гүй блок нь leaf; priority, status-ийг `Priority · Phase · Status` мөрийн эхний ба гурав дахь талбараас script-ээр уншсан. Ижил script v2.7-ийн файл (tag `srs-v2.7`) дээр 360/294-ийг давтсан; хасагдсан 52 блок (42 leaf: Won't 29, D-16-аар 13) нь зөрүүтэй таарна.
 
-**Leaf шаардлагын priority:** Must 173 · Should 73 · Could 6.
+**Leaf шаардлагын priority:** Must 174 · Should 73 · Could 6.
 
-**Хэрэгжилтийн төлөв (кодоос, тест ажиллуулаагүй):** implemented 112 · partial 35 · planned 87 · unknown 18.
+**Хэрэгжилтийн төлөв:** implemented 109 · partial 39 · planned 87 · unknown 18.
 
 ### 7.3 Area-аар
 
@@ -2734,12 +2753,12 @@ Launch-ийн өмнө бодит контентын зургуудын ≥ 90% 
 | FR | PROD | 22 | 19 | 15 |
 | FR | MEDIA | 8 | 7 | 7 |
 | FR | PUB | 28 | 23 | 12 |
-| FR | INQ | 12 | 10 | 8 |
+| FR | INQ | 13 | 11 | 8 |
 | FR | ADM | 22 | 18 | 9 |
 | FR | SET | 10 | 8 | 8 |
 | FR | INTRO | 21 | 18 | 16 |
 | FR | AUD | 7 | 6 | 4 |
-| FR | ORD | 19 | 17 | 0 |
+| FR | ORD | 19 | 17 | 1 |
 | FR | PWA | 10 | 8 | 4 |
 | NFR | PERF | 26 | 20 | 14 |
 | NFR | SEC | 26 | 21 | 19 |
@@ -2758,11 +2777,11 @@ Launch-ийн өмнө бодит контентын зургуудын ≥ 90% 
 |---|---|---|---|
 | FR-INQ-120 / FR-INQ-140 | Consistent | v1.0 FR-01/FR-03 нь зурвасыг заавал гэж үзсэн (web form). M2 FR-01 болон API schema нь сонголтот гэсэн. | Client (заавал, WF-INQ-01) болон API (сонголтот) дүрмийг FR-INQ-140-д тусад нь бичив. Client нь server-ийн хатуу дэд олонлог. |
 | FR-INQ-140 | Consistent | v1.0 «утас 8 цифр» ↔ API `^[0-9+\s-]{8,15}$` | Хоёр түвшнийг тодорхой бичив. Mobile (G6) нь web-ийн дүрмийг дагах ёстой. Owner батлах: OPEN бүлгийг үз. **Шийдэгдсэн 2026-10-30 (D-10):** хаа сайгүй `^\d{8}$`. |
-| FR-INQ-330 | Consistent | Phase0 `new → contacted → closed` дараалал ↔ service нь ямар ч шилжилтийг зөвшөөрдөг, UI нь reopen санал болгодог | API-д утгын жагсаалтыг, UI-д санал болгох дарааллыг тусад нь бичив. Дарааллыг API-д хатуу хориглох эсэх нь OPEN. |
+| FR-INQ-330 | Consistent | Phase0 `new → contacted → closed` дараалал ↔ service нь ямар ч шилжилтийг зөвшөөрдөг, UI нь reopen санал болгодог | API нь зөвхөн `new → contacted → closed` дарааллыг зөвшөөрч, бусдад `409` буцаана; дахин нээхгүй (D-33). |
 | FR-AUTH-110 / FR-AUTH-150 | Correct | Phase0 нь email/password-ийг зөвхөн admin-д гэж заасан ↔ код нь хэрэглэгчийн signup/login-той | D-16: нэвтрэлт зөвхөн admin; signup хаалттай (FR-AUTH-340). Кодын signup, profile, wishlist, `/cart`, `/inquiries/mine`-ийг owner хасна. |
 | FR-AUTH-230 | Complete | Гарсны дараа хуучин JWT ≤ 15 минут хүчинтэй хэвээр | Acceptance-д хязгаарыг ил бичиж, NFR-SEC-330-тай холбов. |
-| FR-AUD-130 | Correct | Append-only нь RLS-ээр хамгаалагддаг ч API нь service_role (RLS-ийг тойрдог) ашигладаг | Шаардлагыг anon/authenticated role-оор хязгаарлаж, API repository-д update/delete байхгүйг inspection-д нэмэв. DB trigger-ээр хатуужуулах эсэх нь OPEN. |
-| FR-AUD-110 | Complete | Үндсэн бичилт ба audit бичилт атомик биш, audit алдагдаж болно | Хүлээн зөвшөөрсөн хязгаар гэж Status-д бичив. Атомик болгох эсэх нь OPEN. |
+| FR-AUD-130 | Correct | Append-only нь RLS-ээр хамгаалагддаг ч API нь service_role (RLS-ийг тойрдог) ашигладаг | Grant-аар бүх role-д хязгаарласан; бүх role-д `UPDATE`/`DELETE`/`TRUNCATE`-ийг татгалзах DB trigger нэмнэ (D-33). |
+| FR-AUD-110 | Complete | Үндсэн бичилт ба audit бичилт атомик биш, audit алдагдаж болно | Үндсэн өөрчлөлт ба audit нэг transaction-д бичигдэнэ (D-33); Status partial. |
 | NFR-SEC-350 | Correct | `users_update_own` нь бүх баганыг зөвшөөрдөг. Web шууд Supabase update хийдэг. Grant migration хоосон. Эрх нэмэгдүүлэх эрсдэл. | Шинэ Must шаардлага нэмэв. Status: unknown. Runtime-д шалгаж, баганын grant эсвэл trigger-ээр засах ажил. **OPEN** (security) **Шийдэгдсэн 2026-10-30:** migration 0008 + rls тест. |
 | NFR-SEC-240 | Verifiable | JSON-LD escape хийгдээгүй (F-05) | Шаардлага + XSS payload тест нэмэв. Засварыг тусдаа task-аар хийнэ. |
 | NFR-SEC-252 | Correct | Phase0-ийн «auth 5/15min»-ыг Fastify-д тавина гэж заасан ч нэвтрэлт Supabase Auth-аар явдаг | Хязгаарыг Supabase Auth-ийн тохиргооны шаардлага болгов. Status unknown. |
@@ -2772,9 +2791,9 @@ Launch-ийн өмнө бодит контентын зургуудын ≥ 90% 
 | NFR-REL-130 | Unambiguous | «where available» гэдэг олон утгатай | ≥ 7 хоног өдөр тутмын backup + сэргээх туршилт болгов. PITR-г `may` болгов. |
 | NFR-SEC-140 | Complete | Web (Next.js)-ийн security header шалгагдаагүй | Status `partial` (web unknown). PH6-д шалгана. |
 | FR-CAT-210 | Unambiguous | Phase 0 CAT-007 «any authenticated guest or customer» нь өөртэйгөө зөрчилдсөн (guest нь нэвтрээгүй) | Нэвтрэлт шаардахгүй гэж тодорхой бичсэн (код) |
-| FR-CAT-131 | Complete | CAT-003 «нийтэд харагдахгүй» нь ангилал уу, түүний бүтээгдэхүүн үү гэдэг тодорхойгүй. Код нь бүтээгдэхүүнийг шүүдэггүй | Тусдаа Should шаардлага болгосон. OPEN — owner батлах |
-| FR-PUB-120 | Consistent | PUB-008 `/categories/[slug]` нь кодын `/products?category=` болон sitemap-тай зөрчилдөнө | Кодыг дагаж дахин бичсэн |
-| NFR-SEO-140 | Consistent | Ангиллаар шүүсэн хуудасны canonical `/products` нь sitemap-ийн ангиллын URL-тай зөрчилдөнө | Canonical дүрмийг URL төрлөөр тодорхойлсон; partial |
+| FR-CAT-131 | Complete | CAT-003 «нийтэд харагдахгүй» нь ангилал уу, түүний бүтээгдэхүүн үү гэдэг тодорхойгүй. Код нь бүтээгдэхүүнийг шүүдэггүй | Тусдаа Should шаардлага: бүтээгдэхүүн нийтээс нуугдана (D-33). |
+| FR-PUB-120 | Consistent | PUB-008 `/categories/[slug]` нь кодын `/products?category=` болон sitemap-тай зөрчилдөнө | Нэг ангилал `/categories/{slug}`, олон ангилал query-string, хуучин URL `308` (D-33) |
+| NFR-SEO-140 | Consistent | Ангиллаар шүүсэн хуудасны canonical `/products` нь sitemap-ийн ангиллын URL-тай зөрчилдөнө | Canonical дүрмийг URL төрлөөр тодорхойлсон, ангилал `/categories/{slug}` (D-33); partial |
 | FR-MEDIA-010 | Correct | Бичиг баримтын заавар нь системийн шаардлага биш | Хасаж, admin guide (баримт) болгон шилжүүлсэн |
 | FR-PROD-320 | Correct | PROD-012-ийн нийтийн `status` шүүлтүүр нь FR-PROD-310-тэй зөрчилдөнө | `status`-ийг зөвхөн admin-д хамааруулсан |
 | FR-SET-210 | Consistent | Phase 0 `403` гэрээ ↔ одоо route байхгүй (`404`) | Хоёр төлвийг acceptance-д бичсэн; PH8-д 403 |
@@ -2782,7 +2801,7 @@ Launch-ийн өмнө бодит контентын зургуудын ≥ 90% 
 | FR-ADM-720 | Complete | ConfirmDialog нь `div` бөгөөд role, Escape, focus буцаалт байхгүй | Тусдаа шаардлага, planned |
 | FR-ADM-710 | Complete | Зураг устгах UI болон баталгаажуулалт байхгүй; impact (зургийн тоо) дутуу | partial, acceptance-д 5 үйлдэл |
 | FR-PUB-150 | Complete | `error.tsx` байхгүй; API унтарвал Next-ийн default алдаа гарна | Error төлвийг шаардлагад нэмсэн, planned |
-| FR-PUB-310 | Complete | «Featured on home» тоо, хоосон тохиолдол тодорхойгүй | 4–8, 0 үед нуух |
+| FR-PUB-310 | Complete | «Featured on home» тоо, хоосон тохиолдол тодорхойгүй | Хамгийн ихдээ 4, 0 үед нуух (D-33) |
 | FR-PROD-170 | Verifiable | «rich text or markdown» олон утгатай | Markdown + алхмын render + sanitize; тестлэх оролт заасан |
 | FR-ORD-130 | Complete | Нийлбэрийн дүрэм байгаагүй | Σ дүрэм нэмсэн |
 | F-07 | Consistent | Phase 0 NFR-PERF-007 «listing images lazy-loaded» ↔ LCP дүрэм | Consistency pass: NFR-PERF-410/420-оор шийдэгдсэн. Код аль хэдийн нийцсэн: эхний 4 карт болон gallery-ийн үндсэн зураг `priority`. |
@@ -2802,7 +2821,7 @@ Launch-ийн өмнө бодит контентын зургуудын ≥ 90% 
 | FR-INTRO-140 | Complete | Шилжилтийн үеийн нэмэлт click-ийн зан төлөв тодорхойгүй | Алхам алгасахгүй гэсэн acceptance нэмэв |
 | FR-INTRO-330 | Complete | v1.0-д GLB алдааны сэргэлт «known gap» | Тусдаа Must шаардлага болгов (planned) |
 | NFR-USE-110…130 | Correct | Phase0 ACC-001…003 Should; G3 Accessibility ≥ 90 Must | Must болгов |
-| NFR-MAINT-210 | Verifiable | Commit дүрэм баталгаажуулах механизм байхгүй; одоогийн history зөрчилтэй | commitlint/CI regex, огнооноос хойш хамаарна; Should |
+| NFR-MAINT-210 | Verifiable | Commit дүрэм баталгаажуулах механизм байхгүй; одоогийн history зөрчилтэй | `git log`-ийн inspection, CI-гүй (D-33); огнооноос хойш хамаарна; Should |
 | NFR-MAINT-320 | Complete | Тест self-skip-ээр CI ногоон болдог (v1.0 gap) | 4 сөрөг/эерэг acceptance; partial хэвээр |
 | NFR-PERF-610 | Correct | `@fastify/rate-limit`-ийн default in-memory store нь олон instance-д хуваалцагдахгүй | Энэ release-д API нэг instance гэж тооцно (NFR-SEC-250-ийн хязгаар нэг instance-д хүчинтэй). Олон instance болох үед хуваалцсан store шаардлагатай. **OPEN** (owner) |
 | NFR-USE-150 | Consistent | NFR-ACC-005 ↔ NFR-SEO-009 давхцал | Хоёуланг хадгална: USE-150 нь хүртээмжийн, SEO-ийнх нь хайлтын системийн тал. Нэг тестээр хоёуланг шалгана. Шийдэгдсэн. |
@@ -2818,8 +2837,8 @@ Launch-ийн өмнө бодит контентын зургуудын ≥ 90% 
 | FR-ORD-170/171, NFR-SEC-253 | Verifiable | Prototype нь зөвхөн дахин илгээх 60 s-ийг тодорхойлсон; кодын хугацаа, оролдлого, SMS хязгаар байхгүй | 5 мин, 5 оролдлого, утас 5/цаг, IP 10/цаг гэж санал болгосон. **OPEN** (owner). **Шийдэгдсэн 2026-11-08 (D-14):** утгууд батлагдсан, NIST SP 800-63B-4 / OWASP-ийг эх болгосон; «шинэ код өмнөхийг хүчингүй болгоно», API талын 60 s хаалт нэмэгдсэн. |
 | FR-PUB-181 | Consistent | D-12: үнийн 3 checkbox ↔ D-13/prototype E: range slider | Range-ийг дагасан, D-12-ийн хуваалтыг rationale-д хадгалсан. Scale **OPEN**. **Шийдэгдсэн 2026-11-08 (D-14):** шугаман (owner шаталсныг татгалзсан); statement өөрчлөгдөөгүй. |
 | FR-ORD-320 / FR-ORD-240 | Consistent | v2.6: цуцлалтыг timeline-ийн алхам болгох эсэх, шалтгааныг захиалагчид харуулах, SMS илгээх эсэх нээлттэй; `cancel_reason` чөлөөт текст | D-14: timeline-ийн алхам биш, нэг «Захиалга цуцлагдсан» мөр + тогтмол жагсаалтын шалтгаан, цуцлахад SMS. FR-ORD-120, 230, 240, 320, FR-ADM-620, 640 засагдсан. Шийдэгдсэн. |
-| FR-ORD-240 | Unambiguous | Owner: «бусад»-ыг харуулахдаа болгоомжтой байх; чөлөөт текстийг захиалагчид харуулах эсэх шаардлага бичигчийн сонголтод үлдсэн | Сонголт: захиалагчид зөвхөн шошго («Бусад»), дотоод тэмдэглэл (`cancel_note`) захиалагчид хэзээ ч харагдахгүй; «Бусад»-д тэмдэглэл заавал. **OPEN** — owner батлах (§8). |
-| FR-ORD-171 / NFR-SEC-253 | Correct | NIST SP 800-63B-4 §3.1.3.2: шинэ код олгоход дараалсан буруу оролдлогын тоолуур тэглэгдэхгүй (≤ 100). Owner-ийн утгууд кодод 5, утсанд цагт 5 SMS — цаг өнгөрөхөд тоолуур тэглэгдэнэ | Rationale-д ил бичсэн, урт хугацааны тоолуур нэмээгүй. **OPEN** (§8). |
+| FR-ORD-240 | Unambiguous | Owner: «бусад»-ыг харуулахдаа болгоомжтой байх; чөлөөт текстийг захиалагчид харуулах эсэх шаардлага бичигчийн сонголтод үлдсэн | Захиалагчид «Бусад» шошго ба тогтмол текст «Дэлгэрэнгүйг дэлгүүрээс лавлана уу.»; дотоод тэмдэглэл (`cancel_note`) хэзээ ч харагдахгүй; «Бусад»-д тэмдэглэл заавал (D-33). |
+| FR-ORD-171 / NFR-SEC-253 | Correct | NIST SP 800-63B-4 §3.1.3.2: шинэ код олгоход дараалсан буруу оролдлогын тоолуур тэглэгдэхгүй (≤ 100). Owner-ийн утгууд кодод 5, утсанд цагт 5 SMS — цаг өнгөрөхөд тоолуур тэглэгдэнэ | Утсанд 24 цагт 20 буруу оролдлогын тоолуур, 24 цаг түр хаах (D-33). |
 | FR-SET-150 | Correct | v2.6: default `false` нь «санал» гэж Source-д | D-14: owner-ийн шийдвэр болгосон. Шийдэгдсэн. |
 
 **Аюулгүй байдлын хоёр сэжигтэй асуудал** кодыг уншиж илрүүлсэн, runtime-д батлагдаагүй. F-05-ийн нэгэн адил тус бүрийг тусдаа task болгоно:
@@ -2832,11 +2851,9 @@ Owner батлах ёстой. ID нь холбогдох шаардлагыг �
 
 **Захиалга, OTP, хувийн мэдээлэл**
 
-- **FR-ORD-240 / FR-ORD-320 — «Бусад» шалтгаан:** захиалагчид зөвхөн «Бусад» шошго харуулж, дотоод тэмдэглэлийг (заавал) нуух нь шаардлага бичигчийн сонголт. Owner батлах уу, эсвэл «Бусад»-д захиалагчид харагдах богино тайлбар (жишээ нь «Дэлгэрэнгүйг дэлгүүрээс лавлана уу» гэсэн тогтмол текст) нэмэх үү? SMS-ийн яг текстийг owner батлах.
-- **FR-ORD-171 / NFR-SEC-253 — урт хугацааны оролдлогын тоолуур:** NIST SP 800-63B-4 нь шинэ код олгоход тэглэгддэггүй дараалсан буруу оролдлогын тоолуур (≤ 100) шаарддаг. Утас тутамд ийм тоолуур (жишээ 24 цагт 20 буруу оролдлогын дараа түр хаах) нэмэх үү?
 - **FR-ORD-170 / FR-ORD-230 — SMS gateway:** нэр дэвшигч **verify.mn**; үнэ, API, илгээгчийн нэр, хүргэлтийн тайлан (delivery report)-г R-01-ээр шалгана. Сонгогдох хүртэл `ordering_enabled=false`.
 - **И-баримт, НӨАТ, бизнесийн бүртгэл:** дэлгүүрт төлбөр авахад И-баримтыг одоогийн кассаас өгөх үү, эсвэл систем захиалгын мэдээллийг дамжуулах шаардлагатай юу? Хувиараа бизнес эрхлэгч ↔ ХХК. Судалгаа R-01-ийн 1–3-р алхам; үр дүн хүртэл системийн шаардлага нэмэхгүй.
-- **Онлайн төлбөр (ирээдүй):** энэ release-д төлбөр дэлгүүрт (FR-ORD-180). Ирээдүйн нэр дэвшигч **Bonum** (owner-ийн сонголт; судлагдаагүй) ↔ **QPay**: шимтгэл, гэрээ, API баримт, тооцоо хийх хугацааг R-01-ийн 5-р алхамаар харьцуулна. Шинэ FR нэмээгүй.
+- **Төлбөр:** хүргэлтийн төлбөрийн нөхцөл болон Bonum, QPay хувилбаруудыг R-01-ээр үнэлнэ. Үйлчилгээ үзүүлэгч сонгоогүй.
 - **NFR-SEC-500 / FR-ORD-160 — хадгалах хугацаа ба устгах хүсэлт:** зөвшөөрлийн текст болон устгах хүсэлтийн журам батлагдаагүй. Хугацааны **санал** (шаардлага биш, R-01-ийн 4-р алхамын хуулийн шалгалтыг хүлээнэ):
 
   | Өгөгдөл | Санал болгож буй хугацаа | Дараа нь | Тайлбар |
@@ -2848,22 +2865,16 @@ Owner батлах ёстой. ID нь холбогдох шаардлагыг �
 
   Owner «7 хоног болох уу?» гэж асуусан. Хүний хувийн мэдээлэл хамгаалах тухай хууль нь мэдээллийг зөвхөн зорилгод шаардлагатай хугацаанд хадгалахыг шаарддаг гэж ойлгож байгаа бол нягтлан бодох бүртгэлийн хууль борлуулалтын бичлэгийг илүү удаан хадгалахыг шаардах магадлалтай. Аль аль нь R-01-ээр (хууль, зүйл, URL-тай) шалгагдаагүй — хуулийн зөвлөгөө биш. Батлагдсаны дараа NFR-SEC-500-д шаардлага болгон оруулна.
 
-**Auth, inquiry, audit**
+**Inquiry**
 
-- **FR-AUTH-310:** `user_role`-ийн эрхгүй анхдагч утгыг `customer` нэрээр хадгалах уу, эсвэл шинэ migration-оор өөр нэртэй (жишээ `none`) болгох уу? D-16-аар хэрэглэгчийн бүртгэл байхгүй тул `customer` нэр төөрөгдүүлж болно.
-- **FR-INQ-330:** API нь шилжилтийн дарааллыг хатуу хориглох ёстой юу (жишээ нь `closed → new`-ийг хориглох)?
-- **FR-INQ (шинэ санаа):** G2-ийн «1 ажлын өдөрт хариулах»-ыг хангахын тулд шинэ асуулга ирэхэд admin-д мэдэгдэл (email/SMS/Telegram) хэрэгтэй юу? Одоо ямар ч мэдэгдэл байхгүй. FR-INQ-340 нь зөвхөн inbox доторх тэмдэглэгээ.
-- **FR-AUD-110/130:** Audit бичилтийг үндсэн өөрчлөлттэй атомик болгох (DB function/transaction) болон DB trigger-ээр append-only-г хатуужуулах уу?
+- **FR-INQ-350 — email үйлчилгээ:** Resend, Gmail SMTP, Supabase SMTP зэргийг хэрэгжүүлэх үед үнэ, хязгаар, тохиргоогоор харьцуулж owner сонгоно. Admin email хаягийг env-ээр уу, admin тохиргооны хуудсаар уу тохируулах.
 
 **Каталог, admin, контент**
 
-- FR-CAT-131: Идэвхгүй ангиллын published бүтээгдэхүүнийг нийтээс нуух уу, эсвэл «ангилалгүй» харагдах уу?
-- FR-PUB-120 / NFR-SEO-140: ангиллын URL `/products?category=` хэвээр байх уу, `/categories/[slug]` руу шилжих үү? Canonical болон SEO-д нөлөөлнө.
-- FR-PUB-310: нүүрэнд хэдэн featured бүтээгдэхүүн харуулах вэ (санал 4–8)? D-08 C дизайны layout-аас хамаарна.
 - FR-ADM-200: хянах самбарт өөр ямар тоо хэрэгтэй вэ (жишээ нь зураггүй/заавааргүй бүтээгдэхүүний тоо — G1 контентын бэлэн байдал)?
 - NFR-SEO-330: бодит контентын alt текстийн ≥ 90% зорилт owner-т боломжийн эсэх.
 - FR-INTRO-140: алхам бүрийн 4 гол өгүүлбэр ба эцсийн уриаг owner батлах (prototype C-гийн текстүүд түр).
-- FR-PWA-230: offline cache-ийн хязгаар (хуудас 50, зураг 200) owner-т тохирох эсэх; offline үед үнэ хуучирсан байж болох тэмдэглэлийн текст.
+- FR-PWA-230: offline үед үнэ хуучирсан байж болохыг заах тэмдэглэлийн яг текст.
 
 **Чанар, гүйцэтгэл, ажиллагаа**
 
@@ -2872,8 +2883,6 @@ Owner батлах ёстой. ID нь холбогдох шаардлагыг �
 - NFR-PERF-220 / v1.0 NFR-04: LCP ≤ 2.5 s (G3) хангалттай юу? Эсвэл хуучин «2.0 s, 9/10 run» зорилтыг stretch болгож хадгалах уу?
 - NFR-PERF-210/220/230/510/520: босгыг PH2-ийн baseline-ий дараа батлах (NFR-PERF-130). Cache-Control-ийн max-age утга?
 - NFR-PERF-610: rate-limit store-ийг олон instance-д хуваалцах уу (Redis), эсвэл MVP-д нэг instance гэж тооцох уу?
-- NFR-COMP-100: Safari-г бодит iOS төхөөрөмж дээр шалгах уу, эсвэл Playwright WebKit хангалттай юу?
 - NFR-USE-310/320: usability-д оролцогч (дэлгүүрийн 5 үйлчлүүлэгч) олдох эсэх; олдохгүй бол «хэмжигдээгүй» хэвээр.
-- NFR-MAINT-210: commitlint-ийг CI-д нэмэх үү, эсвэл зөвхөн дүрэм болгон үлдээх үү?
 - **Хичээл:** «шаардлага шалгах 5 арга»-ын яг нэрс (§7.1). QA хичээлийн агуулга ирэхэд NFR болон PH6-ийг тааруулна.
 - **Огноо:** [project-goals](../project/project-goals.md) G1–G7 болон [roadmap](../project/roadmap.md)-ийн огноонууд.

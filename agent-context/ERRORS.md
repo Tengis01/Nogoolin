@@ -360,3 +360,19 @@ solutions; if either reproduces, log it here.
 - **Snippet compiler:** Temporary `.ts` snippets inherited a CommonJS context and triggered TS1479/TS1541 when importing backend ESM. Changed generated snippets to `.mts`; all 37 examples type-check. Direct `node:test` invocation makes diagnostic output readable; final 9 tests pass.
 - **Comment integrity:** Inquiry's lifecycle arrow implied an enforced order absent from the service. Reworded it and documented the controller/schema/service boundary and nontransactional audit behavior; local doubles verify transition/rollback claims. Mobile's stale Phase-2 TODO and unverified SecureStore-size advice were replaced with an actionable local issue link; real issue ID remains pending.
 - **External evidence:** User has no GitLab project, so no remote run/Pages/issues are claimed. Controlled AI faults and seeded ghost symbols are disclosed; they do not satisfy the requirement to discover a spontaneous model-invented API.
+
+## 2026-12-24 — NG-R4.4 prototype QA
+
+- Initial catalog smoke timed out on a nonexistent `.pcard` selector. Checked rendered template and used `.pcard-link`; rerun passed at all six widths. Font coverage check found no ₮ in Golos Text; embedded Noto Sans fallback for the missing glyph.
+
+## 2026-12-24 — NG-R4.5 prototype QA
+
+- An ambiguous builder match caught a helper instead of the cart handler. Narrowed the anchor before rebuilding. Mobile review also showed weak undo contrast; set explicit light-on-jade colors without an entrance fade and reran the checks.
+- NG-R4.5 review: checking checkout only with `?ordering=on` missed the plain-file experience and missing catalog controls. NG-R4.5.1 defaults to mock orders and tests direct opening plus explicit off separately.
+- NG-R4.6: mobile loading status shifted the first add button by 27px; reserved status space. Tracking steps exceeded narrow screens; stacked them vertically. Rechecked button position and page width in the six-width flow.
+- NG-R4.8.1: absent --act-text caused a dark label on jade. Set explicit #F5F2E6 and reran the guide checks.
+- LAN preview: client disconnect during HTML transfer logged BrokenPipeError. Handle closed connections in the temporary preview only.
+- R4.9 open: malformed percent in a direct hash query throws in decodeURIComponent; 320px doubled catalog text exceeds two-column cards; Undo timeout misses focus exit. See R4.9 audit for repros and planned fixes. Initial shifts also reproduced; root cause pending.
+- 2026-12-24 — R4.9.1: tolerant URLSearchParams, adaptive grid and adjacent Undo with button blur fixed reproductions. Early CSS/font preset alone still shifted; suppressing empty shells eliminated the large first-paint shift. 390px catalog local shift sum 0.00009644 in three runs.
+- 2026-12-24 — Lighthouse: temporary single-file HTTP server returned 404 for /favicon.ico in all runs. Serve an icon on the web build and recheck; 9,677,033-byte uncompressed inline prototype is not representative of production delivery.
+- 2026-12-25 — R5.1 lab: middleware returned 500 without public Supabase configuration. Rebuilt with loopback fixture settings, not credentials. Streaming metadata placed the product description outside head; blocking metadata fixed the head check. Lighthouse evidence predates D-16 cleanup.

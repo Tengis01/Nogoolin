@@ -2,6 +2,8 @@
 
 ## Summary and evidence dates
 
+- **2026-12-25:** R5.1 storefront, guide, guest inquiries and admin-only web login verified locally with fixtures and unit tests, not live Supabase. Guest ordering and delivery remain launch requirements, not enabled services. See TASKS.md for verification gaps.
+
 - **2026-10-18:** phases were renumbered in [Roadmap v2](../docs/project/roadmap.md#хуучин--шинэ-mapping)
   (PH0–PH8). Entries below keep the old Phase 0–6 names; use that mapping table.
 

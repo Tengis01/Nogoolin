@@ -3,8 +3,8 @@ lang: en
 title: Nogoolin — overview and local setup
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-25
+next_review: 2027-01-08
 ---
 
 # Nogoolin
@@ -14,6 +14,7 @@ next_review: 2026-12-21
 Premium religious product catalog platform for the Mongolian market —
 public web catalog, admin panel and REST API. Customers browse and send
 inquiries without an account; only admins log in (D-16).
+Guest ordering and delivery are launch requirements, not active services in this build (D-18, D-35).
 
 > 📚 **Documentation-first project.** All specifications live in [`docs/`](./docs/).
 > Start with the document register [`docs/README.md`](docs/README.md) and the
@@ -62,7 +63,8 @@ Root scripts (run from the repo root; `apps/mobile` is excluded):
 |---|---|
 | `pnpm type-check` | `tsc --noEmit` in web, API and validation-schemas (`shared-types` has no scripts) |
 | `pnpm lint` | Same TypeScript check for now (no separate linter) |
-| `pnpm test` | API integration tests (skipped without local Supabase); other packages print «no tests yet» |
+| `pnpm test` | Web unit tests (Node 24 in CI); API integration tests require local Supabase |
+| `pnpm --filter @nogoolin/web test:smoke` | Running web server and reachable catalog API required |
 | `pnpm build` | Production builds |
 | `pnpm run docs` | TypeDoc site into `site/` ([Docs CI](docs/README.md#docs-ci)) |
 
