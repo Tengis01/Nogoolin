@@ -1,33 +1,24 @@
 import Link from 'next/link';
-import { HeroIntro } from '@/components/intro/hero-intro';
-import { PublicFooter } from '@/components/public/nav';
+import { Storefront } from '@/components/public/storefront';
+import { HomeHero } from '@/components/public/home-hero';
+import { HomeCatalog } from '@/components/public/home-catalog';
+import { Faq } from '@/components/public/faq';
 
-// `/` — 3D intro + shrinking hero (WF-INTRO/WF-HERO), white zone below.
-// The full home catalog section (WF-HOME-01…04: category row, featured
-// grid, info strip) lands later in Phase 3 — this section is its slot.
 export default function HomePage() {
   return (
-    <>
-      <HeroIntro />
-      <main
-        id="catalog"
-        className="mx-auto flex max-w-[1200px] flex-col items-center gap-6 px-[5vw] py-16 text-center"
-      >
-        <h2 className="text-[clamp(26px,3.2vw,38px)] text-[var(--ink)]">
-          Каталог
-        </h2>
-        <p className="max-w-xl text-sm leading-relaxed text-[var(--muted)]">
-          Ангиллаар шүүж, кирилл, латин, англиар хайж, бүтээгдэхүүн бүрийн
-          дэлгэрэнгүй мэдээлэл, хэрэглэх заавартай танилцана уу.
-        </p>
-        <Link
-          href="/products"
-          className="rounded-full bg-[var(--act)] px-8 py-3 text-sm font-semibold text-[var(--act-text)] transition-colors hover:bg-[var(--act-hover)]"
-        >
-          Бүтээгдэхүүн үзэх
-        </Link>
+    <Storefront>
+      <main>
+        <HomeHero />
+        <div id="catalog" className="store-wrap home-links">
+          <HomeCatalog />
+          <section className="home-guide">
+            <h2>Танин мэдэхүй</h2>
+            <p>Хийдэд анх очихдоо юу асуух вэ? Гэрийнхнийхээ захисан эдлэлийг хэрхэн таних вэ?</p>
+            <Link href="/learn">Асуулт, хариулт унших</Link>
+          </section>
+          <Faq />
+        </div>
       </main>
-      <PublicFooter />
-    </>
+    </Storefront>
   );
 }

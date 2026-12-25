@@ -1,67 +1,101 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import Image from 'next/image';
 import type { ProductImage } from '@nogoolin/validation-schemas';
+import { ProductPlaceholder } from './product-presentation';
+import styles from './catalog-styles.module.css';
 
-// WF-DET-01: media area 4/3.2, radius 20, hairline; primary photo default,
-// thumbnail row below when multiple. (The 360° viewer toggle joins in
-// Phase 3 with the GLB work — image gallery is the fallback, FR-PUB-011.)
-export function ProductGallery({
-  images,
-  productName,
-}: {
-  images: ProductImage[];
-  productName: string;
-}) {
+function Chevron({ next = false }: { next?: boolean }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={next ? 'm9 5 7 7-7 7' : 'm15 5-7 7 7 7'} />
+    </svg>
+  );
+}
+
+export function ProductGallery({ images, productName }: { images: ProductImage[]; productName: string }) {
   const [selected, setSelected] = useState(0);
+  const [failed, setFailed] = useState<ReadonlySet<string>>(new Set());
+  const [zoomOpen, setZoomOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  const dialogTitle = useId();
   const current = images[selected];
+  const step = (direction: number) => setSelected((index) => (index + direction + images.length) % images.length);
+  const alt = current?.alt_text || `${productName} — зураг ${selected + 1}`;
 
   return (
-    <div>
-      <div className="relative aspect-[4/3.2] overflow-hidden rounded-[20px] border border-[var(--hair)] bg-[var(--paper-alt)]">
-        {current ? (
-          <Image
-            src={current.image_url}
-            alt={current.alt_text ?? productName}
-            fill
-            sizes="(max-width: 880px) 100vw, 55vw"
-            priority
-            className="object-cover"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center">
-            <svg viewBox="0 0 100 100" fill="none" width={110} height={110} className="text-[var(--saff-deep)] opacity-40">
-              <circle cx="50" cy="50" r="46" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.6" />
-              <circle cx="50" cy="50" r="34" stroke="currentColor" strokeOpacity=".9" strokeWidth="2.4" strokeDasharray="2.5 5" />
-              <circle cx="50" cy="50" r="21" stroke="currentColor" strokeOpacity=".3" strokeWidth="1.2" />
-            </svg>
-          </div>
-        )}
+    <section
+      aria-label="Бүтээгдэхүүний зураг"
+      className={styles.gallery}
+      onKeyDown={(event) => {
+        if (zoomOpen || images.length < 2 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        step(event.key === 'ArrowLeft' ? -1 : 1);
+      }}
+    >
+      <div
+        className={styles.stage}
+        onTouchStart={(event) => {
+          swiped.current = false;
+          const touch = event.touches[0];
+          start.current = touch && event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+        }}
+        onTouchCancel={() => { start.current = null; }}
+        onTouchEnd={(event) => {
+          if (!start.current || event.touches.length > 0 || images.length < 2) return;
+          const touch = event.changedTouches[0];
+          const position = start.current;
+          start.current = null;
+          if (!touch) return;
+          const dx = touch.clientX - position.x;
+          const dy = touch.clientY - position.y;
+          if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            swiped.current = true;
+            step(dx > 0 ? -1 : 1);
+          }
+        }}
+      >
+        {current && !failed.has(current.id) ? (
+          <button type="button" aria-label={`Зургийг томруулах: ${alt}`} onClick={(event) => {
+            if (swiped.current && event.detail > 0) { swiped.current = false; return; }
+            setZoomOpen(true);
+            dialog.current?.showModal();
+          }}>
+            <Image
+              key={current.id}
+              src={current.image_url}
+              alt={alt}
+              fill
+              sizes="(min-width: 1100px) 510px, (min-width: 900px) 48vw, (min-width: 560px) 510px, 91vw"
+              priority={selected === 0}
+              fetchPriority={selected === 0 ? 'high' : undefined}
+              onError={() => setFailed((previous) => new Set(previous).add(current.id))}
+            />
+          </button>
+        ) : <ProductPlaceholder failed={Boolean(current)} />}
       </div>
       {images.length > 1 && (
-        <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {images.map((img, i) => (
-            <button
-              key={img.id}
-              type="button"
-              onClick={() => setSelected(i)}
-              aria-label={`Зураг ${i + 1}`}
-              className={`relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border transition-colors ${
-                i === selected ? 'border-[var(--act)]' : 'border-[var(--hair)]'
-              }`}
-            >
-              <Image
-                src={img.image_url}
-                alt={img.alt_text ?? `${productName} ${i + 1}`}
-                fill
-                sizes="64px"
-                className="object-cover"
-              />
-            </button>
-          ))}
+        <div className={styles.galleryControls}>
+          <button className={styles.iconButton} type="button" aria-label="Өмнөх зураг" onClick={() => step(-1)}><Chevron /></button>
+          <p className={styles.muted} role="status">Зураг {selected + 1} / {images.length}</p>
+          <button className={styles.iconButton} type="button" aria-label="Дараах зураг" onClick={() => step(1)}><Chevron next /></button>
         </div>
       )}
-    </div>
+      <dialog ref={dialog} className={styles.zoom} aria-labelledby={dialogTitle} onClose={() => setZoomOpen(false)}>
+        <div className={styles.zoomHeader}>
+          <h2 id={dialogTitle}>{productName}</h2>
+          <button type="button" className={styles.quiet} onClick={() => dialog.current?.close()}>Хаах</button>
+        </div>
+        {zoomOpen && current && (
+          <div className={styles.zoomMedia}>
+            <Image src={current.image_url} alt={alt} fill sizes="(min-width: 790px) 700px, 90vw" />
+          </div>
+        )}
+      </dialog>
+    </section>
   );
 }

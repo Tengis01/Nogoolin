@@ -1,103 +1,57 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  fetchActiveCategories,
-  fetchPublishedProducts,
-  siteUrl,
-} from '@/lib/api/public';
-import { PublicFooter, PublicNav } from '@/components/public/nav';
-import { CategoryChips } from '@/components/public/category-chips';
-import { SearchBox } from '@/components/public/search-box';
-import { ProductCard } from '@/components/public/product-card';
+import { fetchActiveCategories, fetchPublishedProducts, siteUrl } from '@/lib/api/public';
+import { catalogHref, parseCatalogQuery, type RouteSearchParams } from '@/lib/storefront/catalog-query';
+import { Storefront } from '@/components/public/storefront';
+import { CatalogToolbar } from '@/components/public/catalog-toolbar';
+import { CatalogEmpty, CatalogUnavailable } from '@/components/public/catalog-states';
+import { ProductGrid } from '@/components/public/product-grid';
 import { Pagination } from '@/components/public/pagination';
-
-// Listing — /products (WF-LIST-01…07, UC-G-002/003). Server-rendered
-// (NFR-SEO-007); filters/search live in the URL query (shareable). The API
-// returns PUBLISHED products only — no status handling client-side.
+import styles from '@/components/public/catalog-styles.module.css';
 
 export const metadata: Metadata = {
   title: 'Бүтээгдэхүүн — Ногоолин',
-  description:
-    'Сүсэг бишрэлийн бүтээгдэхүүний цахим лавлах — ангиллаар шүүж, кирилл, латин, англиар хайх.',
+  description: 'Сүсэг бишрэлийн бүтээгдэхүүний цахим лавлах — ангиллаар шүүж, кирилл, латин, англиар хайх.',
   alternates: { canonical: `${siteUrl()}/products` },
 };
 
-export default async function ProductsPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string; q?: string; page?: string }>;
-}) {
-  const { category, q, page } = await searchParams;
-  const pageNum = Math.max(1, Number(page) || 1);
-
-  const [categories, result] = await Promise.all([
+export default async function ProductsPage({ searchParams }: { searchParams: Promise<RouteSearchParams> }) {
+  const query = parseCatalogQuery(await searchParams);
+  const href = catalogHref(query);
+  const [categories, inventory] = await Promise.allSettled([
     fetchActiveCategories(),
-    fetchPublishedProducts({
-      page: pageNum,
-      category_slug: category,
-      search: q,
-    }),
+    fetchPublishedProducts({ page: query.page, category_slug: query.category, search: query.q }),
   ]);
-
-  const baseParams = new URLSearchParams();
-  if (category) baseParams.set('category', category);
-  if (q) baseParams.set('q', q);
+  const activeCategory = categories.status === 'fulfilled'
+    ? categories.value.find(({ slug }) => slug === query.category)
+    : undefined;
+  const result = inventory.status === 'fulfilled' ? inventory.value : undefined;
 
   return (
-    <>
-      <PublicNav active="products" />
-      <main className="mx-auto min-h-screen max-w-[1200px] px-[5vw] py-8">
-        <p className="mb-1 text-xs font-semibold uppercase tracking-[0.28em] text-[var(--saff-deep)]">
-          Каталог
-        </p>
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
-          <h1 className="text-[clamp(28px,3.4vw,40px)] text-[var(--ink)]">Бүтээгдэхүүн</h1>
-          {/* WF-LIST-07 — updates with every filter change */}
-          <p className="text-[13px] text-[var(--muted)]">
-            {result.meta.total} бүтээгдэхүүн олдлоо
-          </p>
+    <Storefront active="products">
+      <main className={`store-wrap ${styles.page}`}>
+        <nav aria-label="Зам" className={styles.breadcrumbs}>
+          <Link href="/">Нүүр</Link><span aria-hidden="true">/</span>
+          {activeCategory ? <><Link href="/products">Бүтээгдэхүүн</Link><span aria-hidden="true">/</span><span aria-current="page">{activeCategory.name}</span></> : <span aria-current="page">Бүтээгдэхүүн</span>}
+        </nav>
+        <div className={styles.heading}>
+          <h1>{activeCategory?.name ?? 'Бүтээгдэхүүн'}</h1>
+          {result && <p className={styles.muted} role="status">{result.meta.total} бүтээгдэхүүн</p>}
         </div>
-
-        <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="min-w-0 flex-1">
-            <CategoryChips categories={categories} />
-          </div>
-          <SearchBox />
-        </div>
-
-        {result.data.length === 0 ? (
-          // WF-LIST-06 — exact empty-state copy + reset button
-          <div className="flex flex-col items-center gap-4 py-20 text-center">
-            <svg viewBox="0 0 100 100" fill="none" width={90} height={90} className="text-[var(--saff-deep)] opacity-50">
-              <circle cx="50" cy="50" r="46" stroke="currentColor" strokeOpacity=".45" strokeWidth="1.6" />
-              <circle cx="50" cy="50" r="34" stroke="currentColor" strokeOpacity=".9" strokeWidth="2.4" strokeDasharray="2.5 5" />
-              <circle cx="50" cy="50" r="21" stroke="currentColor" strokeOpacity=".3" strokeWidth="1.2" />
-            </svg>
-            <p className="text-sm text-[var(--muted)]">
-              Илэрц олдсонгүй. Хайлтаа өөрчлөх эсвэл өөр ангилал сонгоно уу.
-            </p>
-            <Link
-              href="/products"
-              className="rounded-full border border-[var(--hair)] px-6 py-2.5 text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--act)]"
-            >
-              Шүүлтүүр арилгах
-            </Link>
-          </div>
-        ) : (
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(235px,1fr))] gap-5 max-[480px]:grid-cols-2">
-            {result.data.map((product, i) => (
-              <ProductCard key={product.id} product={product} priority={i < 4} />
-            ))}
-          </div>
+        <CatalogToolbar categories={categories.status === 'fulfilled' ? categories.value : []} query={query} showClear={!result || result.meta.total > 0} />
+        {!result ? <CatalogUnavailable retryHref={href} /> : (
+          <>
+            {categories.status === 'rejected' && <p className={styles.muted}>Ангиллыг ачаалж чадсангүй. <a href={href}>Дахин оролдох</a></p>}
+            {result.data.length ? (
+              <>
+                <h2 className="sr-only">Бүтээгдэхүүний жагсаалт</h2>
+                <ProductGrid products={result.data} returnHref={href} />
+                <Pagination query={query} page={result.meta.page} totalPages={result.meta.total_pages} />
+              </>
+            ) : <CatalogEmpty query={query} lastPage={result.meta.total > 0 && query.page > result.meta.total_pages ? result.meta.total_pages : undefined} />}
+          </>
         )}
-
-        <Pagination
-          page={result.meta.page}
-          totalPages={result.meta.total_pages}
-          baseParams={baseParams}
-        />
       </main>
-      <PublicFooter />
-    </>
+    </Storefront>
   );
 }

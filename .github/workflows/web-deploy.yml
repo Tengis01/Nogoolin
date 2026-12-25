@@ -25,12 +25,53 @@ jobs:
           version: 9
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @nogoolin/web lint
       - run: pnpm --filter @nogoolin/web type-check
-      - run: pnpm --filter @nogoolin/web build
+      - run: pnpm --filter @nogoolin/web test
+      - name: Build and smoke-test the storefront
+        shell: bash
+        working-directory: apps/web
+        timeout-minutes: 10
+        env:
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:3301/api/v1
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3300
+          NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:3301
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-fixture-not-a-real-key
+          STOREFRONT_TEST_URL: http://127.0.0.1:3300
+        run: |
+          pids=()
+          trap 'if ((${#pids[@]})); then kill "${pids[@]}" 2>/dev/null || true; fi' EXIT
+
+          node --input-type=module <<'JS' &
+          import { createServer } from 'node:http';
+
+          const fixtures = {
+            '/api/v1/categories': { data: [] },
+            '/api/v1/products': { data: [], meta: { page: 1, limit: 20, total: 0, total_pages: 0 } },
+          };
+          createServer((request, response) => {
+            const path = new URL(request.url, process.env.NEXT_PUBLIC_API_URL).pathname;
+            const body = fixtures[path];
+            response.writeHead(body ? 200 : 404, { 'Content-Type': 'application/json' });
+            response.end(JSON.stringify(body ?? { error: 'Not found' }));
+          }).listen(3301, '127.0.0.1');
+          JS
+          pids+=("$!")
+
+          wait_for_http() {
+            curl --fail --silent --show-error --max-time 3 --retry 30 --retry-delay 1 \
+              --retry-connrefused --output /dev/null "$1"
+          }
+          wait_for_http "$NEXT_PUBLIC_API_URL/categories"
+          pnpm build
+
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3300 &
+          pids+=("$!")
+          wait_for_http "$STOREFRONT_TEST_URL/store/mark.svg"
+          pnpm test:smoke
 
   # Deferred to PH7 (2026-10-30): no cloud project or token exists yet
   # (ADR-011), so every main push failed here. Set the repo variable

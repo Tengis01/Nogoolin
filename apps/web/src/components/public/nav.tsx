@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { NavAccountLinks } from './nav-account';
+
 
 // WF-LIST-01 / WF-GLB-01: on subpages the nav is solid white, sticky, with
 // a hairline below. (The transparent hero nav exists only on `/` — Phase 3.)
@@ -22,7 +22,7 @@ export function PublicNav({ active }: { active?: 'products' }) {
           >
             Бүтээгдэхүүн
           </Link>
-          <NavAccountLinks />
+
         </div>
       </div>
     </nav>

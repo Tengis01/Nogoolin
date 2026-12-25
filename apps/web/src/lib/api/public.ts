@@ -15,6 +15,8 @@ export interface PaginationMeta {
 }
 
 export interface PublicProductQuery {
+  is_featured?: boolean;
+  limit?: number;
   page?: number;
   category_slug?: string;
   search?: string;
@@ -24,6 +26,8 @@ export async function fetchPublishedProducts(
   query: PublicProductQuery,
 ): Promise<{ data: Product[]; meta: PaginationMeta }> {
   const params = new URLSearchParams();
+  if (query.is_featured !== undefined) params.set('is_featured', String(query.is_featured));
+  if (query.limit !== undefined) params.set('limit', String(query.limit));
   if (query.page && query.page > 1) params.set('page', String(query.page));
   if (query.category_slug) params.set('category_slug', query.category_slug);
   if (query.search?.trim()) params.set('search', query.search.trim());
@@ -35,6 +39,12 @@ export async function fetchPublishedProducts(
   });
   if (!res.ok) throw new Error(`products fetch failed: ${res.status}`);
   return (await res.json()) as { data: Product[]; meta: PaginationMeta };
+}
+
+export async function fetchFeaturedProducts(): Promise<Product[]> {
+  const limit = 4;
+  const { data } = await fetchPublishedProducts({ is_featured: true, limit });
+  return data.filter(item => item.status === 'published' && item.is_featured).slice(0, limit);
 }
 
 /** null when no PUBLISHED product has this slug (drafts/archived → 404) */
