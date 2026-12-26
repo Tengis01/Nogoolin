@@ -5,7 +5,7 @@ last_reviewed: 2026-12-07
 next_review: 2027-01-31
 lang: mn-Cyrl
 translation_of: docs/architecture/README.md
-source_commit: b12e7426eb577a771c5787ae830c605f67d9e28d
+source_commit: f191ad973229647ceada7ccf6d54508ff7de9a21
 translation_tier: raw
 ---
 
@@ -14,6 +14,8 @@ translation_tier: raw
 [arc42 архитектур](arc42-nogoolin.md) · [20 мөртэй архитектурын traceability](architecture-traceability.md) (архивласан) · [Seminar 4-ийн багц](https://gitlab.com/Tengis01/icsi438-nogoolin/-/blob/main/sem4/README.md)
 
 ## MADR жагсаалт — M4
+
+Бүх ADR-ийн (001…012) жагсаалт: [adr/README.md](adr/README.md).
 
 | Ангилал | Бичлэг | Persona руу буцах холбоо |
 |---|---|---|

@@ -1,17 +1,17 @@
 ---
 owner: "@Tengis01"
 cadence: release
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-25
 next_review: 2027-01-31
 lang: en
 translation_of: docs/project/roadmap.md
-source_commit: b12e7426eb577a771c5787ae830c605f67d9e28d
+source_commit: f1cea91c64909671c2de00ec5eb6f8b149ae595b
 translation_tier: raw
 ---
 
 # Roadmap v2
 
-**Doc ID:** PRJ-02 · **Type:** Process · **Reader:** owner/developer, course instructor · **Version:** v0.3 draft · **Date:** 2026-10-30 (v0.2: 2026-10-27, v0.1: 2026-10-18) · **Owner:** Tengis
+**Doc ID:** PRJ-02 · **Type:** Process · **Reader:** owner/developer, course instructor · **Version:** v0.4 draft · **Date:** 2026-12-25 · **Owner:** Tengis
 
 > This document replaces [10-roadmap](../phase-0/10-roadmap.md) (Phase 0–6, 2026-07). The old one remains as a legacy source.
 > Each phase serves G1–G6 of the [project goals](project-goals.md). The dates are proposals; the SMART «T» is finalised after the owner approves.
@@ -20,6 +20,7 @@ translation_tier: raw
 
 | Version | Date | Change |
 |---|---|---|
+| v0.4 | 2026-12-25 | Public website, PWA, deployment, and ordering and delivery at launch (D-18, D-28, D-33, D-35). |
 | v0.3 | 2026-10-30 | D-11: PWA in this release (G7). Added a «5. PWA» step to PH5, PWA tests to PH6, and HTTPS as a PWA condition to PH7. Added G7 to the G of PH5/PH6/PH7 in the overview table. PH8: «Mobile release (G6)» → «Native mobile (G6) — D-11 gate: after G7 succeeds»; table PH8 «G6 + future» → «G6 (gate) + future». |
 | v0.2 | 2026-10-27 | Applied D-09 to the phases. Added size, weight and material fields (FR-PROD-190) to the PH3 remainder. Added the D-09 photography standard and FR-PUB-250/260 to step 4 of PH5. PH8: «360° viewer for every product (D-07)» → «360° photo spin for selected (Tier A) products (D-07, D-09; not 3D GLB)». |
 | v0.1 | 2026-10-18 | Initial version: replaced Phase 0–6 with PH0–PH8. |
@@ -97,7 +98,7 @@ PH0 ✅ → PH1 → PH2 → [PH3/PH4 үлдэгдэл + PH5] → PH6 → PH7 →
 
 - **Serves G:** G1.
 - **Done:** monorepo, CI, Supabase local, admin login (email), RBAC, category CRUD, product list/create, images, list/detail pages, SEO (sitemap, robots), multi-script search. From [PROGRESS](../../agent-context/PROGRESS.md).
-- **Remainder:** admin product edit page; JSON-LD escape fix (separate task); size, weight and material fields (FR-PROD-190, D-09) — migration, Zod, admin form. To be finished before PH5 content entry. Cloud configuration in PH7.
+- **R5.1:** The static home page, catalog, product detail pages, JSON-LD protection, FAQ, and `/learn` are implemented locally. Next: review the ADMIN-01 flow, add the product edit page, and add size, weight, and material fields (FR-PROD-190, D-09) in the migration, Zod schema, and admin form.
 - **Exit criteria:** the Must requirements of FR-ADM and FR-PROD are «implemented», with tests.
 - **Old:** Phase 1, Phase 2.
 
@@ -105,7 +106,7 @@ PH0 ✅ → PH1 → PH2 → [PH3/PH4 үлдэгдэл + PH5] → PH6 → PH7 →
 
 - **Serves G:** G2.
 - **Done:** inquiry API and web form, admin inbox.
-- **D-16 (2026-12-01):** remove the customer login, wishlist, profile and inquiry history left in the code (no user accounts).
+- **D-16, D-35:** Customer accounts, wishlists, and profiles were removed from the public website. The remaining API and permissions will be checked separately.
 - **Remainder:** integration tests run on CI without skipping (SRS v1.0 NFR-03 gap). Mobile inquiry moved to G6.
 - **SMART:** by the end of PH5 (2027-01-15), the Must requirements of FR-INQ are confirmed by tests on CI without skipping.
 - **Old:** Phase 4.
@@ -134,7 +135,7 @@ PH0 ✅ → PH1 → PH2 → [PH3/PH4 үлдэгдэл + PH5] → PH6 → PH7 →
 - **SMART:** by 2027-01-22, meet the following:
   - 100% of Must requirements have a test or inspection in traceability;
   - CI gate without skips;
-  - PWA: installed and checked on Android Chrome and iOS Safari, offline and cache-boundary Playwright tests pass (G7, NFR-COMP-600, NFR-SEC-260);
+  - PWA: installed and checked on Android Chrome (iOS installation is not tested, D-33); offline and cache-boundary Playwright tests pass (G7, NFR-COMP-600, NFR-SEC-260);
   - 0 open S1 defects;
   - the 5 tasks of the usability protocol are measured, or recorded with a reason as «not measured».
 - **Output:**
@@ -149,9 +150,11 @@ PH0 ✅ → PH1 → PH2 → [PH3/PH4 үлдэгдэл + PH5] → PH6 → PH7 →
 - **SMART:** by 2027-01-29, meet the following:
   - the web is opened on a public domain over HTTPS (the PWA service worker requires HTTPS — G7);
   - the API runs in production;
-  - migrations and RLS are applied in cloud Supabase;
+  - guest ordering, SMS, delivery terms, and the workflow for delivery to an address are verified; the owner enables `ordering_enabled` and `delivery_enabled` at launch (D-18, D-19, D-35);
+  - migrations, privileges, and RLS are verified in the selected PostgreSQL environment; restoration of data and images from a backup stored separately from the server is tested;
   - the launch checklist is 100% complete.
-- **Output:** Cloudflare DNS/WAF, Vercel, API deploy, production env (secrets are not put in the repo), runbook (`docs/operations/`).
+- **Deployment (D-28):** First evaluate running Next.js, Fastify, and PostgreSQL on a single cloud VM for the first 1–3 months. Use the ARCH-01 cost, load, and recovery tests to choose a provider. Cloud work can continue regardless of when the cash register is purchased.
+- **Output:** DNS/WAF, web and API deployment, production env (keep secrets out of the repo), and operations and recovery instructions (`docs/operations/`).
 - **Old:** the deploy part of Phase 6. Store release work moved to G6.
 
 ## PH8 — Post-launch
@@ -159,7 +162,7 @@ PH0 ✅ → PH1 → PH2 → [PH3/PH4 үлдэгдэл + PH5] → PH6 → PH7 →
 - **Serves G:** G6 and future scope.
 - **Content:**
   - Native mobile (G6) — D-11 gate: starts only when the G7 measures are met after launch; `apps/mobile` is frozen until then;
-  - ordering/delivery: enable the `delivery_enabled` toggle, order flow, payment. The backend part of Settings exists;
+  - expansion of delivery services and additional online payment options;
   - 360° photo spin for selected (Tier A) products (D-07, D-09; not 3D GLB);
   - search by image (pgvector);
   - MN/EN languages (D-05);

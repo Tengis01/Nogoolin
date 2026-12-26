@@ -1,39 +1,38 @@
 ---
 lang: en
 translation_of: docs/mn/how-to/add-product-images.md
-source_commit: 8162c38f0a816d3d38c39bd6764116e47faa352e
+source_commit: 21a6d7d5c3a39a913360af4ba6c07dc45095eccb
 translation_tier: raw
 title: "Add images to a product"
 type: how-to
-status: planned
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-26
+next_review: 2027-01-09
 ---
 
-**Language:** [Монгол](../../mn/how-to/add-product-images.md) · English — machine translation of the Mongolian source at `8162c38`, tier **raw** ([translation guide](../../translation-guide.md)).
-
-> **Planned flow.** There is no fully working flow yet. This guide is based on
-> [UC-ADM-005](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/03-use-cases.md#uc-adm-005--upload-product-images).
+**Language:** [Монгол](../../mn/how-to/add-product-images.md) · English — tier **raw** ([translation guide](../../translation-guide.md)).
 
 ## When to use this
 
-Use this guide when a product card appears in the catalog without an image, or when
-you need to attach images while creating a new product.
+Use this guide when creating a product. The admin web form does not edit existing products.
+For an existing product, use `POST /api/v1/admin/products/{id}/images` with an admin
+bearer token, `multipart/form-data` and a `files` part for each image.
 
 ## Prerequisites
 
 - You are logged in with an account that has admin rights.
-- Each image is JPG, JPEG, PNG or WebP, and one file is no larger than 5 MB.
+- Each image is JPG, JPEG, PNG or WebP, and no larger than 5 MiB. Submit at most 10 files per request.
 
 ## Steps
 
 1. Open <http://localhost:3000/admin/products/new>.
-2. Fill in the required fields, such as the name and the category.
+2. Enter a name, choose a category and enter a positive price.
 3. Drag your files onto the image field, or click the field and select them.
-4. If a file has the wrong format or is larger than 5 MB, remove it from the list and select again.
-5. Click **Хадгалах** (Save).
+4. If the form rejects a file, select a corrected copy. Reorder accepted previews if needed.
+5. Click **Хадгалах** (Save) or **Хадгалаад нийтлэх** (Save and publish).
+   If the product saves but the upload fails, click **Зургийг дахин илгээх** (Retry images)
+   instead of creating the product again.
 
 ## Verify
 

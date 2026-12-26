@@ -1,22 +1,17 @@
 ---
 lang: en
 translation_of: docs/mn/how-to/publish-product.md
-source_commit: 8162c38f0a816d3d38c39bd6764116e47faa352e
+source_commit: 21a6d7d5c3a39a913360af4ba6c07dc45095eccb
 translation_tier: raw
 title: "Publish a product that does not appear in the catalog"
 type: how-to
-status: planned
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-26
+next_review: 2027-01-09
 ---
 
-**Language:** [Монгол](../../mn/how-to/publish-product.md) · English — machine translation of the Mongolian source at `8162c38`, tier **raw** ([translation guide](../../translation-guide.md)).
-
-> **Planned flow.** There is no fully working flow yet. This guide is based on
-> [UC-ADM-004](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/03-use-cases.md#uc-adm-004--publish-or-archive-product)
-> and describes how to work once the flow is ready.
+**Language:** [Монгол](../../mn/how-to/publish-product.md) · English — tier **raw** ([translation guide](../../translation-guide.md)).
 
 ## When to use this
 
@@ -28,27 +23,24 @@ product has most likely stayed in the **Ноорог** (Draft) status.
 ## Prerequisites
 
 - Supabase, the API and the web app are running ([tutorial](../tutorials/first-inquiry.md)).
-- Your account has admin rights. In the local environment, run this once in Studio's
-  **SQL Editor** (<http://127.0.0.1:54323>):
-
-```sql
-update public.users set role = 'admin' where email = 'your_email@example.com';
-```
+- Sign in at <http://localhost:3000/login> with a provisioned admin account.
+  No admin account is seeded; the local environment owner must provision one.
 
 ## Steps
 
 1. Open <http://localhost:3000/admin/products>.
-2. In the status filter, select **Ноорог** (Draft).
+2. Filter by **Ноорог** (Draft) or **Архивласан** (Archived), as appropriate.
 3. On the row of the product you want to publish, click **Нийтлэх** (Publish).
-4. If a confirmation dialog appears, confirm.
+4. If the row disappears under the old filter, select **Нийтэлсэн** (Published) to find it.
 
 ## Verify
 
-Call the public API with the product's slug:
+Find the product in the [public catalog](http://localhost:3000/products) and open it.
+Use the last path segment of the product page URL as the slug:
 
 ```bash
 curl -i http://localhost:3001/api/v1/products/replace_with_product_slug
 ```
 
-If you get `200 OK` and a `data` object in the body, the product should appear in the
-catalog. If you still get `404`, check the slug again in the admin table.
+Expect `200 OK` with a `data` object. If you cannot find the product in the catalog,
+clear the filters and confirm the product is **Нийтэлсэн**. For a `404`, check that the slug matches the product URL.

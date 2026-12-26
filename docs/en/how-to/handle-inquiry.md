@@ -1,22 +1,17 @@
 ---
 lang: en
 translation_of: docs/mn/how-to/handle-inquiry.md
-source_commit: 8162c38f0a816d3d38c39bd6764116e47faa352e
+source_commit: 21a6d7d5c3a39a913360af4ba6c07dc45095eccb
 translation_tier: raw
 title: "Handle and close a new inquiry"
 type: how-to
-status: planned
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-26
+next_review: 2027-01-09
 ---
 
-**Language:** [Монгол](../../mn/how-to/handle-inquiry.md) · English — machine translation of the Mongolian source at `8162c38`, tier **raw** ([translation guide](../../translation-guide.md)).
-
-> **Planned flow.** There is no fully working flow yet. This guide is based on
-> [UC-ADM-009](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/03-use-cases.md#uc-adm-009--view-inquiry-list) and
-> [UC-ADM-010](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/03-use-cases.md#uc-adm-010--update-inquiry-status).
+**Language:** [Монгол](../../mn/how-to/handle-inquiry.md) · English — tier **raw** ([translation guide](../../translation-guide.md)).
 
 ## When to use this
 
@@ -26,18 +21,16 @@ is to contact the customer and close the inquiry.
 
 ## Prerequisites
 
-- You are logged in with an account that has admin rights (see the SQL line in
-  [Publish a product](publish-product.md)).
-- At least one inquiry exists. To create one for testing, repeat step 7 of the
-  [tutorial](../tutorials/first-inquiry.md).
+- Sign in with a provisioned [admin account](publish-product.md#prerequisites).
+- At least one inquiry exists. Use the [tutorial](../tutorials/first-inquiry.md) to create a test inquiry.
 
 ## Steps
 
 1. Open <http://localhost:3000/admin/inquiries>.
 2. In the status filter, select **Шинэ** (New).
-3. Click **Дэлгэрэнгүй** (Details) to read the customer's phone number and message.
-4. Call the customer, then click **Холбогдсон** (Contacted).
-5. When the issue is resolved, click **Хаах** (Close) on that row.
+3. The phone number is in the row. Click **Дэлгэрэнгүй** (Details) to read the message.
+4. Contact the customer, then click **Холбогдсон** (Contacted). Do not call a test number.
+5. When the issue is resolved, find the row under **Холбогдсон** and click **Хаах** (Close).
 
 If you closed an inquiry by mistake, **Дахин нээх** (Reopen) returns it to the
 **Холбогдсон** (Contacted) status.

@@ -1,17 +1,17 @@
 ---
 owner: "@Tengis01"
 cadence: release
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-25
 next_review: 2027-01-31
 lang: en
 translation_of: docs/README.md
-source_commit: b12e7426eb577a771c5787ae830c605f67d9e28d
+source_commit: 21a6d7d5c3a39a913360af4ba6c07dc45095eccb
 translation_tier: raw
 ---
 
 # Nogoolin documentation — Document Register
 
-**Doc ID:** DOC-00 · **Version:** v1.17 draft · **Date:** 2026-12-10 · **Owner:** Tengis
+**Doc ID:** DOC-00 · **Version:** v1.20 draft · **Date:** 2026-12-26 · **Owner:** Tengis
 
 This is the single register of all **official documents** of the project. Each course (ICSI438) version stays in the [icsi438-nogoolin](https://gitlab.com/Tengis01/icsi438-nogoolin) repo as `semN_merged.pdf`. The valid version of the project, however, is registered **only here**.
 
@@ -19,6 +19,9 @@ This is the single register of all **official documents** of the project. Each c
 
 | Version | Date | Change |
 |---|---|---|
+| v1.20 | 2026-12-26 | D-16, D-35: checked API-02 and API-04 coverage against source. |
+| v1.19 | 2026-12-25 | D-35: REQ-01/02 v2.9, PRJ-02 v0.4, OPS-03 v0.2. |
+| v1.18 | 2026-12-14 | ARC-02: ADR index (`architecture/adr/README.md`) and records for ADR-001, 002, 004, 006, 008…012 (from the decision log; ADR-012 from Sem9). ARC-01 arc42 v0.4. |
 | v1.17 | 2026-12-10 | Translations of 16 core documents (`X.en.md` / `X.mn.md`, tier raw): SRS v2, traceability v2, scope, requirements, project, arc42, ADRs, API, rules, this register. DOC-03 v1.1. |
 | v1.16 | 2026-12-09 | ICSI438 Sem14 (EN/MN): user documentation became parallel trees `docs/mn/` (source) and `docs/en/` (translation) (`user-guide/` → `mn/`, `api/public-api.md` → `mn/reference/`); `README.mn.md`. Added DOC-03 translation guide, DOC-02 v0.1 → v2.0 (`termbase.csv`, 53 terms). QA-08 `scripts/i18n.mjs` + `docs-i18n.yml`, EN/MN MkDocs site. Removed the user guide from TypeDoc (moved to MkDocs). Aligned the Sem1 row with Sem1 v2.0 (Nogoolin). |
 | v1.15 | 2026-12-07 | Added the OPS-03 CI workflow reference; `packages/shared-types` README ([#19](https://github.com/Tengis01/Nogoolin/issues/19)). |
@@ -65,7 +68,7 @@ The **Type** column is filled using the W01 document classification: User / Deve
 | Doc ID | Name | Type | Reader | Version | Status | Source seminar | Location |
 |---|---|---|---|---|---|---|---|
 | PRJ-01 | Project goals (SMART) | Process | Owner, instructor | v0.4 | draft | Project management | [project/project-goals.md](project/project-goals.md) |
-| PRJ-02 | Roadmap v2 (PH0–PH8) | Process | Owner, instructor | v0.3 | draft | Project management | [project/roadmap.md](project/roadmap.md) |
+| PRJ-02 | Roadmap v2 (PH0–PH8) | Process | Owner, instructor | v0.4 | draft | Project management | [project/roadmap.md](project/roadmap.md) |
 | PRJ-03 | Vision | Process | Everyone | 1.4.0 | archived | — | [phase-0/01-vision.md](phase-0/01-vision.md) |
 | PRJ-04 | Master plan | Process | AI agent, developer | — | archived | — | [premium_religious_product_platform_master_plan.md](premium_religious_product_platform_master_plan.md) |
 | PRJ-05 | Decision log (ADR, D-xx) | Developer | Developer | append-only | approved | Sem4 | [../agent-context/DECISIONS.md](../agent-context/DECISIONS.md) |
@@ -83,8 +86,8 @@ The **Type** column is filled using the W01 document classification: User / Deve
 
 | Doc ID | Name | Type | Reader | Version | Status | Source seminar | Location |
 |---|---|---|---|---|---|---|---|
-| REQ-01 | **SRS v2** (ISO/IEC/IEEE 29148) | Developer | Developer, tester, instructor | v2.8 | draft | Sem3 | [requirements/srs-v2.md](requirements/srs-v2.md) |
-| REQ-02 | Traceability v2 | Developer | Developer, tester | v2.8 | draft | Sem2–3 | [requirements/traceability-v2.md](requirements/traceability-v2.md) |
+| REQ-01 | **SRS v2** (ISO/IEC/IEEE 29148) | Developer | Developer, tester, instructor | v2.9 | draft | Sem3 | [requirements/srs-v2.md](requirements/srs-v2.md) |
+| REQ-02 | Traceability v2 | Developer | Developer, tester | v2.9 | draft | Sem2–3 | [requirements/traceability-v2.md](requirements/traceability-v2.md) |
 | REQ-03 | Old → new ID mapping | Developer | Developer | v2.0 | archived | — | [requirements/id-mapping.md](requirements/id-mapping.md) |
 | REQ-04 | Scope Charter | Process | Owner, instructor | v0.2 | archived (replaced by SRS v2 §1.2) | Sem2 | [requirements/scope-charter.md](requirements/scope-charter.md) |
 | REQ-05 | SRS v1.0 (15 FR + 5 NFR) | Developer | — | v1.0 | archived | Sem3 | [requirements/srs-v1.0.md](requirements/srs-v1.0.md) |
@@ -98,8 +101,8 @@ The **Type** column is filled using the W01 document classification: User / Deve
 
 | Doc ID | Name | Type | Reader | Version | Status | Source seminar | Location |
 |---|---|---|---|---|---|---|---|
-| ARC-01 | arc42 + C4 | Developer | Developer, reviewer | v0.3 | draft (to be aligned with D-08/SRS v2 in PH2). The Sem4 C4 diagrams inside are **frozen**: the canonical one is ARC-07 | Sem4 | [architecture/arc42-nogoolin.md](architecture/arc42-nogoolin.md) |
-| ARC-02 | MADR (ADR-003, 005, 007, IF-01) | Developer | Developer | — | draft | Sem4 | [architecture/README.md](architecture/README.md) |
+| ARC-01 | arc42 + C4 | Developer | Developer, reviewer | v0.4 | draft (to be aligned with D-08/SRS v2 in PH2). The Sem4 C4 diagrams inside are **frozen**: the canonical one is ARC-07 | Sem4 | [architecture/arc42-nogoolin.md](architecture/arc42-nogoolin.md) |
+| ARC-02 | ADR-001…012 + M4-IF-01 ([index](architecture/adr/README.md)) | Developer | Developer | — | draft | Sem4 | [architecture/README.md](architecture/README.md) |
 | ARC-03 | Architecture traceability (v1 IDs) | Developer | Developer | — | archived | Sem4 | [architecture/architecture-traceability.md](architecture/architecture-traceability.md) |
 | ARC-04 | SDD template | Process | Technical writer | v0.2 | approved | Sem2 | [architecture/sdd-template.md](architecture/sdd-template.md) |
 | ARC-05 | ER, sequence diagrams (phase-0, `agent-context/diagrams/`) | Developer | Developer | — | **frozen**; the canonical one is ARC-07 | — | [diagrams/README.md](diagrams/README.md), [phase-0/04](phase-0/04-er-diagram.md), [phase-0/05](phase-0/05-sequence-diagrams.md) |
@@ -126,8 +129,8 @@ The **Type** column is filled using the W01 document classification: User / Deve
 | Doc ID | Name | Type | Reader | Version | Status | Source seminar | Location |
 |---|---|---|---|---|---|---|---|
 | API-01 | OpenAPI (Phase 0) | Developer | Developer, client | — | archived (the current reference is API-02, API-04) | — | [phase-0/06-api-spec.yaml](phase-0/06-api-spec.yaml) |
-| API-02 | OpenAPI 3.0.3 (5 implemented operations) | Developer | Developer, client | 0.1.0 | draft (to be extended to all routes in PH2) | Sem5 | [api/openapi.yaml](api/openapi.yaml) |
-| API-04 | Public REST API reference (11 routes) | Developer | Developer, client | — | draft (planned flow, `56b7c4e`) | Sem7 | [mn/reference/public-api.md](mn/reference/public-api.md) |
+| API-02 | OpenAPI 3.0.3 (4 operations) | Developer | Developer, client | 0.1.0 | partial draft | Sem5 | [api/openapi.yaml](api/openapi.yaml) |
+| API-04 | Public REST API reference (7 operations) | Developer | Developer, client | — | draft checked against source | Sem7 | [mn/reference/public-api.md](mn/reference/public-api.md) |
 | API-03 | API workspace notes | Developer | Developer | — | draft | Sem5 | [api/README.md](api/README.md) |
 
 ### Developer — `developer/`
@@ -160,7 +163,7 @@ The **Type** column is filled using the W01 document classification: User / Deve
 |---|---|---|---|---|---|---|---|
 | OPS-01 | Deployment design | Operations | Developer | — | archived | — | [phase-0/09-deployment.md](phase-0/09-deployment.md) |
 | OPS-02 | Runbook (deploy, rollback, secrets rules) | Operations | Operator | — | planned (PH7) | W11 | `operations/runbook.md` |
-| OPS-03 | CI workflow reference | Operations | Developer, operator | v0.1 | draft | Sem13 | [operations/ci-workflows.md](operations/ci-workflows.md) |
+| OPS-03 | CI workflow reference | Operations | Developer, operator | v0.2 | draft | Sem13 | [operations/ci-workflows.md](operations/ci-workflows.md) |
 
 ### Reference sources (not course output)
 
