@@ -22,7 +22,7 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Өөрчлөлт | Эх |
 |---|---|---|---|
-| v2.9 | 2026-12-25 | FR-INQ-350, онцлох барааны тест, шийдвэрийн холбоосууд | D-33, D-35 |
+| v2.9 | 2026-12-25 | FR-INQ-350, онцлох барааны тест, нээлтийн захиалга ба хүргэлтийн холбоосууд | D-18, D-19, D-33, D-35 |
 | v2.8 | 2026-12-07 | SRS v2.8: хасагдсан 42 leaf-ийн мөрийг хассан (Won't 29, D-16 13); FR-AUTH-150-ийн Code/Source | D-16, D-17 |
 | v2.7 | 2026-11-08 | SRS v2.7: FR-WISH priority | D-14 |
 | v2.6 | 2026-11-08 | SRS v2.6: FR-ORD, FR-SET-150…240, FR-ADM-350…640, FR-PUB-180…620 мөр | D-12, D-13 |
@@ -60,7 +60,7 @@ next_review: 2027-01-31
 | FR-AUD-120 | Must | P0 FR-AUD-002 | 04-er §3.11 | supabase/migrations/20260716154417_init_schema.sql | planned (inspection) | not run |
 | FR-AUD-130 | Must | P0 FR-AUD-003 | 08-security §6.12, D-33 | supabase/migrations/20260716154420_rls_policies.sql, 20261030120000_explicit_table_grants.sql | planned (grant inspection done) | partial |
 | FR-AUD-140 | Should | P0 FR-AUD-004 | — | — | planned | not run |
-| FR-AUD-150 | Must | P0 FR-AUD-005 | ADR-002, D-13 | — | planned | not run |
+| FR-AUD-150 | Must | P0 FR-AUD-005 | ADR-002, D-13, D-18, D-35 | — | planned | not run |
 | FR-AUD-160 | Should | code (UC-ADM-011) | — | backend/api/src/hooks/auth.ts | planned | not run |
 | NFR-SEC-110 | Must | P0 NFR-SEC-001 | 09-deployment | backend/api/src/plugins/helmet.ts | planned | not run |
 | NFR-SEC-120 | Should | P0 NFR-SEC-012 | 08-security §3 | — | planned | not run |
@@ -143,7 +143,7 @@ next_review: 2027-01-31
 | FR-PUB-310 | Must | FR-PUB-006 | D-08, D-33 | `apps/web/src/components/public/home-catalog.tsx` | `apps/web/tests/featured.test.mjs` | partial |
 | FR-PUB-320 | Should | WF-HOME-01 | D-01, D-08, D-33 | — | planned | planned |
 | FR-PUB-410 | Must | FR-PUB-009 | ADR-002, D-13 | `backend/api/src/controllers/settings.controller.ts` | planned | planned |
-| FR-PUB-420 | Must | FR-PUB-010, FR-SET-005 | ADR-002, D-13 | (no delivery/payment UI) | planned (inspection) | inspection pending |
+| FR-PUB-420 | Must | FR-PUB-010, FR-SET-005 | D-18, D-19, D-35 | — | planned | planned |
 | FR-PUB-430 | Must | D-13 | D-13 | — | planned | planned |
 | FR-PUB-610 | Could | D-12, D-13 | D-12, WF-MO-01 | — | planned (demonstration) | planned |
 | FR-PUB-620 | Should | D-12, D-13 | D-12 | — | planned | planned |
@@ -157,7 +157,7 @@ next_review: 2027-01-31
 | FR-ADM-350 | Should | D-09, D-13 | D-09, D-13 | — | planned | planned |
 | FR-ADM-400 | Must | FR-ADM-005 | — | `apps/web/src/components/admin/category-table.tsx` | planned | planned |
 | FR-ADM-510 | Should | D-13 | D-13 | — | planned | planned |
-| FR-ADM-520 | Should | D-13 | ADR-002, D-13 | — | planned (inspection) | planned |
+| FR-ADM-520 | Should | D-18, D-35 | FR-SET-240 | — | planned (inspection) | planned |
 | FR-ADM-610 | Should | D-13 | D-13 | — | planned | planned |
 | FR-ADM-620 | Should | D-13 | D-13, D-14, NFR-SEC-500 | — | planned | planned |
 | FR-ADM-630 | Should | D-13 | D-13 | — | planned | planned |
@@ -168,28 +168,28 @@ next_review: 2027-01-31
 | FR-SET-110 | Must | FR-SET-001 | ADR-002, ADR-011 | `supabase/migrations/20260716154417_init_schema.sql` | planned (inspection) | inspection pending |
 | FR-SET-120 | Must | FR-SET-002 | ADR-002 | `supabase/migrations/20260716154422_seed_system_settings.sql` | planned | planned |
 | FR-SET-130 | Must | FR-SET-003 | ADR-005, D-13 | `supabase/migrations/20260716154420_rls_policies.sql` | planned | planned |
-| FR-SET-150 | Must | D-13 | D-13, D-14 | — | planned | planned |
-| FR-SET-210 | Must | FR-SET-004, FR-ORD-008 | ADR-002, D-13 | (no order route) | planned | partial |
+| FR-SET-150 | Must | D-13 | D-13, D-14, D-18, D-35 | — | planned | planned |
+| FR-SET-210 | Must | FR-SET-004, FR-ORD-008 | FR-SET-230, FR-SET-240 | (no order route) | planned | planned |
 | FR-SET-220 | Must | RLS review | ADR-002, ADR-005 | `rls_policies.sql`, `20261030120000_explicit_table_grants.sql` | backend/api/tests/rls.integration.test.ts | passed (local, 2026-10-30) |
 | FR-SET-230 | Must | D-13 | D-13, NFR-MAINT-110 | — | planned | planned |
-| FR-SET-240 | Must | D-13 | ADR-002, D-13 | — | planned | planned |
-| FR-ORD-110 | Should | FR-ORD-001; D-12, D-13 | ADR-002, D-12, D-13 | — | planned | planned |
-| FR-ORD-111 | Should | D-13 | D-13 | — | planned | planned |
-| FR-ORD-120 | Should | FR-ORD-002; D-13 | ADR-002, D-12, D-13, D-14 | `init_schema.sql` (migration needed) | planned | planned |
-| FR-ORD-130 | Should | FR-ORD-003; D-13 | ADR-002, D-12, D-13 | `init_schema.sql` | planned | planned |
-| FR-ORD-140 | Should | FR-ORD-004; D-13 | ADR-002, D-12, D-13 | `init_schema.sql` (enum migration needed) | planned | planned |
+| FR-SET-240 | Must | D-18, D-35 | FR-SET-210, FR-SET-230 | — | planned | planned |
+| FR-ORD-110 | Should | D-16, D-18, D-35 | FR-SET-240 | — | planned | planned |
+| FR-ORD-111 | Should | D-13, D-18 | FR-ORD-180, FR-ORD-310 | — | planned | planned |
+| FR-ORD-120 | Should | FR-ORD-002; D-13 | D-16, D-18, D-19, D-35 | `init_schema.sql` (migration needed) | planned | planned |
+| FR-ORD-130 | Should | FR-ORD-003; D-13 | FR-ORD-190 | `init_schema.sql` | planned | planned |
+| FR-ORD-140 | Should | FR-ORD-004; D-18 | D-19, D-35 | `init_schema.sql` (enum migration needed) | planned | planned |
 | FR-ORD-150 | Should | D-12, D-13 | D-12, D-13 | — | planned | planned |
-| FR-ORD-160 | Should | D-10, D-12, D-13 | D-10, D-13 | `packages/validation-schemas/src/common.ts` (`phoneSchema`) | planned | planned |
+| FR-ORD-160 | Should | D-10, D-12, D-13 | D-18, FR-ORD-180 | `packages/validation-schemas/src/common.ts` (`phoneSchema`) | planned | planned |
 | FR-ORD-170 | Should | D-12, D-13, D-14; NIST SP 800-63B-4, OWASP | D-13, D-14 (SMS gateway open; candidate verify.mn) | — | planned | planned |
 | FR-ORD-171 | Should | D-13, D-14; NIST SP 800-63B-4, OWASP | D-13, D-14, D-33 | — | planned | planned |
 | FR-ORD-180 | Must | D-18 | D-19, D-35 | — | planned | planned |
-| FR-ORD-190 | Should | D-13 | D-13 | — | planned | planned |
+| FR-ORD-190 | Should | D-13, D-18 | FR-ORD-180 | — | planned | planned |
 | FR-ORD-210 | Should | FR-ORD-005; D-13 | ADR-002, D-12, D-13 | `rls_policies.sql` | planned | planned |
-| FR-ORD-230 | Should | D-13 | D-13, D-14 (SMS gateway open; candidate verify.mn) | — | planned | planned |
-| FR-ORD-240 | Should | D-13 | D-13, D-14, D-33 | — | planned | planned |
+| FR-ORD-230 | Should | D-13 | D-14, D-19 (pickup conditional; SMS gateway open, candidate verify.mn) | — | planned | planned |
+| FR-ORD-240 | Should | D-13 | D-14, D-18, D-19, D-33 | — | planned | planned |
 | FR-ORD-300 | Should | FR-ORD-007; D-13 | ADR-002, D-12, D-13 | `rls_policies.sql` | planned | partial |
 | FR-ORD-310 | Should | D-12, D-13 | D-13, NFR-SEC-320 | — | planned | planned |
-| FR-ORD-320 | Should | D-13 | D-13, D-14, D-33 | — | planned | planned |
+| FR-ORD-320 | Should | D-13 | D-14, D-18, D-33, FR-ORD-140 | — | planned | planned |
 | FR-PWA-110 | Must | D-11 | D-11 | — | planned (inspection) | planned |
 | FR-PWA-120 | Should | D-11 | D-11 | — | planned | planned |
 | FR-PWA-130 | Could | D-11 | D-11 | — | planned | planned |
@@ -265,7 +265,7 @@ next_review: 2027-01-31
 | NFR-MAINT-120 | Must | NFR-MAIN-002 | ADR-008 | `*/package.json` `lint` | CI `pnpm lint` | not executed this review |
 | NFR-MAINT-130 | Must | NFR-MAIN-003 | ADR-008 | `packages/validation-schemas` | planned (inspection) | not executed |
 | NFR-MAINT-140 | Must | NFR-SCA-002 | ADR-005 | `supabase/migrations/20260716154417_init_schema.sql` | planned (inspection) | not executed |
-| NFR-MAINT-150 | Must | NFR-SCA-003 | ADR-002 | `backend/api/src/services/settings.service.ts` | planned | not executed |
+| NFR-MAINT-150 | Must | NFR-SCA-003 | D-18, D-35, FR-SET-240 | `backend/api/src/services/settings.service.ts` | planned | not executed |
 | NFR-MAINT-210 | Should | NFR-MAIN-004 | D-33 | git history | planned | failing (known) |
 | NFR-MAINT-220 | Must | NFR-MAIN-007 | ADR-011 | `supabase/migrations/` | planned | not executed |
 | NFR-MAINT-230 | Must | NFR-MAIN-008 | — | `.env.example` | planned | not checked |
