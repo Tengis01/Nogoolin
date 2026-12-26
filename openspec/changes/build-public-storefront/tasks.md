@@ -12,6 +12,8 @@
 - [x] 2.3 Add FAQ and /learn using existing Mongolian reference content. Test keyboard, dismissal, mobile swipe and direct question navigation.
 
 ## 3. Integrated verification
-- [ ] 3.1 Run web type-check, lint and production build; exercise public flows at 320, 360, 390, 768, 901 and 1440px with Playwright, including enlarged text, reduced motion, console errors and admin/auth navigation regressions. Compare with R4.9.1 and run the scoped UI detector.
+- [x] 3.1 Run web type-check, lint and production build; exercise public flows at 320, 360, 390, 768, 901 and 1440px with Playwright, including enlarged text, reduced motion, console errors and admin/auth navigation regressions. Compare with R4.9.1 and run the scoped UI detector.
 - [x] 3.2 Verify populated home/list/detail responses on next start. Collect baseline Lighthouse traces for mobile and desktop, identifying actual LCP, transfer and blocking bottlenecks.
-- [ ] 3.3 Optimize measured bottlenecks, repeat checks and publish local lab evidence: one warm-up plus five cold samples per route/preset, median and range for all scores, LCP/CLS/TBT, versions, viewport, DPR, seed, revision and local changes. Record misses against 90/2500ms/0.1/200ms; never mark an error-page or failed target as a pass.
+- [x] 3.3 Optimize measured bottlenecks, repeat checks and publish local lab evidence: one warm-up plus five cold samples per route/preset, median and range for all scores, LCP/CLS/TBT, versions, viewport, DPR, seed, revision and local changes. Record misses against 90/2500ms/0.1/200ms; never mark an error-page or failed target as a pass.
+
+[Verification](verification.md): measurement complete; mobile home TBT **failed** the 200 ms target. Do not report a full performance pass.

@@ -2,6 +2,10 @@
 
 ## Summary and evidence dates
 
+- **2026-12-26 — Next session: admin product editing.** [PR #38](https://github.com/Tengis01/Nogoolin/pull/38) targets `main` from `feat/public-storefront-r5`. Check merge state and local changes first. Do not assume the branch is merged. [R5.1 evidence](../openspec/changes/build-public-storefront/verification.md): mobile home blocking time missed target; track separately from admin. No live login proof.
+  - Existing dashboard, categories, inquiries, product list and creation are in `apps/web/src/app/admin/`. Start with `components/admin/product-table.tsx` (status-only update) and `product-form.tsx` (create/upload), relative to `apps/web/src`. No edit route yet. Reuse `lib/api/admin.ts` updateProduct and `backend/api/src/controllers/admin/product.controller.ts` PATCH `/products/:id`, registered under `/api/v1/admin` in `backend/api/src/app.ts`.
+  - First verify a real local admin session, non-admin rejection and draft loading; public product-by-slug is not an admin draft reader. Propose edit/load/save and validation, error and cancellation flows via OpenSpec before implementation. Check FR-PROD-190 separately against migration, shared schemas and form. Preserve RLS/audit, guest-only public flows and launch flags. No implicit deploy, auth replacement or new credentials.
+
 - **2026-12-25:** R5.1 storefront, guide, guest inquiries and admin-only web login verified locally with fixtures and unit tests, not live Supabase. Guest ordering and delivery remain launch requirements, not enabled services. See TASKS.md for verification gaps.
 
 - **2026-10-18:** phases were renumbered in [Roadmap v2](../docs/project/roadmap.md#хуучин--шинэ-mapping)
