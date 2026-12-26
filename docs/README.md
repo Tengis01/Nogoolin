@@ -7,7 +7,7 @@ next_review: 2027-01-31
 
 # Nogoolin documentation — Document Register
 
-**Doc ID:** DOC-00 · **Хувилбар:** v1.19 draft · **Огноо:** 2026-12-25 · **Owner:** Тэнгис
+**Doc ID:** DOC-00 · **Хувилбар:** v1.20 draft · **Огноо:** 2026-12-26 · **Owner:** Тэнгис
 
 Энэ бол төслийн бүх **албан ёсны баримтын** нэгдсэн бүртгэл. Хичээлийн (ICSI438) хувилбар бүр нь [icsi438-nogoolin](https://gitlab.com/Tengis01/icsi438-nogoolin) repo-д `semN_merged.pdf` хэлбэрээр хэвээр үлдэнэ. Харин төслийн хүчинтэй хувилбар нь **зөвхөн энд** бүртгэгдэнэ.
 
@@ -15,6 +15,7 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Өөрчлөлт |
 |---|---|---|
+| v1.20 | 2026-12-26 | D-16, D-35: API-02 ба API-04-ийн хамрах хүрээг кодтой тулгав. |
 | v1.19 | 2026-12-25 | D-35: REQ-01/02 v2.9, PRJ-02 v0.4, OPS-03 v0.2. |
 | v1.18 | 2026-12-14 | ARC-02: ADR index (`architecture/adr/README.md`), ADR-001, 002, 004, 006, 008…012-ийн бичлэг (decision log-оос; ADR-012 Sem9-ээс). ARC-01 arc42 v0.4. |
 | v1.17 | 2026-12-10 | Үндсэн 16 баримтын орчуулга (`X.en.md` / `X.mn.md`, tier raw): SRS v2, traceability v2, scope, requirements, project, arc42, ADR, API, дүрэм, энэ бүртгэл. DOC-03 v1.1. |
@@ -124,8 +125,8 @@ next_review: 2027-01-31
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
 | API-01 | OpenAPI (Phase 0) | Developer | Хөгжүүлэгч, client | — | archived (одоогийн reference нь API-02, API-04) | — | [phase-0/06-api-spec.yaml](phase-0/06-api-spec.yaml) |
-| API-02 | OpenAPI 3.0.3 (хэрэгжсэн 5 operation) | Developer | Хөгжүүлэгч, client | 0.1.0 | draft (PH2-т бүх route-ээр өргөтгөнө) | Sem5 | [api/openapi.yaml](api/openapi.yaml) |
-| API-04 | Public REST API reference (11 route) | Developer | Хөгжүүлэгч, client | — | draft (төлөвлөсөн урсгал, `56b7c4e`) | Sem7 | [mn/reference/public-api.md](mn/reference/public-api.md) |
+| API-02 | OpenAPI 3.0.3 (4 operation) | Developer | Хөгжүүлэгч, client | 0.1.0 | хэсэгчилсэн draft | Sem5 | [api/openapi.yaml](api/openapi.yaml) |
+| API-04 | Public REST API reference (7 operation) | Developer | Хөгжүүлэгч, client | — | кодтой тулгасан draft | Sem7 | [mn/reference/public-api.md](mn/reference/public-api.md) |
 | API-03 | API workspace тэмдэглэл | Developer | Хөгжүүлэгч | — | draft | Sem5 | [api/README.md](api/README.md) |
 
 ### Developer — `developer/`

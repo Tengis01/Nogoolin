@@ -1,19 +1,17 @@
 ---
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-26
+next_review: 2027-01-09
 ---
 
 # API documentation
 
 | Баримт | Агуулга | Төлөв |
 |---|---|---|
-| [public-api.md](../mn/reference/public-api.md) | Admin биш 11 route-ийн reference (эх: ICSI438 Sem7) | planned урсгал, `56b7c4e`-ийн кодтой тулгасан |
-| [openapi.yaml](openapi.yaml) | OpenAPI 3.0.3, хэрэгжсэн 5 operation (эх: ICSI438 Sem5) | draft |
+| Public REST API ([Монгол](../mn/reference/public-api.md), [English](../en/reference/public-api.md)) | Нийтийн 7 operation | Кодтой тулгасан |
+| [openapi.yaml](openapi.yaml) | Бүтээгдэхүүний жагсаалт, зочны хүсэлт, admin-ийн хүсэлтийн 2 operation | OpenAPI 3.0.3, хэсэгчилсэн draft |
 | Code reference (TypeDoc) | `backend/api/src/services`-ийн JSDoc; `pnpm run docs`-ийн site-д «Modules» хэсэг | автоматаар үүснэ |
 | [Phase 0 OpenAPI](../phase-0/06-api-spec.yaml) | Анхны бүрэн contract | legacy |
 
-`openapi.yaml`, `public-api.md`-ийг 2026-11-24-нд M9-ийн хүрээнд ICSI438-аас ([`c83be9e`](https://gitlab.com/Tengis01/icsi438-nogoolin/-/tree/c83be9e)) хуулсан.
-
-Кодонд үлдсэн `/cart`, `/inquiries/mine` route ба inquiry-ийн `customer_id` нь D-16-аар хасагдана; хасах PR нь `public-api.md`, `openapi.yaml`-ийг хамт шинэчилнэ ([#15](https://github.com/Tengis01/Nogoolin/issues/15)). Admin-ийн 12 route reference-гүй (API-02-ыг өргөтгөнө). [SDD §5](../architecture/sdd-template.md#5-интерфэйс-ба-ажиллах-урсгал)-д зөрүү бий. Энэ нь төлөвлөгөө; contract-ийг шинэчилсэн гэж үзэхгүй.
+Нийтийн вебд хэрэглэгчийн бүртгэлгүй; зөвхөн админ нэвтэрнэ (D-16, D-35). Backend-д `/cart`, `/inquiries/mine`, хүсэлтийг токеноор `customer_id`-тай холбох логик хэвээр байна. Энэ нь нийтийн вебийн дэмждэг урсгал биш; backend-ийн цэвэрлэгээ [#15](https://github.com/Tengis01/Nogoolin/issues/15)-д бүртгэлтэй. API-д захиалга, хүргэлтийн route бүртгэгдээгүй. OpenAPI нь бүрэн admin reference биш.

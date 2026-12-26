@@ -1,13 +1,15 @@
 openapi: 3.0.3
 info:
-  title: Nogoolin inquiry and catalog API — Seminar 5 slice
+  title: Nogoolin inquiry and catalog API — partial reference
   version: 0.1.0
   x-doc-owner: "@Tengis01"
   x-doc-cadence: sprint
-  x-doc-last-reviewed: "2026-12-07"
-  x-doc-next-review: "2026-12-21"
+  x-doc-last-reviewed: "2026-12-26"
+  x-doc-next-review: "2027-01-09"
   description: >-
-    Five implemented operations selected from the Nogoolin API for ICSI438.
+    Four operations: product listing, guest inquiry submission, and two admin
+    inquiry operations. Not a complete description of registered backend routes.
+    Storefront sign-in is for admins only; customer compatibility routes are not covered.
     Examples illustrate the contract and are not captured server responses.
 servers:
   - url: http://localhost:3001/api/v1
@@ -16,7 +18,7 @@ tags:
   - name: Catalog
     description: Published product discovery.
   - name: Inquiries
-    description: Customer inquiry submission and history.
+    description: Guest inquiry submission.
   - name: Admin inquiries
     description: Admin inbox and status control.
 paths:
@@ -25,7 +27,6 @@ paths:
       tags: [Catalog]
       operationId: listProducts
       summary: List published products
-      description: Phase-0 FR-PUB-001/014; Sem3 v2.0 FR-PUB-110/140 and Sem4 C4-02 API container.
       security: []
       parameters:
         - $ref: '#/components/parameters/Page'
@@ -49,8 +50,8 @@ paths:
           example: in_stock
         - name: is_featured
           in: query
-          schema: {type: boolean}
-          example: true
+          schema: {type: string, enum: ['true', 'false']}
+          example: 'true'
         - name: sort
           in: query
           schema: {type: string, enum: [newest, price_asc, price_desc], default: newest}
@@ -65,13 +66,18 @@ paths:
                 data: []
                 meta: {page: 1, limit: 12, total: 0, total_pages: 1}
         '400': {$ref: '#/components/responses/BadRequest'}
+        '429': {$ref: '#/components/responses/RateLimited'}
         '500': {$ref: '#/components/responses/ServerError'}
   /inquiries:
     post:
       tags: [Inquiries]
       operationId: createInquiry
-      summary: Submit an inquiry as a guest or signed-in customer
-      description: 'FR-INQ-110/130/140/160 → Sem4 C4-D01. Bearer token is optional. Phone is exactly 8 digits (D-10).'
+      summary: Submit a guest inquiry
+      description: >-
+        No sign-in or SMS code is needed. Phone is exactly eight digits.
+        The default limit is three submissions per IP per hour (RATE_LIMIT_INQUIRY_MAX).
+        For backend compatibility, a valid bearer token links customer_id;
+        an absent or invalid token is treated as a guest submission.
       security: [{}, {BearerAuth: []}]
       requestBody:
         required: true
@@ -98,32 +104,17 @@ paths:
                   message: Энэ бүтээгдэхүүн байгаа юу?
                   status: new
                   created_at: '2026-09-30T10:00:00Z'
+                  product: null
         '400': {$ref: '#/components/responses/BadRequest'}
-        '404': {$ref: '#/components/responses/NotFound'}
+        '404': {$ref: '#/components/responses/ProductNotFound'}
         '429': {$ref: '#/components/responses/RateLimited'}
-        '500': {$ref: '#/components/responses/ServerError'}
-  /inquiries/mine:
-    get:
-      tags: [Inquiries]
-      operationId: listOwnInquiries
-      summary: List the authenticated customer's own inquiries
-      description: 'FR-INQ-210/NFR-SEC-320 → Sem4 C4-D01. No query or body input; Bearer token identifies owner.'
-      security: [{BearerAuth: []}]
-      responses:
-        '200':
-          description: Newest-first own inquiry list.
-          content:
-            application/json:
-              schema: {$ref: '#/components/schemas/InquiryArray'}
-              example: {data: []}
-        '401': {$ref: '#/components/responses/Unauthorized'}
         '500': {$ref: '#/components/responses/ServerError'}
   /admin/inquiries:
     get:
       tags: [Admin inquiries]
       operationId: listAdminInquiries
       summary: Filter and page the admin inbox
-      description: 'FR-INQ-310/320 → Sem4 C4-D03. Admin role required.'
+      description: Admin role required. Results are newest first.
       security: [{BearerAuth: []}]
       parameters:
         - $ref: '#/components/parameters/Page'
@@ -138,11 +129,13 @@ paths:
           example: 8f14e45f-ceea-4c4a-b0b1-000000000010
         - name: date_from
           in: query
-          schema: {type: string, format: date-time}
+          description: Inclusive lower bound for created_at. Use an ISO 8601 timestamp.
+          schema: {type: string}
           example: '2026-09-01T00:00:00Z'
         - name: date_to
           in: query
-          schema: {type: string, format: date-time}
+          description: Inclusive upper bound for created_at. Use an ISO 8601 timestamp.
+          schema: {type: string}
           example: '2026-10-01T00:00:00Z'
       responses:
         '200':
@@ -156,13 +149,17 @@ paths:
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
+        '429': {$ref: '#/components/responses/RateLimited'}
         '500': {$ref: '#/components/responses/ServerError'}
   /admin/inquiries/{id}/status:
     patch:
       tags: [Admin inquiries]
       operationId: updateInquiryStatus
       summary: Change inquiry status and append an audit log
-      description: 'FR-INQ-330 → Sem4 C4-D03. Admin role required. A non-UUID id returns 400 VALIDATION_ERROR.'
+      description: >-
+        Admin role required. The API validates the status value but does not enforce
+        a transition order. The audit write follows the status update; an audit
+        failure does not roll the update back.
       security: [{BearerAuth: []}]
       parameters:
         - name: id
@@ -193,10 +190,12 @@ paths:
                   message: Энэ бүтээгдэхүүн байгаа юу?
                   status: contacted
                   created_at: '2026-09-30T10:00:00Z'
+                  product: null
         '400': {$ref: '#/components/responses/BadRequest'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
-        '404': {$ref: '#/components/responses/NotFound'}
+        '404': {$ref: '#/components/responses/InquiryNotFound'}
+        '429': {$ref: '#/components/responses/RateLimited'}
         '500': {$ref: '#/components/responses/ServerError'}
 components:
   securitySchemes:
@@ -230,7 +229,7 @@ components:
         status: {$ref: '#/components/schemas/InquiryStatus'}
     Inquiry:
       type: object
-      required: [id, product_id, customer_id, customer_name, phone, message, status, created_at]
+      required: [id, product_id, customer_id, customer_name, phone, message, status, created_at, product]
       properties:
         id: {type: string, format: uuid}
         product_id: {type: string, format: uuid, nullable: true}
@@ -254,11 +253,6 @@ components:
       required: [data]
       properties:
         data: {$ref: '#/components/schemas/Inquiry'}
-    InquiryArray:
-      type: object
-      required: [data]
-      properties:
-        data: {type: array, items: {$ref: '#/components/schemas/Inquiry'}}
     InquiryList:
       type: object
       required: [data, meta]
@@ -275,7 +269,7 @@ components:
         total_pages: {type: integer}
     Product:
       type: object
-      required: [id, category_id, name, name_en, slug, price, short_description, full_description, usage_instruction, status, stock_status, is_featured, model_3d_url, search_tags, created_at, updated_at]
+      required: [id, category_id, category, name, name_en, slug, price, short_description, full_description, usage_instruction, status, stock_status, is_featured, model_3d_url, search_tags, images, created_at, updated_at]
       properties:
         id: {type: string, format: uuid}
         category_id: {type: string, format: uuid}
@@ -297,6 +291,7 @@ components:
         updated_at: {type: string, format: date-time}
     Category:
       type: object
+      nullable: true
       required: [id, name, slug, description, sort_order, is_active, created_at, updated_at]
       properties:
         id: {type: string, format: uuid}
@@ -329,6 +324,14 @@ components:
       properties:
         error: {type: string}
         code: {type: string}
+        details:
+          type: object
+          description: Present for invalid bodies or UUID path parameters, not invalid queries.
+          properties:
+            formErrors: {type: array, items: {type: string}}
+            fieldErrors:
+              type: object
+              additionalProperties: {type: array, items: {type: string}}
   responses:
     BadRequest:
       description: >-
@@ -351,14 +354,20 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/Error'}
           example: {error: Admin access required, code: FORBIDDEN}
-    NotFound:
-      description: Referenced product or inquiry was not found.
+    ProductNotFound:
+      description: Referenced product was not found.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+          example: {error: Product not found, code: PRODUCT_NOT_FOUND}
+    InquiryNotFound:
+      description: Inquiry was not found.
       content:
         application/json:
           schema: {$ref: '#/components/schemas/Error'}
           example: {error: Inquiry not found, code: INQUIRY_NOT_FOUND}
     RateLimited:
-      description: Inquiry submission rate limit reached.
+      description: Per-IP rate limit reached; defaults to 100 requests per 15 minutes except inquiry submission.
       content:
         application/json:
           schema: {$ref: '#/components/schemas/Error'}
