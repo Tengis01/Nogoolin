@@ -1,17 +1,17 @@
 ---
 owner: "@Tengis01"
 cadence: release
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-25
 next_review: 2027-01-31
 lang: en
 translation_of: docs/requirements/srs-v2.md
-source_commit: b12e7426eb577a771c5787ae830c605f67d9e28d
+source_commit: 65bbdbc22f04e02c0afee451d2fbfe00dd3a985b
 translation_tier: raw
 ---
 
 # Nogoolin Software Requirements Specification v2
 
-**Doc ID:** REQ-01 · **Type:** Developer · **Standard:** ISO/IEC/IEEE 29148 structure, NFR classification per ISO/IEC 25010 · **Version:** v2.8 draft · **Date:** 2026-12-07 · **Owner:** Tengis
+**Doc ID:** REQ-01 · **Type:** Developer · **Standard:** ISO/IEC/IEEE 29148 structure, NFR classification per ISO/IEC 25010 · **Version:** v2.9 draft · **Date:** 2026-12-25 · **Owner:** Tengis
 
 ## Document status
 
@@ -31,6 +31,7 @@ This document contains only the current requirements (D-17). Read the text of ea
 
 | Version | Date | Type | Change | Source |
 |---|---|---|---|---|
+| v2.9 | 2026-12-25 | MINOR | Launch ordering and delivery, guest flow, featured products and requirements clarifications | D-16, D-18, D-33, D-35 |
 | v2.8 | 2026-12-07 | MINOR | Removed requirements related to user accounts (customer login, OAuth, profile, own inquiry history, wishlist) and made auth admin-only; moved Won't requirements to the list in §1.2 and removed the «Previous» rows; §4.8 and §4.12 removed (numbering stays stable) | D-16, D-17, owner 2026-12-07; Sem13 audit #9 |
 | v2.7 | 2026-11-08 | MINOR | OTP values (NIST, OWASP), cancellation reason, `ordering_enabled=false` default, wishlist Won't | D-14 |
 | v2.6 | 2026-11-08 | MINOR | Guest store-pickup orders (FR-ORD, FR-SET-150, FR-ADM-510…640), filters, action color `#1B4634` | D-12, D-13 |
@@ -71,11 +72,11 @@ This SRS defines all functional and non-functional requirements of the Nogoolin 
 | Admin panel (`/admin`), only admins log in (D-16) | ✅ | |
 | Fastify REST API, Supabase | ✅ | |
 | Inquiry («Асуулт асуух»), without an account | ✅ | |
-| Guest orders: cart on the device, SMS code, pickup at the store, payment at the store (D-12, D-13) | ✅ opened/closed with `ordering_enabled` | Delivery, online payment |
-| Admin: order management, «Онлайн захиалга» (online ordering) setting (D-13) | ✅ | Delivery settings (locked) |
+| Guest orders: on-device cart, SMS code, delivery to an address (D-18) | Required at launch | No online payment service selected |
+| Admin: order management, ordering settings and viewing delivery status | ✅ | Delivery status is not editable in the UI. |
 | PWA: install, offline, viewed catalog (D-11) | ✅ G7 | Push notifications |
 | Native mobile app (Expo) | | D-11 gate: after G7 PWA succeeds (G6) |
-| Delivery, courier assignment, online payment | | `delivery_enabled=false` |
+| Guest delivery to an address | Required at launch | D-18, D-35. Decide provider, area, fee and timing before launch (D-19). |
 | Per-product 360° viewer | | D-07 |
 | Image search, EN language | | PH8, D-05 |
 
@@ -84,7 +85,7 @@ This SRS defines all functional and non-functional requirements of the Nogoolin 
 - User accounts, Google/Facebook login, profile, «Миний булан» (My corner), own inquiry history, wishlist, user management — D-16 (FR-AUTH-120, 130, 140, 160, FR-USER-120…221, FR-INQ-130, 180, 200, 210, FR-WISH-100…150).
 - Native mobile — D-11 gate (FR-MOB-100…530, NFR-COMP-300…320, NFR-MAINT-600…620, NFR-REL-230, NFR-PORT-150).
 - Product 3D model, 360° photo spin, image search — D-07, PH8 (FR-MEDIA-200…230, FR-PUB-240, FR-PUB-500).
-- Delivery: courier assignment, delivery settings page, toggle rollout — PH8 (FR-ORD-220, FR-ADM-500, FR-SET-140).
+- A dedicated courier role, admin courier assignment and editing delivery settings in the UI are not launch requirements (removed IDs: FR-ORD-220, FR-ADM-500, FR-SET-140). D-19 settles the provider and service terms.
 - Push notifications — PH8 (FR-PWA-300, 310).
 
 If any of these comes back into scope, a new decision is made and the requirements are restored with their IDs.
@@ -110,7 +111,7 @@ If any of these comes back into scope, a new decision is made and the requiremen
 | Admin | Account with the right to manage the catalog, inquiries, orders and settings (role `admin`) |
 | Inquiry | A question about a product with name, phone and message. Not an order. |
 | Cart | Guest order cart: in that browser's local storage, without an account (FR-ORD-150). |
-| Pickup | Method where the customer collects the goods at the store and pays there. The only method in this release. |
+| Pickup | The customer collects goods at the store. This does not replace delivery at launch. |
 | OTP | A 6-digit, one-time code sent by SMS, valid for 5 minutes. Verifies the customer's phone (FR-ORD-170, out-of-band secret per NIST SP 800-63B). |
 | Order number | Human-readable order number, for example `NG-261108-1234` (FR-ORD-111) |
 | `ordering_enabled` | The admin's «Онлайн захиалга» (online ordering) setting. When `false`, the cart and ordering are hidden (FR-SET-150) |
@@ -148,16 +149,16 @@ Native mobile (`apps/mobile`) is frozen by D-11. The web uses one REST API (ADR-
 
 - A guest enters through the intro and finds goods via the home page, list, search and detail pages.
 - A guest sends an inquiry («Асуулт асуух») without an account.
-- When `ordering_enabled=true`, a guest puts goods in the cart, verifies name and phone with an SMS code, and places a store-pickup order. The guest checks the order with phone + number + code.
+- When `ordering_enabled=true` and `delivery_enabled=true`, a guest adds items to the cart, enters their name, phone and delivery address, verifies their phone by SMS and orders delivery. The guest checks the order with phone + order number + code.
 - The admin manages products, categories, images, inquiries, orders and settings («Онлайн захиалга»). Only admins log in.
 
 ### 2.3 Users and segments
 
 See [Project goals §4](../project/project-goals.md#4-сегмент--зорилго--нотлох-ui):
-- **Guest:** find, get information, ask, place a pickup order, check progress.
+- **Guest:** find products, get information, ask a question, order delivery and check progress.
 - **Admin:** manage, reply.
 - **Developer:** verify.
-- **Delivery staff:** future role, PH8.
+- **Delivery staff:** reserved role with no access at launch (FR-AUTH-310).
 
 No new stakeholder interview was done.
 
@@ -167,11 +168,11 @@ No new stakeholder interview was done.
 |---|---|
 | Single developer, semester workload | Scope is strict. WIP ≤ 2. |
 | Free/starter tier (Supabase, Vercel, Railway) | Limited size and connections. Calculated before launch (PH7). |
-| `delivery_enabled=false` (ADR-002) | Delivery inactive, locked in the admin UI (FR-SET-240). Pickup ordering is closed separately by `ordering_enabled`. |
+| Launch settings | Delivery is off during testing. At launch the owner sets `ordering_enabled=true` and `delivery_enabled=true`. |
 | D-07 | No per-product 3D viewer. Image gallery only. |
 | D-08, D-13 | Concept C is the main design. One fixed palette, primary button `#1B4634`, radius 6/10/16 px — NFR-MAINT-460. |
 | D-16 | No user accounts: inquiries, orders and order lookup use name + phone + SMS code. Login is admin only. |
-| SMS gateway (D-13, D-14) | OTP and the «Авахад бэлэн» (Ready for pickup) notification depend on an external SMS service. Candidate verify.mn, checked through R-01 (§8). |
+| SMS gateway (D-13, D-14) | OTP and order SMS notifications depend on an external SMS service. Candidate verify.mn, to be evaluated through R-01 (§8). |
 | Mongolian language (D-05) | UI is MN only. The structure is ready for i18n. |
 | Secret values | Do not go into the client bundle or the repo. |
 
@@ -182,8 +183,8 @@ No new stakeholder interview was done.
 | The owner provides real photos (≥ 3 / product) and the GLB by 2026-12-15 | G1/G3 dates slip ([R1](../project/project-goals.md#7-таамаг-ба-эрсдэл)) |
 | The admin has basic digital literacy | An admin guide will be needed |
 | Users mostly come via mobile browsers | Responsive web and mobile perf stay Must |
-| No payment needed at launch (payment at the store on pickup, D-13) | Payment requirements move forward from PH8. Future online payment candidates Bonum ↔ QPay (§8, R-01) |
-| An SMS gateway is chosen and working before the end of PH5 | Launch with `ordering_enabled=false`, and «Асуулт асуух» becomes the main channel (FR-PUB-430). This is the owner's decision (D-14) |
+| Decide payment terms before launch | Evaluate online payment options through R-01. |
+| An SMS gateway is chosen and working before the end of PH5 | If SMS verification does not work, defer launch. Inquiries do not replace ordering. |
 | Tests run with local Supabase | Without a DB, integration tests are not counted as pass (NFR-MAINT) |
 
 ## 3. External interfaces {#3-гадаад-интерфэйс}
@@ -196,11 +197,11 @@ No new stakeholder interview was done.
 | List `/products` | Filter sidebar, multi-script search, one row per category, card, quick view (FR-PUB-180…190, 600) |
 | Detail `/products/[slug]` | Gallery, price, description, usage instructions, «Асуулт асуух» |
 | Admin login | `/login`, password reset/update (FR-AUTH-110, 150) |
-| Cart, checkout `/cart`, `/checkout` (planned) | Cart, name, phone, consent, SMS code, total, pickup (FR-ORD-150…190) |
+| Cart, checkout `/cart`, `/checkout` (planned) | Cart, name, phone, delivery address, consent, SMS code, delivery terms and total (FR-ORD-150…190) |
 | Order `/order/{дугаар}`, `/order-status` (planned) | Confirmation, order lookup, progress (FR-ORD-111, 310, 320) |
 | `/admin` | Products, categories, images, inquiry inbox, orders, settings («Онлайн захиалга», FR-ADM-510…640) |
 
-Source of the look: [Prototype C](../nogoolin-prototype-c.html) (D-08), [Prototype E](../nogoolin-prototype-e.html) (D-12, D-13). Wireframe v2 comes in PH2. The `/signup`, `/profile`, `/wishlist` pages remain in the code; they will be removed per D-16.
+Public web design: NG-R4.9.1. The public web has no sign-up, profile or saved-products pages. Only admins sign in (D-16, D-35).
 
 ### 3.2 Software interface (`/api/v1`)
 
@@ -313,9 +314,9 @@ The fields of each block are explained in §1.3. A `-100`-level block expresses 
 - **Verification:** children
 
 #### FR-AUTH-310 — Role values
-**Statement:** The system **shall** store the `user_role` values as `customer`, `admin`, `delivery_staff`. `customer` is the default value with no rights (FR-AUTH-340); `delivery_staff` is reserved until delivery. Neither **shall** grant any route access. `guest` is the not-logged-in state and has no row in the DB.
-- **Rationale:** Keep the enum without a migration and grant rights only to `admin` (D-16, ADR-002).
-- **Source:** Phase0 FR-AUTH-008; D-16; code `supabase/migrations/20260716154417_init_schema.sql:9`
+**Statement:** The system **shall** store `user_role` as `customer`, `admin` or `delivery_staff`. `customer` is the default without privileges (FR-AUTH-340); `delivery_staff` is reserved. Neither **shall** grant route access. `guest` is the signed-out state and has no DB row.
+- **Rationale:** Keep the enum without a migration and grant rights only to `admin` (D-16, ADR-002). `customer` is an internal label meaning “no privileges”; it does not imply a customer account (D-33).
+- **Source:** Phase0 FR-AUTH-008; D-16; D-33; code `supabase/migrations/20260716154417_init_schema.sql:9`
 - **Priority · Phase · Status:** Must · PH3 · implemented (`supabase/migrations/20260716154417_init_schema.sql`)
 - **Verification:** Inspection — check the enum and `requireAdmin`.
 - **Acceptance:** The enum has exactly 3 values. A user with role `customer` or `delivery_staff` gets `403` on `/api/v1/admin/*`.
@@ -396,11 +397,11 @@ The fields of each block are explained in §1.3. A `-100`-level block expresses 
 
 #### FR-CAT-131 — Products of an inactive category
 **Statement:** The system **shall** not show `published` products belonging to an inactive category in the public list, search or sitemap. On direct access by slug URL it **shall** return `404`.
-- **Rationale:** Completes the «not visible on the public site» meaning of FR-CAT-130 (Complete).
+- **Rationale:** Completes the “not visible on the public site” meaning of FR-CAT-130. Approved by the owner (D-33).
 - **Source:** Explanation of Phase0 FR-CAT-003; the current code does not filter products by the category's `is_active` (`backend/api/src/repositories/supabase/product.repository.ts`)
 - **Priority · Phase · Status:** Should · PH3 · planned
 - **Verification:** Test — check a published product of an inactive category via list, search, slug and sitemap
-- **Acceptance:** Pass if none of the 4 paths shows the product. (Owner to approve — OPEN.)
+- **Acceptance:** Pass if none of the 4 paths shows the product.
 
 #### FR-CAT-140 — Delete an empty category
 **Statement:** When the admin deletes a category without products, the system **shall** return `204` and delete the row. For a category with products it **shall** return `409 CATEGORY_NOT_EMPTY` and delete nothing.
@@ -704,12 +705,16 @@ Validation:
 - **States:** loading — `loading.tsx` skeleton; empty — FR-PUB-150; error — FR-PUB-150; success — card grid.
 
 #### FR-PUB-120 — Filter by category
-**Statement:** When a guest ticks the checkbox of one or more categories in the «Ангилал» (Category) group of the `/products` page filter (FR-PUB-180), the system **shall** show only products of the selected categories at the URL `/products?category={slug}[,{slug}…]` and show the selection as checkbox state. «Ангилал» **shall** not be in the main menu (menu: Нүүр · Бүтээгдэхүүн · Бидний тухай).
-- **Rationale:** The Phase 0 `/categories/[slug]` URL (FR-PUB-008) was not implemented. The current query-string pattern is shareable and fits the sitemap. D-12 (1)(2): category moved from the menu to a filter group.
-- **Source:** Phase0 FR-PUB-002, FR-PUB-008; `category-chips.tsx`, `sitemap.ts`; D-12; Prototype E `#/products`
-- **Priority · Phase · Status:** Must · PH5 · partial (single-category `?category=` filter implemented, `category-chips.tsx`; multi-select, checkbox UI and multiple `category_slug` in the API planned)
-- **Verification:** Test — check that the URL and the count change when one and two categories are selected
-- **Acceptance:** The response contains no products from unselected categories; when two categories are selected, items from both are shown (OR). Opening the URL in a new tab gives the same result.
+**Statement:** `/categories/{slug}` **shall** show published products in that active category. Selecting one category in the `/products` category filter (FR-PUB-180) **shall** navigate to `/categories/{slug}`. With two or more selected, `/products?category={slug},{slug}…` **shall** show products from the selected categories only and reflect selection in the checkboxes. A single-category `/products?category={slug}` URL **shall** redirect with `308` to `/categories/{slug}`. An inactive or missing slug **shall** return `404`. Categories **shall** not be in the main menu (Home · Products · About).
+- **Rationale:** Each category has a separate, stable search URL (D-33; Phase0 FR-PUB-008). Multi-category combinations remain query-string filters. D-12 (1)(2) moved categories from the menu to a filter group.
+- **Source:** Phase0 FR-PUB-002, FR-PUB-008; `category-chips.tsx`, `sitemap.ts`; D-12; D-33; Prototype E `#/products`
+- **Priority · Phase · Status:** Must · PH5 · partial (single-category `?category=` is implemented in `category-chips.tsx`; `/categories/[slug]`, `308`, multi-select, checkboxes and multiple API `category_slug` values are planned)
+- **Verification:** Test — category page, one and two selections, legacy URL redirect and inactive slug.
+- **Acceptance:**
+  1. `/categories/{slug}` shows products only from that category.
+  2. Two selections show products from either category (OR); a new tab with the same URL shows the same results.
+  3. `/products?category={slug}` → `308` `/categories/{slug}`.
+  4. Inactive or missing slug → `404`.
 - **States:** busy — old results are not hidden during the transition; empty — FR-PUB-150.
 
 #### FR-PUB-130 — Show the category list
@@ -845,16 +850,16 @@ Validation:
 - **Verification:** children
 
 #### FR-PUB-310 — Featured products on the home page
-**Statement:** The home page **shall** show 4–8 of the `is_featured=true` published products as cards. If there are 0 featured products, it **shall** hide this section and show a link to the catalog.
-- **Rationale:** G1, G3. The current home page is a placeholder.
-- **Source:** Phase0 FR-PUB-006; `apps/web/src/app/page.tsx`
-- **Priority · Phase · Status:** Must · PH5 · planned
+**Statement:** The home page **shall** show up to four published `is_featured=true` products as cards. With zero featured products, it **shall** hide the section and show a catalog link.
+- **Rationale:** G1, G3. Featured products are selected independently of the first catalog page.
+- **Source:** Phase0 FR-PUB-006; D-33 (four products); `apps/web/src/components/public/home-catalog.tsx`
+- **Priority · Phase · Status:** Must · PH5 · implemented
 - **Verification:** Test — with 0, 3 and 10 featured fixtures
-- **Acceptance:** 0 → section hidden. 3 → 3 cards. 10 → 8 cards.
+- **Acceptance:** 0 → section hidden. 3 → 3 cards. 10 → 4 cards.
 - **States:** empty — section hidden, link remains; error — section hidden, intro/home page does not break; success — cards.
 
 #### FR-PUB-320 — Category row on the home page
-**Statement:** The home page **shall** show all active categories in one row, and each category **shall** lead to `/products?category={slug}`.
+**Statement:** The home page **shall** show all active categories in one row, and each category **shall** lead to `/categories/{slug}`.
 - **Source:** WF-HOME-01; D-01
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Demonstration — with 6, 8 and 10 categories
@@ -871,15 +876,15 @@ Validation:
 - **Source:** Phase0 FR-PUB-009; `backend/api/src/controllers/settings.controller.ts`; D-13
 - **Priority · Phase · Status:** Must · PH5 · partial (`delivery_enabled` implemented; `ordering_enabled` planned)
 - **Verification:** Test — GET without a token (planned; not in the current integration suite)
-- **Acceptance:** `200`, `delivery_enabled=false`, `ordering_enabled` equals the DB value.
+- **Acceptance:** `200`; `delivery_enabled` and `ordering_enabled` equal their DB values.
 
 #### FR-PUB-420 — Hide the ordering UI
-**Statement:** When `delivery_enabled=false`, web and mobile **shall** not show the delivery option, the delivery address or the online payment UI. Whether the cart and checkout are shown **shall** be decided by `ordering_enabled` (FR-PUB-430).
-- **Rationale:** D-13: the cart and pickup checkout are separate from delivery. The delivery and payment UI does not exist now, so the first sentence is satisfied.
-- **Source:** Phase0 FR-PUB-010, FR-SET-005; D-13
-- **Priority · Phase · Status:** Must · PH3 · implemented (no delivery or payment UI)
-- **Verification:** Inspection — public routes and components have no delivery, address or card payment UI
-- **Acceptance:** 0 «Хүргэлт» (Delivery) options, address fields or online payment elements on public pages.
+**Statement:** Public web/PWA **shall** offer delivery checkout when both flags are on. When `delivery_enabled=false`, it **shall** hide the delivery option and address and prevent delivery order confirmation. FR-PUB-430 defines the cart state when `ordering_enabled=false`. Do not offer pickup automatically; that option is pending D-19.
+- **Rationale:** Delivery is the main launch flow; neither flag enables it on its own.
+- **Source:** Phase0 FR-PUB-010, FR-SET-005; D-18, D-19, D-35
+- **Priority · Phase · Status:** Must · PH5 · planned (no delivery UI)
+- **Verification:** Test — check delivery checkout for every flag combination.
+- **Acceptance:** Either flag off prevents delivery confirmation; both on show the FR-ORD-180 flow.
 
 #### FR-PUB-430 — UI when ordering is closed
 **Statement:** When `ordering_enabled=false`, the public UI **shall** hide the cart menu and the «Сагсанд нэмэх» (Add to cart) button and make «Асуулт асуух» (Ask a question) the product's main (primary) action. In this case, opening `/cart` or `/checkout` **shall** show the state «Онлайн захиалга түр хаалттай» (Online ordering is temporarily closed) with «Асуулт асуух» (Ask a question) and «Захиалгаа шалгах» (Check your order) links. The cart contents **shall** not be deleted (FR-ORD-150). As soon as `ordering_enabled=true`, the cart and «Сагсанд нэмэх» **shall** be visible again.
@@ -1014,14 +1019,16 @@ Validation:
 - **States:** for empty-filter see FR-INQ-310.
 
 #### FR-INQ-330 — Update status
-**Statement:** When the admin sets one of `new`, `contacted` or `closed` via `PATCH /api/v1/admin/inquiries/{id}/status`, the system **shall** return the row with the new status with `200` and record it in the audit log. For an invalid value it **shall** return `400`, and for a non-existent ID `404 INQUIRY_NOT_FOUND`. The web table **shall** offer the next step on each row (new→«Холбогдсон» (Contacted), contacted→«Хаах» (Close)) and allow `closed` to be reopened to `contacted`.
-- **Rationale:** Track whether a reply was given (G2 metric).
-- **Source:** Phase0 FR-INQ-005; v1.0 FR-09; code `backend/api/src/services/inquiry.service.ts:114`, `apps/web/src/components/admin/inquiry-table.tsx:23-28`
-- **Priority · Phase · Status:** Must · PH4 · implemented (`backend/api/src/services/inquiry.service.ts`)
-- **Verification:** Test — `inquiry-cart.integration.test.ts` («PATCH … → 200; unknown 404; customer 403»). Audit row check planned.
+**Statement:** `PATCH /api/v1/admin/inquiries/{id}/status` **shall** allow only `new → contacted` and `contacted → closed`. An allowed transition **shall** return the updated row with `200` and be audited. For other transitions (skips, reversals, leaving `closed` or repeating the same status), the service **shall** return `409` without changing the status. An invalid value returns `400`; an unknown ID returns `404 INQUIRY_NOT_FOUND`. The table **shall** offer only the next step (“Contacted” or “Close”) and no status action on a `closed` row.
+- **Rationale:** Track replies for G2. Closed inquiries are not reopened; a new request is a new inquiry (D-33).
+- **Source:** Phase0 FR-INQ-005; v1.0 FR-09; D-33; `backend/api/src/services/inquiry.service.ts:114`, `apps/web/src/components/admin/inquiry-table.tsx:23-28`
+- **Priority · Phase · Status:** Must · PH4 · partial (value validation and audit exist; `409` enforcement is planned; current service allows any transition and UI offers reopening)
+- **Verification:** Test — `inquiry-cart.integration.test.ts` (PATCH → `200`; unknown `404`; customer `403`). Transition and audit-row checks are planned.
 - **Acceptance:**
-  1. Each valid value returns `200`, and a row with `action`, `entity_id` and the new status is added to the audit.
-  2. `status=done` → `400`. Non-existent ID → `404`. customer → `403`.
+  1. `new → contacted` and `contacted → closed` each return `200` with one audit row containing `action`, `entity_id` and the new status.
+  2. `new → closed`, `contacted → new` and `closed → *` return `409` without a status change or audit row.
+  3. `status=done` → `400`; unknown ID → `404`; unauthorized user → `403`.
+  4. No status button on a `closed` row.
 - **States:**
   - busy: the button of that row is disabled;
   - error: inline message on the row, status unchanged;
@@ -1034,6 +1041,18 @@ Validation:
 - **Priority · Phase · Status:** Could · PH5 · planned
 - **Verification:** Test — check on a `new` fixture created 2 working days earlier.
 - **Acceptance:** The label appears only on overdue `new` rows. It is expressed with text, not by colour alone.
+
+#### FR-INQ-350 — Email notification for a new inquiry
+**Statement:** On successful creation (FR-INQ-110), the system **should** send one email to the configured admin address. It **shall** contain only the inquiry ID, creation date and a direct link to the inquiry in the admin inbox; no customer name, phone, message or product name. If sending fails, the inquiry **shall** remain saved, the guest still receives `201`, and the error is logged on the server. If no admin email is configured, no email **shall** be sent.
+- **Rationale:** G2 targets a response within one working day. Admin can find the inquiry without opening the inbox first; personal data remains in the authenticated inbox (D-33, NFR-SEC-500).
+- **Source:** D-33 (owner, 2026-12-15); project goals G2
+- **Priority · Phase · Status:** Should · PH5 · planned. Email service not selected (§8).
+- **Verification:** Test — mock email provider: one call per new inquiry; no name, phone or message in the email; provider failure still returns `201` with one inquiry row.
+- **Acceptance:**
+  1. At most one email per inquiry.
+  2. The link opens that inquiry for a signed-in admin and otherwise redirects to admin sign-in.
+  3. No personal-data fields in the email.
+  4. A provider failure does not fail inquiry creation.
 
 ### 4.9 Admin panel (FR-ADM)
 
@@ -1133,10 +1152,10 @@ Validation:
 - **Acceptance:** 1) On «Болих» (Cancel) the value does not change. 2) On success the public response updates within the FR-SET-150 time, with 1 audit row. 3) On an API error the switch keeps its old state.
 - **States:** busy — switch disabled, «Хадгалж байна…» (Saving…); error — «Хадгалж чадсангүй. Дахин оролдоно уу.» (Could not save. Please try again.); success — «Хадгалагдлаа» (Saved).
 
-#### FR-ADM-520 — Locked delivery setting
-**Statement:** The settings page **shall** show the «Хүргэлт» (Delivery) setting as a disabled control with the explanation «Унтраалттай. Хүргэлт идэвхжих хүртэл түгжээтэй.» (Off. Locked until delivery is enabled.). It **shall** not be possible to change it from the UI (FR-SET-240).
-- **Rationale:** D-13 (3); ADR-002.
-- **Source:** D-13; Prototype E `#/admin/settings`
+#### FR-ADM-520 — Delivery status
+**Statement:** The admin screen **shall** show the actual delivery status as read-only (FR-SET-240).
+- **Rationale:** The owner controls the launch settings.
+- **Source:** D-18, D-35
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Inspection — control is `disabled`, the explanation is linked with `aria-describedby`
 - **Acceptance:** The control cannot be clicked and no API request is sent.
@@ -1165,15 +1184,15 @@ Validation:
 - **States:** loading; error — «Захиалга олдсонгүй» (Order not found) + back to the list.
 
 #### FR-ADM-630 — Change status
-**Statement:** The detail page and the list **shall** show buttons for the next allowed step from the current status («Бэлтгэж эхлэх» (Start preparing), «SMS илгээж бэлэн болгох» (Send SMS and mark ready), «Авсан гэж тэмдэглэх» (Mark as picked up)). Before setting «Авахад бэлэн» (Ready for pickup), a confirmation showing the text of the SMS to be sent **shall** appear. Buttons for the forbidden transitions of FR-ORD-210 **shall** not be shown.
+**Statement:** The detail page and list **shall** show only the next allowed action under FR-ORD-140 and no action for a transition forbidden by FR-ORD-210. Only if pickup is approved, show the ready-for-pickup SMS text for confirmation before sending it (FR-ORD-230).
 - **Source:** D-13; FR-ORD-140, FR-ORD-230
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — the list of buttons visible for each status
-- **Acceptance:** Only the allowed next step for each status. 0 status-change buttons for «Авсан» (Picked up) and «Цуцалсан» (Cancelled).
+- **Acceptance:** Only the permitted next step for each status; no status change button in terminal states.
 - **States:** busy — button disabled; error — inline message, status unchanged; success — the badge updates.
 
 #### FR-ADM-640 — Cancellation UI
-**Statement:** «Цуцлах» (Cancel) **shall** open a confirmation window (FR-ADM-710, FR-ADM-720). The window **shall** have a radio group for a mandatory reason from the fixed list of FR-ORD-240 («Бараа дууссан» (Out of stock), «Хэрэглэгч хүссэн» (Customer requested), «Авах хугацаа хэтэрсэн» (Pickup time expired), «Бусад» (Other)) with no default selection, and a text field «Дотоод тэмдэглэл (захиалагчид харагдахгүй)» (Internal note (not visible to the customer)) (≤ 300 characters). When no reason is selected, or «Бусад» is selected and the note is empty, the confirm button **shall** be disabled. The window **shall** preview the text of the SMS sent to the customer and state the impact and reversibility: «Цуцалсныг буцаах боломжгүй. Захиалагчид SMS очиж, „Захиалгаа шалгах" хэсэгт „Захиалга цуцлагдсан" гэж харагдана.» (A cancellation cannot be undone. The customer receives an SMS, and "Check your order" will show "Order cancelled".)
+**Statement:** Cancel **shall** open a confirmation dialog (FR-ADM-710, FR-ADM-720) with a radio group for the FR-ORD-240 reasons applicable to the fulfilment method, no default selection, and an internal note field (≤ 300 characters, not visible to the customer). The confirm button **shall** be disabled if the reason is missing or if Other is selected and the note is empty. The dialog **shall** preview the SMS and explain that cancellation is irreversible and is shown in “Check your order”.
 - **Source:** D-13; FR-ORD-240; Prototype E admin; D-14 (fixed reasons, SMS)
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — no reason; each reason; «Бусад» + empty note; Escape; selecting in the radio group by keyboard
@@ -1188,7 +1207,7 @@ Validation:
 
 #### FR-ADM-710 — Confirmation content
 **Statement:** For the following actions the confirmation window **shall** show 4 things:
-- actions: archive a product, permanently delete a product (API only, FR-ADM-340), delete a category, delete an image, toggle `ordering_enabled`, cancel an order, toggle `delivery_enabled` (PH8);
+- actions: archive a product, permanently delete a product (API only, FR-ADM-340), delete a category, delete an image, toggle `ordering_enabled`, cancel an order;
 - **action:** what will be done, and the object name;
 - **impact:** what changes on the public site, and the number of images deleted with it;
 - **risk:** what to watch out for;
@@ -1248,25 +1267,25 @@ Validation:
 
 #### FR-SET-150 — `ordering_enabled` setting
 **Statement:** The system **shall** seed the «Онлайн захиалга» ("Online ordering") setting (`ordering_enabled`, boolean) in `system_settings` with the value `false` via migration. `GET /api/v1/settings/public` **shall** return it (FR-PUB-410). Within 60 seconds after admin changes it, the public response **shall** return the new value.
-- **Rationale:** D-13 (3): open and close ordering without a code change (SMS gateway not ready, store workload). The `false` default requires admin to open it deliberately. D-14: even when ordering is off, the site opens with the catalog and «Асуулт асуух» ("Ask a question") (FR-PUB-430).
+- **Rationale:** `false` is the seed default (D-14). Both flags are on at launch (D-18, D-35). FR-PUB-430 is the UI for temporary closure, not a launch fallback.
 - **Source:** Owner decision D-13 (2026-11-08); default `false`, admin turns it on — owner decision D-14 (2026-11-08). New requirement, no old ID.
 - **Priority · Phase · Status:** Must · PH5 · planned
 - **Verification:** Test — `supabase db reset` → `ordering_enabled=false`; after admin turns it on, public GET every 5 s within 60 s
 - **Acceptance:** `false` after seed. The change becomes publicly visible in ≤ 60 s.
 
 #### FR-SET-200 — Delivery gate
-**Statement:** When `delivery_enabled=false`, the system **shall** not allow a delivery order to be created by any path. Store-pickup orders **shall** be gated separately by `ordering_enabled` (FR-SET-150, FR-SET-230).
-- **Rationale:** ADR-002, `delivery_enabled=false` is in force. D-13: pickup orders are separate from delivery.
-- **Source:** Phase0 FR-SET-004, FR-ORD-008, NFR-SCA-003; D-13
+**Statement:** The system **shall** create delivery orders only when `ordering_enabled=true` and `delivery_enabled=true`. `ordering_enabled` applies to all new orders (FR-SET-230); `delivery_enabled` is an additional gate for delivery.
+- **Rationale:** The defaults are off; both flags are on at launch.
+- **Source:** Phase0 FR-SET-004, FR-ORD-008, NFR-SCA-003; D-18, D-35
 - **Priority · Phase · Status:** Must · PH3 · partial
 - **Verification:** children
 
 #### FR-SET-210 — API order gate
 **Statement:** The order creation API (`POST /api/v1/orders`) **shall** return an error with `403` and code `FEATURE_DISABLED` and create no row when `ordering_enabled=false`, or for a `fulfilment=delivery` request when `delivery_enabled=false`.
-- **Rationale:** The order route is not registered yet (request → `404`), so the gate holds, but it does not match the `403` contract. When adding the route, both gates must be put in the service layer (FR-SET-230, FR-SET-240).
+- **Rationale:** Implement both gates in the service layer when adding the route (FR-SET-230, FR-SET-240).
 - **Source:** Phase0 FR-SET-004, FR-ORD-008; `supabase/migrations/20260716154420_rls_policies.sql` (comment: «gate enforced at the SERVICE layer»); D-13
-- **Priority · Phase · Status:** Must · PH5 · partial (no route → no order is created; `403` not implemented)
-- **Verification:** Test — `404` while there is no route; after adding the route, `ordering_enabled=false` → `403`, `fulfilment=delivery` → `403`
+- **Priority · Phase · Status:** Must · PH5 · planned (route and `403` gate not implemented)
+- **Verification:** Test — for a delivery request, either flag off → `403`; both on with a valid request → `201` (FR-SET-240). The current `404` from the missing route is not evidence of enforcement.
 - **Acceptance:** In every gated case no row is added to the `orders` table.
 
 #### FR-SET-220 — DB-level order gate
@@ -1285,13 +1304,13 @@ Validation:
 - **Verification:** Test — toggle `false`: direct order and OTP requests without the UI → `403`, 0 `orders` rows, 0 SMS mock calls; lookup and admin status change → work
 - **Acceptance:** All 3 conditions above are met.
 
-#### FR-SET-240 — Delivery lock
-**Statement:** In this release there **shall** be no admin API endpoint that changes `delivery_enabled`, and it **shall** be locked in the admin UI (FR-ADM-520). The API **shall** reject orders with `fulfilment=delivery` with `403 FEATURE_DISABLED`.
-- **Rationale:** ADR-002; AGENTS.md: `delivery_enabled=false` until the owner approves. D-13 (3): delivery is a locked, inactive setting.
-- **Source:** D-13; ADR-002
+#### FR-SET-240 — Enable delivery at launch
+**Statement:** The owner turns on `delivery_enabled` at launch. The admin UI and API **shall** not change this value. The API **shall** return `403 FEATURE_DISABLED` for delivery orders when delivery is off.
+- **Rationale:** Seed defaults and launch settings differ.
+- **Source:** D-18, D-35
 - **Priority · Phase · Status:** Must · PH5 · planned
-- **Verification:** Inspection — the settings endpoint changes only `ordering_enabled`; Test — `fulfilment=delivery` → `403`
-- **Acceptance:** 0 paths to change `delivery_enabled` through the API. 0 delivery orders.
+- **Verification:** Test delivery requests for all flag combinations.
+- **Acceptance:** Either flag off → `403`; both on with a valid request → `201`.
 
 ### 4.11 Opening intro (FR-INTRO)
 
@@ -1467,12 +1486,14 @@ Validation:
 - **Verification:** children
 
 #### FR-AUD-110 — Log changing actions
-**Statement:** After each successful admin create, update or delete of products, categories, images, inquiry status, order status (including cancellation reason) and settings, the system **shall** add one audit row.
-- **Rationale:** Accountability, error analysis.
-- **Source:** Phase0 FR-AUD-001; code `backend/api/src/services/product.service.ts:153`, `media.service.ts:190`, `category.service.ts`, `inquiry.service.ts`
-- **Priority · Phase · Status:** Must · PH3 · implemented (`backend/api/src/services/product.service.ts`; order and settings parts planned). The main write and the audit write are not atomic (code comment).
-- **Verification:** Test — check the `audit_logs` row count after each CRUD action (planned).
-- **Acceptance:** Exactly 1 row is added for each successful action. No row is added for a failed (4xx) action.
+**Statement:** Each successful admin create, update or delete involving products, categories, images, inquiry status, order status (including cancellation reason) or settings **shall** add one audit row. The change and its audit row **shall** be written in one DB transaction (DB function); if either fails, neither persists.
+- **Rationale:** Accountability and error analysis; no change without its audit record (D-33).
+- **Source:** Phase0 FR-AUD-001; D-33; `backend/api/src/services/product.service.ts:153`, `media.service.ts:190`, `category.service.ts`, `inquiry.service.ts`
+- **Priority · Phase · Status:** Must · PH3 · partial (audit writes implemented; atomic transaction, orders and settings planned; current change and audit writes are separate)
+- **Verification:** Test — count `audit_logs` rows per CRUD action and force an audit insert failure to check rollback (planned).
+- **Acceptance:**
+  1. Exactly one row per success; none on a `4xx` failure.
+  2. On audit-write failure, no change persists and the API returns `500`.
 
 #### FR-AUD-120 — Log fields
 **Statement:** Each audit row **shall** have `admin_id`, `action`, `entity_type`, `entity_id`, `metadata` (JSON), `created_at`.
@@ -1483,12 +1504,12 @@ Validation:
 - **Acceptance:** 6 columns exist. `admin_id`, `action`, `entity_type`, `created_at` are `not null`.
 
 #### FR-AUD-130 — Append-only
-**Statement:** The `anon` and `authenticated` (including admin) roles **shall** be unable to update or delete audit rows. The API **shall** have no endpoint to update/delete audit entries.
-- **Rationale:** Trust in the log.
-- **Source:** Phase0 FR-AUD-003; code `supabase/migrations/20260716154420_rls_policies.sql:254-266` (no UPDATE/DELETE policy)
-- **Priority · Phase · Status:** Must · PH3 · implemented (`supabase/migrations/20260716154420_rls_policies.sql`; `supabase/migrations/20261030120000_explicit_table_grants.sql`: even `service_role` has only `select, insert`). Append-only is now enforced for all roles by DB grants.
-- **Verification:** Test — attempt `update`/`delete` with an admin session. Inspection — check that the repository has no update/delete function.
-- **Acceptance:** Each attempt affects 0 rows or returns an error. `audit-log.repository.ts` has only `log`.
+**Statement:** `anon` and `authenticated` (including admin) **shall** be unable to update or delete audit rows. The API **shall** expose no update/delete endpoint. A DB trigger on `audit_logs` **shall** reject `UPDATE`, `DELETE` and `TRUNCATE` for every role, including `service_role`.
+- **Rationale:** The trigger adds a second safeguard because grants can change (D-33).
+- **Source:** Phase0 FR-AUD-003; D-33; `supabase/migrations/20260716154420_rls_policies.sql:254-266` (no UPDATE/DELETE policy)
+- **Priority · Phase · Status:** Must · PH3 · partial (grants implemented; `service_role` has only `select, insert` under `20261030120000_explicit_table_grants.sql`; trigger planned in a new migration)
+- **Verification:** Test — attempt `update`/`delete`/`truncate` as admin and `service_role`. Inspect the repository for update/delete functions.
+- **Acceptance:** Each attempt errors and affects zero rows. `audit-log.repository.ts` has only `log`; inspect the migration for the trigger.
 
 #### FR-AUD-140 — View audit log
 **Statement:** On the `/admin/audit` page, admin **shall** view audit rows newest-first, paginated by 20 rows, filterable by `action` and `entity_type`.
@@ -1503,7 +1524,7 @@ Validation:
 **Statement:** Every change to the `ordering_enabled` and `delivery_enabled` settings **shall** create an audit row with the old and new values. If the audit write fails, the settings change **shall** be rolled back.
 - **Rationale:** Enabling delivery is a high-impact business decision (ADR-002). D-13: opening and closing ordering is written to the audit log.
 - **Source:** Phase0 FR-AUD-005; FR-SET-007; D-13
-- **Priority · Phase · Status:** Must · PH5 · planned (`ordering_enabled` — PH5, `delivery_enabled` — PH8; no admin settings endpoint; `backend/api/src/services/settings.service.ts` is read-only)
+- **Priority · Phase · Status:** Must · PH5 · planned (changes to both settings, including owner activation at launch; `backend/api/src/services/settings.service.ts` is read-only)
 - **Verification:** Test — turn the toggle on and off; force the audit write to fail.
 - **Acceptance:** Each change adds 1 row with `metadata.old`/`metadata.new`. On an audit error the setting keeps its old value.
 
@@ -1517,42 +1538,40 @@ Validation:
 
 ### 4.14 Orders (FR-ORD) {#414-захиалга-fr-ord}
 
-> **D-12, D-13:** In this release a guest places a **store pickup** order without an account. Admin opens and closes ordering with `ordering_enabled` (FR-SET-150). Delivery, courier assignment and online payment stay inactive (`delivery_enabled=false`, ADR-002). The order tables (`orders`, `order_items`, `delivery_assignments`) and RLS exist in migrations, but the current schema does not fit guest orders (`orders.customer_id`, `address` are `not null`), so a new migration is needed (append-only). [Prototype E](../nogoolin-prototype-e.html) is a design reference with mock data, not evidence of implementation. Ordering priority is Should: launch is possible with `ordering_enabled=false`, and inquiry (Must) remains the guaranteed channel (§8).
->
-> **v2.7 (D-14):** Approved by the owner (2026-11-08): guest ordering stays **Should** — even when ordering is off, the site opens and shows the catalog and «Асуулт асуух» ("Ask a question"). `ordering_enabled` defaults to `false`; admin turns it on (FR-SET-150). OTP values follow NIST SP 800-63B-4 and OWASP (FR-ORD-170, FR-ORD-171, NFR-SEC-253, NFR-SEC-270). Cancellation is not a timeline step (FR-ORD-240, FR-ORD-320). Payment stays in store in this release (FR-ORD-180 unchanged); online payment and e-receipt are §8 / R-01.
+> **D-18, D-35:** Guest ordering and delivery to an address are required at launch. Inquiries are secondary. Pickup and delivery terms remain open under D-19. The guest-order migration, API, SMS and real delivery testing are not complete.
 
 #### FR-ORD-100 — Place an order
-**Statement:** When `ordering_enabled=true`, a guest **shall** be able, without an account or sign-in, to put items in the cart, verify their phone by SMS code and place a store pickup order. Placing and checking an order **shall** not require sign-in.
-- **Rationale:** D-12 (6), D-13. Items are reserved without creating an account; no payment or delivery, so risk is low.
-- **Source:** Owner decisions D-12 (2026-11-03), D-13 (2026-11-08); Phase0 FR-ORD-001…004; Prototype E `#/cart`, `#/checkout`, `#/order/<no>`, `#/order-status`
-- **Priority · Phase · Status:** Should · PH5 · planned
+**Statement:** At launch a guest **shall** be able to add items to a cart, verify their phone by SMS and order delivery to an address without an account. Placing and checking an order **shall** not require sign-in.
+- **Rationale:** Guests order without creating an account.
+- **Source:** D-16, D-18, D-35
+- **Priority · Phase · Status:** Must · PH5 · planned
 - **Verification:** children
 
 #### FR-ORD-110 — Create an order
-**Statement:** When `ordering_enabled=true` and a guest submits a valid order with a phone verified by OTP (FR-ORD-170) via `POST /api/v1/orders`, the system **shall** save the order with `status=received` («Хүлээн авсан» — "Received") and `fulfilment=pickup` in `orders` and `order_items` in one transaction, and return `201` and the order number (FR-ORD-111). For an unverified phone, an invalid cart or a closed setting (FR-SET-230), no row **shall** be created.
-- **Source:** Phase0 FR-ORD-001; D-12, D-13
+**Statement:** When ordering and delivery are enabled, `POST /api/v1/orders` **shall** save an order with an OTP-verified phone, a valid cart and an address as `status=received`, `fulfilment=delivery` in `orders` and `order_items` in one transaction, and return `201` and the order number. Failed validation **shall** create no rows.
+- **Source:** D-16, D-18, D-35
 - **Priority · Phase · Status:** Should · PH5 · planned (no order route)
 - **Verification:** Test — API integration: verified request → `201`; without OTP → `401`; `ordering_enabled=false` → `403 FEATURE_DISABLED`; repeat the same request
 - **Acceptance:** 1) `201`, one `orders` row, one `order_items` row per cart line. 2) No partial rows remain on error. 3) One verification does not create two orders (resubmission is idempotent).
 - **States:** busy — «Захиалж байна…» ("Placing order…"), button disabled; error — message from FR-ORD-160/171, cart unchanged; success — FR-ORD-111.
 
 #### FR-ORD-111 — Order number and confirmation page
-**Statement:** The system **shall** give each order a unique, human-readable number (`NG-YYMMDD-NNNN`, e.g. `NG-261108-1234`). After a successful order, the `/order/{дугаар}` page **shall** show the number, items, total, store address, the notices «Төлбөрийг дэлгүүрт авахдаа төлнө» ("Pay at the store on pickup") and «Авахад бэлэн болмогц SMS ирнэ» ("You will get an SMS when it is ready for pickup"), and a «Захиалгаа шалгах» ("Check your order") (FR-ORD-310) link. This page **shall** open directly only in the browser session that placed the order, and otherwise redirect to FR-ORD-310.
-- **Rationale:** The number is used when asking by phone and when picking up at the store. Prevents viewing others' orders by guessing numbers.
+**Statement:** The system **shall** give each order a unique, human-readable number (`NG-YYMMDD-NNNN`, e.g. `NG-261108-1234`). After a successful delivery order, `/order/{дугаар}` **shall** show the number, items, total, confirmed delivery address, delivery window, payment terms and a “Check your order” link (FR-ORD-310). The page **shall** open directly only in the ordering browser session; otherwise it redirects to FR-ORD-310.
+- **Rationale:** The number is used for lookup. Restricting direct access prevents disclosure through guessed order numbers.
 - **Source:** D-13; Prototype E `#/order/<no>`. New requirement, no old ID.
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — 2 orders on the same day → different numbers; elements in the DOM; open the URL in another browser
 - **Acceptance:** 1) Number `^NG-\d{6}-\d{4}$`, unique in the DB. 2) 7 elements on the page. 3) Opening in another browser shows no order data and redirects to FR-ORD-310.
 
 #### FR-ORD-120 — Order fields
-**Statement:** Each order **shall** store `order_no`, `customer_name`, `phone` (`^\d{8}$`, D-10), `fulfilment` (only `pickup` in this release), `status`, `total_amount`, `consent_at` (FR-ORD-160), `cancel_reason` (optional; required only when `cancelled`, one of the fixed values in FR-ORD-240), `cancel_note` (optional, internal) and `created_at`. An order is not linked to a user account (`customer_id` not used, D-16); `address` **shall** be required only when `fulfilment=delivery`.
+**Statement:** Each order **shall** store `order_no`, `customer_name`, `phone` (`^\d{8}$`, D-10), `fulfilment`, `status`, `total_amount`, `consent_at` (FR-ORD-160), `cancel_reason` (required when `cancelled`, FR-ORD-240), `cancel_note` (internal, FR-ORD-240) and `created_at`. A launch delivery order **shall** use `fulfilment=delivery` and require `address`. Orders do not link to a customer account (`customer_id` is unused; D-16). `pickup` remains open under D-19.
 - **Source:** Phase0 FR-ORD-002; `init_schema.sql` (`orders`); D-12, D-13; D-14 (list of cancellation reasons)
 - **Priority · Phase · Status:** Should · PH5 · planned (current schema lacks `order_no`, `fulfilment`, `consent_at`, `cancel_reason`, `cancel_note`; `customer_id`, `address` are `not null`)
-- **Verification:** Inspection — new migration; Test — insert of a pickup order without `customer_id` or address succeeds; `fulfilment=delivery` + no address → error; `cancelled` without `cancel_reason` or with a value not in the list → error
-- **Acceptance:** All columns exist. A pickup order is saved without an address.
+- **Verification:** Inspect the new migration. Test that a delivery order with a valid address persists without `customer_id`; no delivery address or a missing/invalid reason for `cancelled` produces an error.
+- **Acceptance:** All columns exist. A delivery order can be stored without a customer account, but not without an address.
 
 #### FR-ORD-130 — Order lines
-**Statement:** An order **shall** have 1 or more lines (`product_id`, `quantity` 1–9, `unit_price`). The server **shall** take `unit_price` from the published price at order creation time and not use a price sent by the client. `total_amount` **shall** equal Σ(`quantity` × `unit_price`). Lines with unpublished or `out_of_stock` products **shall** be rejected.
+**Statement:** An order **shall** have one or more lines (`product_id`, `quantity` 1–9, `unit_price`). The server **shall** use the published price at order creation, not the client price. The items subtotal **shall** equal Σ(`quantity` × `unit_price`), and `total_amount` **shall** include the delivery fee under FR-ORD-190. Lines with unpublished or `out_of_stock` products **shall** be rejected.
 - **Rationale:** Phase 0 had no total rule (Complete). Accepting the client's price would allow ordering at a fake price. 9 is the prototype's `CART_MAX_QTY`.
 - **Source:** Phase0 FR-ORD-003; `order_items`; D-13; Prototype E (`CART_MAX_QTY = 9`)
 - **Priority · Phase · Status:** Should · PH5 · planned (schema exists; no quantity limit or server price rule)
@@ -1560,9 +1579,9 @@ Validation:
 - **Acceptance:** Order without lines → `400`. `quantity=10` → `400`. The server price is stored in the DB. Out_of_stock → `409`, message names the item.
 
 #### FR-ORD-140 — Order status
-**Statement:** Order `status` **shall** take only the values `received` («Хүлээн авсан» — "Received"), `preparing` («Бэлтгэж байна» — "Preparing"), `ready` («Авахад бэлэн» — "Ready for pickup"), `picked_up` («Авсан» — "Picked up"), `cancelled` («Цуцалсан» — "Cancelled"). The normal sequence is Received → Preparing → Ready for pickup → Picked up; from any status except «Авсан» ("Picked up") an order **shall** be able to move to «Цуцалсан» ("Cancelled"). «Авсан» and «Цуцалсан» **shall** be final statuses.
-- **Rationale:** D-13 (status flow of the admin prototype). Pickup does not need `delivering`; it is added when delivery is enabled (PH8).
-- **Source:** Phase0 FR-ORD-004; D-13
+**Statement:** The normal delivery sequence **shall** be `received` (Received) → `preparing` (Preparing) → `delivering` (Out for delivery) → `completed` (Delivered). A non-terminal status may transition to `cancelled` (Cancelled). `completed` and `cancelled` **shall** be terminal. The pickup flow remains open under D-19.
+- **Rationale:** The admin and customer see consistent delivery progress at launch.
+- **Source:** Phase0 FR-ORD-004; `init_schema.sql` (`delivering`, `completed`); D-18, D-19, D-35
 - **Priority · Phase · Status:** Should · PH5 · planned (DB enum `order_status` has old values; migration needed)
 - **Verification:** Inspection — enum/check; Test — forbidden transitions (FR-ORD-210)
 - **Acceptance:** Other values are not accepted by the DB. API values and Mongolian labels map 1:1.
@@ -1577,12 +1596,12 @@ Validation:
 - **States:** empty — «Сагс хоосон байна» ("Your cart is empty") + «Бүтээгдэхүүн үзэх» ("View products"); error — «Үнийг шалгаж чадсангүй. Дахин оролдоно уу.» ("Could not check prices. Please try again."), checkout button disabled; disabled — FR-PUB-430; success — lines + total.
 
 #### FR-ORD-160 — Checkout fields and consent
-**Statement:** `/checkout` **shall** have only name (≥ 2 characters after trim), phone (exactly 8 digits, `^\d{8}$`, D-10) and a personal data consent checkbox. The checkbox **shall** be unchecked by default, and its text states what the data is used for (contacting about the order, notifying progress by SMS). Without consent or with invalid fields, no SMS code **shall** be sent. The API **shall** re-check with the same rules and return `400 VALIDATION_ERROR` on violation. Email and address **shall** not be asked for.
+**Statement:** Delivery `/checkout` **shall** collect name (≥ 2 characters after trim), phone (exactly 8 digits, `^\d{8}$`, D-10), delivery address (FR-ORD-180) and personal-data consent. The checkbox **shall** default to unchecked; its text explains use for order contact, delivery and SMS updates. Missing consent or invalid fields **shall** prevent sending the code. The API **shall** apply the same rules and return `400 VALIDATION_ERROR` on violation. No email **shall** be requested.
 - **Rationale:** Data minimisation (NFR-SEC-500). Phone rule is the same as for inquiry (`order.schema.ts` already uses `phoneSchema`, D-10).
 - **Source:** D-10, D-12, D-13; Prototype E `#/checkout`; `packages/validation-schemas/src/common.ts` (`phoneSchema`)
 - **Priority · Phase · Status:** Should · PH5 · planned
-- **Verification:** Test — name of 1 character, phone `9911223`, `+976 99112233`, no consent — form and API separately
-- **Acceptance:** 1) In each case a Mongolian field message (`aria-describedby`), no SMS sent. 2) API `400`, no row created. 3) The form has no email or address input.
+- **Verification:** Test — one-character name, phone `9911223`, `+976 99112233`, missing address and missing consent, separately in form and API.
+- **Acceptance:** 1) Mongolian field message (`aria-describedby`) and no SMS. 2) API `400`, no row. 3) Address required, no email field.
 - **States:** error — field message + error summary; busy — FR-ORD-170.
 
 #### FR-ORD-170 — SMS one-time code (OTP)
@@ -1595,56 +1614,56 @@ Validation:
 - **States:** busy — «Код илгээж байна…» ("Sending code…"); error — «Код буруу байна» ("Incorrect code"), «Кодын хугацаа дууссан — дахин илгээнэ үү» ("Code expired — please resend"), «SMS илгээж чадсангүй. Дахин оролдоно уу.» ("Could not send SMS. Please try again."); success — the order is submitted.
 
 #### FR-ORD-171 — Code resend and attempt limits
-**Statement:** The «Кодыг дахин илгээх» ("Resend code") button **shall** become active 60 seconds after the previous send and show the remaining wait («Кодыг дахин илгээх (42 сек)» — "Resend code (42 s)"). The API **shall** not send an SMS for a resend request earlier than 60 seconds. After 5 wrong attempts for one code, the system **shall** invalidate that code and require a new one. If the NFR-SEC-253 limit is exceeded, the system **shall** return `429 RATE_LIMIT_EXCEEDED` and show a message stating the wait time («Хэт олон оролдлого хийлээ. 1 минутын дараа дахин оролдоно уу.» — "Too many attempts. Please try again in 1 minute."). The entered name and phone **shall** be kept.
-- **Rationale:** Protects against code guessing (10⁶ combinations), SMS cost and spam. At most 5 codes × 5 attempts = 25 wrong attempts per phone per hour are possible (NFR-SEC-253). NIST SP 800-63B-4 §3.2.2, §3.1.3.2 require a counter of consecutive wrong attempts (≤ 100) that does not reset when a new code is issued; a time-based limit alone does not satisfy this in the long term, so whether to add such a counter is open in §8.
-- **Source:** D-13; Prototype E (`RESEND_S = 60`); D-14 (owner 2026-11-08): NIST SP 800-63B-4 §3.2.2, OWASP Authentication cheat sheet (§1.5).
+**Statement:** “Resend code” **shall** show the wait and activate 60 seconds after the preceding send. The API **shall** not send another SMS sooner. After five wrong attempts the code **shall** be invalidated. The system **shall** count each phone's wrong attempts over the preceding 24 hours without resetting on reissue; at 20, it **shall** block sending and verification for that phone for 24 hours. When NFR-SEC-253 limits are exceeded, return `429 RATE_LIMIT_EXCEEDED` and show the wait in plain language. Keep the entered name and phone.
+- **Rationale:** Limits guessing, SMS cost and spam. The hourly cap of five codes and five attempts per code alone allows 25 wrong attempts per hour. D-33 adds a 20-attempt 24-hour counter; NIST SP 800-63B-4 §3.2.2 and §3.1.3.2 require a counter that does not reset on reissue.
+- **Source:** D-13; Prototype E (`RESEND_S = 60`); D-14 (owner 2026-11-08), NIST SP 800-63B-4 §3.2.2, OWASP Authentication cheat sheet (§1.5); D-33 (24-hour counter).
 - **Priority · Phase · Status:** Should · PH5 · planned
-- **Verification:** Test — resend before 60 s (UI disabled, API `429`); 6th attempt
-- **Acceptance:** 1) Button `aria-disabled` for 60 s; the countdown is not announced to screen readers every second. 2) After 5 wrong attempts even the correct code is rejected. 3) Messages contain no HTTP code (NFR-USE-220).
+- **Verification:** Test — resend before 60 seconds (disabled UI, API `429`); sixth attempt; the 21st request after 20 wrong attempts across four codes.
+- **Acceptance:** 1) Button `aria-disabled` for 60 seconds; no every-second screen-reader announcements. 2) After five wrong attempts, even the correct code is rejected. 3) No HTTP code in the message (NFR-USE-220). 4) After 20 wrong attempts in 24 hours, no SMS and even a correct code gets `429`; retry after 24 hours.
 
-#### FR-ORD-180 — Pickup only, payment in store
-**Statement:** When `delivery_enabled=false`, checkout **shall** show no delivery option, a single method «Дэлгүүрээс очиж авна» ("Pick up at the store") and the store address. There is no online payment in this release; checkout and the confirmation page **shall** say «Төлбөрийг дэлгүүрт авахдаа төлнө» ("Pay at the store on pickup"). The API **shall** reject `fulfilment=delivery` requests (FR-SET-240).
-- **Rationale:** D-12 (6): pickup only until delivery exists. ADR-002.
-- **Source:** D-12, D-13; ADR-002; Prototype E `#/checkout`
-- **Priority · Phase · Status:** Should · PH5 · planned
-- **Verification:** Inspection — checkout has no delivery, address or card fields; Test — `fulfilment=delivery` → `403`
-- **Acceptance:** 0 delivery or online payment elements. The store address is visible.
+#### FR-ORD-180 — Order delivery to an address
+**Statement:** At launch the system **shall** validate the address and display the service area, delivery fee, delivery timing and payment terms before confirmation. When delivery is off, the API **shall** reject delivery orders.
+- **Rationale:** Disclose the service terms in advance.
+- **Source:** D-18, D-19, D-35
+- **Priority · Phase · Status:** Must · PH5 · planned
+- **Verification:** Test UI and API with valid, missing and out-of-area addresses and with delivery disabled.
+- **Acceptance:** A valid address is accepted when enabled. No order is created for a missing or out-of-area address or when delivery is disabled.
 
 #### FR-ORD-190 — Total, no hidden fees
-**Statement:** Before the order is confirmed, checkout **shall** show each line's name, quantity, unit price, line total and the grand total in MNT. The total **shall** equal the Σ of FR-ORD-130 and contain no extra charges such as delivery or service fees. If the server price differs from the displayed price, the system **shall** show the new total without creating the order and ask for confirmation again.
-- **Rationale:** D-13: no hidden fees. The amount paid at the store equals what was shown at checkout.
+**Statement:** Before confirmation, checkout **shall** display each item's name, quantity, unit price and line total, the delivery fee and total in MNT. The total equals the items subtotal plus delivery. If the price changes, the system **shall** request confirmation of the new total without creating an order.
+- **Rationale:** The guest knows the amount before confirming (D-18).
 - **Source:** D-13; Prototype E `#/checkout`
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — after opening checkout, admin changes the price, then order
-- **Acceptance:** 1) UI total = DB `total_amount`. 2) 0 extra fee lines. 3) When the price changed: `409`, the new total is shown, no row is created.
+- **Acceptance:** UI total equals DB `total_amount` and the delivery fee is shown separately. A price change returns `409`, shows the new total and creates no row.
 
 #### FR-ORD-200 — Order management (admin)
-**Statement:** Admin **shall** be able to view and search orders, change status and cancel with a reason. Courier assignment is not in this release (§1.2).
+**Statement:** Admin **shall** be able to view and search orders, change status and cancel with a reason. This requirement does not mandate a dedicated courier-assignment UI (§1.2); D-19 settles the provider.
 - **Source:** Phase0 FR-ORD-005, 006; D-13
 - **Priority · Phase · Status:** Should · PH5 · planned (UI is FR-ADM-600)
 - **Verification:** children
 
 #### FR-ORD-210 — View orders and change status
-**Statement:** The admin API **shall** return orders newest first and change `status` only through the allowed transitions of FR-ORD-140. For forbidden transitions (e.g. `picked_up → preparing`, `cancelled → *`) it **shall** return `409`. Transition rules **shall** be checked in the service layer. Each change **shall** create an audit record with the old and new status (FR-AUD-110).
+**Statement:** The admin API **shall** return orders newest first and change `status` only through the allowed transitions of FR-ORD-140. For forbidden transitions (e.g. `completed → preparing`, `cancelled → *`) it **shall** return `409`. Transition rules **shall** be checked in the service layer. Each change **shall** create an audit record with the old and new status (FR-AUD-110).
 - **Source:** Phase0 FR-ORD-005; RLS `orders_update_admin`; D-13
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — each allowed and forbidden transition; anon/customer; audit row
 - **Acceptance:** Allowed → `200` + 1 audit row. Forbidden → `409`, status unchanged. Customer → `403`, anon → `401`.
 
 #### FR-ORD-230 — «Авахад бэлэн» ("Ready for pickup") SMS notification
-**Statement:** When an order moves to `ready`, the system **shall** send one SMS to the orderer's phone with the order number, a "ready for pickup" notice and the store address. The SMS template **shall** have a `{no}` placeholder. If sending the SMS fails, the status change **shall** be kept, admin is shown «SMS илгээгдсэнгүй — утсаар холбогдоно уу» ("SMS not sent — please contact by phone"), and a resend option is given. No SMS **shall** be sent for status changes other than `ready` and `cancelled` (FR-ORD-240).
-- **Rationale:** D-13: the orderer knows when to go to the store. D-14: cancellation is also notified by SMS.
+**Statement:** Only if pickup is approved under D-19, entering `ready` for a pickup order **shall** send one SMS with the order number, readiness notice and store address. The template **shall** have a `{no}` placeholder. On failure, keep the status change, show admin “SMS not sent — please contact by phone” and offer resend. Delivery orders **shall** not get a ready-for-pickup message; FR-ORD-240 covers cancellation SMS.
+- **Rationale:** The pickup notification is not a delivery flow. Other delivery SMS conditions are not approved.
 - **Source:** D-13; Prototype E admin (`smsReady` template, «SMS илгээж бэлэн болгох» — "Send SMS and mark ready"); D-14
 - **Priority · Phase · Status:** Should · PH5 · planned (SMS gateway §8; candidate verify.mn)
-- **Verification:** Test — SMS provider mock: `ready` → 1 SMS, `preparing`, `picked_up` → 0; provider error → status `ready` + warning
+- **Verification:** Test — mocked provider: `ready` → one SMS if pickup is approved; no pickup SMS for delivery statuses; provider error preserves status and displays a warning.
 - **Acceptance:** 1) The SMS contains the order number. 2) 0 duplicate SMS per transition. 3) On error, a notice to admin and retry.
 
 #### FR-ORD-240 — Cancel with a reason
-**Statement:** When cancelling an order in any status except «Авсан» ("Picked up"), admin **shall** choose a reason from a fixed list: `out_of_stock` («Бараа дууссан» — "Out of stock"), `customer_request` («Хэрэглэгч хүссэн» — "Customer request"), `pickup_expired` («Авах хугацаа хэтэрсэн» — "Pickup time expired"), `other` («Бусад» — "Other"). Admin may add an internal note (≤ 300 characters), and the note **shall** be required when `other` is chosen. The system **shall** store the reason in `cancel_reason`, the note in `cancel_note`, and both in the audit log. The internal note **shall** never be visible to the orderer (FR-ORD-320, SMS). After cancellation the system **shall** send one SMS to the orderer's phone with the order number, a "cancelled" notice and the reason label; if the SMS fails, the cancellation **shall** be kept and, as in FR-ORD-230, admin gets a warning and a resend option. The FR-ADM-710 confirmation **shall** appear before cancelling. When delivery is enabled (PH8), `delivery_unavailable` («Хүргэх боломжгүй» — "Delivery not possible") is added to the list; this value **shall** not exist in this release.
+**Statement:** To cancel a non-terminal order, admin **shall** select a fixed reason: `out_of_stock` (Out of stock), `customer_request` (Customer request) or `other` (Other); delivery also supports `delivery_unavailable` (Delivery not possible). `pickup_expired` (Pickup time expired) applies only to pickup if approved under D-19. An internal note (≤ 300 characters) **shall** be mandatory for `other`. Store the reason in `cancel_reason`, the note in `cancel_note` and both in the audit log; the note **shall** never reach the customer through lookup or SMS. For `other`, show “Other” followed by “Please ask the store for details.” On cancellation **send one SMS** with the order number, cancellation notice and reason label. If sending fails, keep the cancellation and give admin a warning and resend option. Show FR-ADM-710 confirmation before cancelling.
 - **Rationale:** D-14: the orderer learns why the order was cancelled in clear, fixed wording; free text risks leaking personal/internal information and inconsistent wording, so only the label goes to the orderer. The note is required for «Бусад» ("Other") so the reason is not lost in the internal record.
-- **Source:** D-13; Prototype E admin; D-14 (owner 2026-11-08: fixed reasons, SMS). Hiding the note from the orderer and making it required for «Бусад» are the requirement writer's choices (owner's instruction to show «бусад» carefully) — §7.4.
+- **Source:** D-13; Prototype E admin; D-14 (owner 2026-11-08: fixed reasons and SMS); D-33 (owner 2026-12-15: hide the note and use fixed text for Other).
 - **Priority · Phase · Status:** Should · PH5 · planned
-- **Verification:** Test — no reason → `400`; value not in the list → `400`; `other` + no note → `400`; `picked_up` → `409`; success → reason in audit, 1 SMS mock call (without the note); provider error → `cancelled` + warning
+- **Verification:** Test — missing, unlisted or inapplicable reason, or `other` without note → `400`; terminal order → `409`; success → audit reason and one mocked SMS without the note; provider error → `cancelled` plus warning.
 - **Acceptance:** 1) 0 cancellations without a reason. 2) A cancelled order's status does not change again. 3) 0 `cancel_note` in SMS and lookup responses. 4) SMS ≤ 1 per cancellation.
 
 #### FR-ORD-300 — See only your own order
@@ -1664,8 +1683,8 @@ Validation:
 - **States:** busy; error — «Код буруу байна» ("Incorrect code"), limit (FR-ORD-171); success — FR-ORD-320.
 
 #### FR-ORD-320 — Progress timeline
-**Statement:** A verified lookup response **shall** show the 4 steps of FR-ORD-140 (Received → Preparing → Ready for pickup → Picked up) in order, marking the current step with text (not color alone). «Цуцалсан» ("Cancelled") **shall** not be a timeline step: for a cancelled order, instead of the timeline, the system **shall** show one line «Захиалга цуцлагдсан» ("Order cancelled"), the FR-ORD-240 reason label (e.g. «Шалтгаан: Бараа дууссан» — "Reason: Out of stock") and the cancellation date. For `other` the label **shall** be «Бусад» ("Other") and the internal note (`cancel_note`) not shown.
-- **Source:** D-13; Prototype E `#/order-status`; D-14 (owner 2026-11-08: not a timeline step, one line + reason).
+**Statement:** A verified lookup **shall** show the delivery steps of FR-ORD-140 in order and mark the current step with text, not color alone. Cancellation **shall** not be a timeline step. Replace the timeline with one “Order cancelled” line, the FR-ORD-240 reason label and the cancellation date. For `other`, show “Reason: Other. Please ask the store for details.” The internal `cancel_note` **shall** not appear.
+- **Source:** D-13; Prototype E `#/order-status`; D-14 (owner 2026-11-08: not a timeline step, one line + reason); D-33.
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — fixture for each status, a cancelled fixture for each reason (`other` + with a note); axe
 - **Acceptance:** 1) The current step has `aria-current="step"`. 2) For a cancelled order, 0 timeline steps, 1 «Захиалга цуцлагдсан» line, the reason label is visible. 3) 0 `cancel_note` text in the DOM and API response.
@@ -1726,9 +1745,9 @@ Validation:
 - **Acceptance:** `/offline` is shown. After the network is restored, pressing «Дахин оролдох» opens the requested page.
 
 #### FR-PWA-230 — Showing the viewed catalog offline
-**Statement:** The public `/`, `/products`, `/products/[slug]` pages that the guest opened before, the category data and the product images **should** be stored with a stale-while-revalidate strategy and be shown offline. The cache has an upper limit (pages ≤ 50, images ≤ 200, oldest removed first).
-- **Rationale:** Scope chosen by the owner; browsing the catalog in rural areas with weak networks.
-- **Source:** D-11
+**Statement:** Previously opened public `/`, `/products` and `/products/[slug]` pages, category data and product images **should** be cached using stale-while-revalidate and shown offline. Limit the cache to 20 pages and 80 images, evicting the oldest entries first.
+- **Rationale:** The owner chose this scope to support rural browsing with weak connectivity while limiting storage use.
+- **Source:** D-11; D-33 (20/80 limits)
 - **Priority · Phase · Status:** Should · PH5 · planned
 - **Verification:** Test — open 3 products online, go offline and open them again.
 - **Acceptance:** All three open with their images. When offline, a small note shows that price and stock information may be outdated. When the limit is exceeded, the oldest entry is removed.
@@ -2371,11 +2390,11 @@ Validation:
 - **Acceptance:** 0 unjustified duplicate columns.
 
 #### NFR-MAINT-150 — Enabling delivery with a toggle
-**Statement:** Enabling the delivery/order functionality **shall** require only changing the `delivery_enabled` setting and adding the PH8 UI; no breaking migration to the existing schema is needed.
-- **Source:** Phase0 NFR-SCA-003; ADR-002
-- **Priority · Phase · Status:** Must · PH8 · partial (schema and settings service exist; `backend/api/src/services/settings.service.ts`)
-- **Verification:** Inspection — order tables and toggle enforcement.
-- **Acceptance:** Order tables exist in the migrations; when the toggle is `false`, order endpoints return 403/404.
+**Statement:** Once the required ordering and delivery schema, API and UI are ready, enable `ordering_enabled` and `delivery_enabled` through configuration at launch. Activation itself **shall** require no code or schema change.
+- **Source:** Phase0 NFR-SCA-003; D-18, D-35; FR-SET-240
+- **Priority · Phase · Status:** Must · PH5 · partial (schema and settings service exist; guest-order migration and enforcement of both gates are missing)
+- **Verification:** Inspect migration and launch configuration; test FR-SET-240.
+- **Acceptance:** Without a code or schema change, a valid delivery request receives `403` with a gate off and `201` once both are on.
 
 #### NFR-MAINT-200 — Development process
 **Statement:** Changes, configuration and DB versions **shall** be tracked.
@@ -2387,7 +2406,7 @@ Validation:
 **Statement:** The title of every commit that goes into `main` **shall** have the form `feat|fix|docs|refactor|test|chore(scope)?: `.
 - **Source:** Phase0 NFR-MAIN-004
 - **Priority · Phase · Status:** Should · PH3 · partial (the last 15 commits include titles that break the rule, such as "sem6" and "new agent chat")
-- **Verification:** Test — commitlint or a CI regex.
+- **Verification:** Inspection — before each release, check `git log` subjects against the regex. Do not add commitlint to CI (D-33).
 - **Acceptance:** 0 violations in commits from 2026-10-19 onward.
 
 #### NFR-MAINT-220 — Versioned migrations
@@ -2485,9 +2504,9 @@ Validation:
 
 #### NFR-COMP-100 — Browsers
 **Statement:** The web app **shall** complete the 3 main flows without errors on the latest stable versions of Chrome, Firefox, Safari and Edge at the time of testing.
-- **Source:** Phase0 NFR-COM-001
+- **Source:** Phase0 NFR-COM-001; D-33 (Safari represented by Playwright WebKit)
 - **Priority · Phase · Status:** Must · PH6 · unknown (not checked)
-- **Verification:** Demonstration — Playwright chromium/firefox/webkit + Edge manually.
+- **Verification:** Demonstration — Playwright chromium/firefox/webkit plus manual Edge. Safari is represented by Playwright WebKit; no physical iOS device is required.
 - **Acceptance:** 4 browsers × 3 flows = 12 successes; browser versions are recorded in the report.
 
 #### NFR-COMP-200 — Responsive
@@ -2525,12 +2544,12 @@ Validation:
 - **Acceptance:** The 3 main flows complete without WebGL.
 
 #### NFR-COMP-600 — PWA platforms
-**Statement:** The PWA **shall** be installable to the home screen in Chrome on Android 10+ and Safari on iOS/iPadOS 16.4+, and open in `standalone` mode. It **should** be installable on desktop Chrome/Edge.
-- **Rationale:** D-11; G7. iOS 16.4 is the baseline for modern support of standalone web apps.
-- **Source:** Owner decision D-11 (2026-10-30).
+**Statement:** The PWA **shall** install to the home screen in Chrome on Android 10+ and open in `standalone` mode. It **should** be installable in desktop Chrome/Edge.
+- **Rationale:** D-11; G7. No physical iPhone is available to the owner, so iOS installation is not tested (D-33). Public pages on iOS Safari are covered by NFR-COMP-100.
+- **Source:** Owner decision D-11 (2026-10-30); D-33 (2026-12-15).
 - **Priority · Phase · Status:** Must · PH6 · planned
-- **Verification:** Demonstration — install on real Android and iPhone devices and check that it opens without browser UI; on desktop, installability under DevTools → Application → Manifest.
-- **Acceptance:** Installs and opens standalone on both mobile platforms. 0 DevTools installability errors.
+- **Verification:** Demonstration — install on a physical Android device and check it opens without browser UI; on desktop inspect DevTools → Application → Manifest.
+- **Acceptance:** Installs and opens standalone on Android; zero DevTools installability errors.
 
 ### 5.7 Portability (NFR-PORT)
 
@@ -2601,10 +2620,10 @@ Validation:
 #### NFR-SEO-140 — Canonical URL
 **Statement:** Every page **shall** have a canonical URL:
 - product page: `{site}/products/{slug}`;
-- catalog filtered by category: `{site}/products?category={slug}`;
-- catalog with other filters (`q`, `page`): `{site}/products`.
-- **Rationale:** Currently even category-filtered pages use `/products` as the canonical. This conflicts with the category URLs in the sitemap (Consistent).
-- **Source:** Phase0 NFR-SEO-004; `(list)/page.tsx` (`alternates.canonical`), `sitemap.ts`
+- category page: `{site}/categories/{slug}`;
+- catalog with other filters (multiple categories, `q`, `page`): `{site}/products`.
+- **Rationale:** Each category has one stable URL (FR-PUB-120, D-33), consistent with the sitemap (NFR-SEO-210).
+- **Source:** Phase0 NFR-SEO-004; D-33; `(list)/page.tsx` (`alternates.canonical`), `sitemap.ts`
 - **Priority · Phase · Status:** Must · PH3 · partial (products implemented, categories planned)
 - **Verification:** Test — canonical for the 3 URL types
 - **Acceptance:** The 3 rules above are met.
@@ -2616,9 +2635,9 @@ Validation:
 - **Verification:** children
 
 #### NFR-SEO-210 — Sitemap
-**Statement:** `/sitemap.xml` **shall** contain the home page, `/products`, the URLs of all active categories and the URLs of all published products (paging through all pages). When the API is unreachable, it **shall** return valid XML with the two static URLs.
+**Statement:** `/sitemap.xml` **shall** contain the home page, `/products`, `/categories/{slug}` for every active category and all published product URLs across pages. If the API is unreachable, it **shall** return valid XML with the two static URLs.
 - **Source:** Phase0 NFR-SEO-005; `apps/web/src/app/sitemap.ts`
-- **Priority · Phase · Status:** Must · PH3 · implemented
+- **Priority · Phase · Status:** Must · PH3 · partial (sitemap implemented; categories still use `/products?category=`, migration to `/categories/{slug}` planned)
 - **Verification:** Test — URL count with a fixture of 13 published products (2 pages)
 - **Acceptance:** Number of published product URLs = number of published products. No draft URLs.
 
@@ -2709,22 +2728,22 @@ If the official names of the course's «5 methods for checking requirements» di
 
 Additional set-level checks: traceability, duplicate IDs, complete mapping of old IDs, scope.
 
-### 7.2 Results of automated set-level checks (v2.8, 2026-12-07)
+### 7.2 Results of automated set-level checks (2026-12-26)
 
 | Check | Result |
 |---|---|
-| Number of requirements | 308 blocks, of which 252 are leaf requirements |
+| Number of requirements | 309 blocks, of which 253 are leaf requirements |
 | Duplicate IDs | 0 |
 | Old ID mapping | The [mapping](id-mapping.md) links all 202 old IDs of v2.0 to new IDs (Phase 0: 177, v1.0: 20, M2: 5). New IDs removed from this SRS are named in §1.2. |
 | Undefined new IDs in the mapping | 0. The new IDs from D-09…D-13 have no old ID (marked «New requirement» in Source). |
 | Traceability rows | 1 per leaf ([traceability](traceability-v2.md)) |
-| Ambiguous-word script | 0 remaining. |
+| Ambiguous-word script | Zero on the previous check; not rerun for this pass. |
 
-**Counting method:** each `#### <ID> — …` heading is one block; a block without `Verification: children` is a leaf; priority and status were read by script from the first and third fields of the `Priority · Phase · Status` line. The same script on the v2.7 file (tag `srs-v2.7`) reproduced 360/294; the 52 removed blocks (42 leaf: Won't 29, 13 via D-16) match the difference.
+**Counting method:** each `#### <ID> — …` heading is one block; a block without `Verification: children` is a leaf. The script reads priority and status from the first and third fields of `Priority · Phase · Status`. v2.8 removed 52 blocks (42 leaves: 29 Won't and 13 from D-16) from v2.7's 360 blocks and 294 leaves. v2.9 adds one block and leaf, FR-INQ-350.
 
-**Leaf requirement priority:** Must 173 · Should 73 · Could 6.
+**Leaf requirement priority:** Must 174 · Should 73 · Could 6.
 
-**Implementation status (from code, tests not run):** implemented 112 · partial 35 · planned 87 · unknown 18.
+**Implementation status (from code, tests not run):** implemented 108 · partial 38 · planned 89 · unknown 18.
 
 ### 7.3 By area
 
@@ -2736,12 +2755,12 @@ Additional set-level checks: traceability, duplicate IDs, complete mapping of ol
 | FR | PROD | 22 | 19 | 15 |
 | FR | MEDIA | 8 | 7 | 7 |
 | FR | PUB | 28 | 23 | 12 |
-| FR | INQ | 12 | 10 | 8 |
+| FR | INQ | 13 | 11 | 8 |
 | FR | ADM | 22 | 18 | 9 |
 | FR | SET | 10 | 8 | 8 |
 | FR | INTRO | 21 | 18 | 16 |
 | FR | AUD | 7 | 6 | 4 |
-| FR | ORD | 19 | 17 | 0 |
+| FR | ORD | 19 | 17 | 1 |
 | FR | PWA | 10 | 8 | 4 |
 | NFR | PERF | 26 | 20 | 14 |
 | NFR | SEC | 26 | 21 | 19 |
@@ -2760,31 +2779,31 @@ Issues found while writing the requirements and the resolutions from the cross-a
 |---|---|---|---|
 | FR-INQ-120 / FR-INQ-140 | Consistent | v1.0 FR-01/FR-03 treated the message as required (web form). M2 FR-01 and the API schema treat it as optional. | Wrote the client (required, WF-INQ-01) and API (optional) rules separately in FR-INQ-140. The client is a strict subset of the server. |
 | FR-INQ-140 | Consistent | v1.0 «phone 8 digits» ↔ API `^[0-9+\s-]{8,15}$` | Wrote both levels explicitly. Mobile (G6) must follow the web rule. Owner to confirm: see the OPEN group. **Resolved 2026-10-30 (D-10):** `^\d{8}$` everywhere. |
-| FR-INQ-330 | Consistent | Phase0 `new → contacted → closed` sequence ↔ the service allows any transition, the UI offers reopen | Wrote the list of values for the API and the suggested sequence for the UI separately. Whether the API should strictly enforce the sequence is OPEN. |
+| FR-INQ-330 | Consistent | Phase0 `new → contacted → closed` sequence ↔ the service allows any transition, the UI offers reopen | Allow only `new → contacted → closed`; return `409` otherwise; no reopening (D-33). |
 | FR-AUTH-110 / FR-AUTH-150 | Correct | Phase0 specified email/password for admin only ↔ the code has user signup/login | D-16: authentication is admin only; signup closed (FR-AUTH-340). The owner will remove signup, profile, wishlist, `/cart`, `/inquiries/mine` from the code. |
 | FR-AUTH-230 | Complete | After logout the old JWT stays valid for ≤ 15 minutes | Stated the limit explicitly in Acceptance and linked it to NFR-SEC-330. |
-| FR-AUD-130 | Correct | Append-only is protected by RLS, but the API uses service_role (which bypasses RLS) | Limited the requirement to the anon/authenticated roles and added to the inspection that the API repository has no update/delete. Whether to harden it with a DB trigger is OPEN. |
-| FR-AUD-110 | Complete | The main write and the audit write are not atomic; audit entries can be lost | Recorded in Status as an accepted limitation. Whether to make it atomic is OPEN. |
+| FR-AUD-130 | Correct | Append-only is protected by RLS, but the API uses service_role (which bypasses RLS) | Grants restrict all roles. Add the DB trigger to reject `UPDATE`/`DELETE`/`TRUNCATE` for all roles (D-33). |
+| FR-AUD-110 | Complete | The main write and the audit write are not atomic; audit entries can be lost | Write both in one transaction (D-33); partial. |
 | NFR-SEC-350 | Correct | `users_update_own` allows all columns. The web does direct Supabase updates. The grant migration is empty. Risk of privilege escalation. | Added a new Must requirement. Status: unknown. Task to check at runtime and fix with column grants or a trigger. **OPEN** (security) **Resolved 2026-10-30:** migration 0008 + rls test. |
 | NFR-SEC-240 | Verifiable | JSON-LD is not escaped (F-05) | Added the requirement + an XSS payload test. The fix will be done in a separate task. |
 | NFR-SEC-252 | Correct | Phase0 said «auth 5/15min» would be set in Fastify, but authentication goes through Supabase Auth | Made the limit a Supabase Auth configuration requirement. Status unknown. |
-| NFR-SEC-010 → NFR-SEC-320 | Complete | Phase0 included order route ownership | Consistency pass: order ownership written as FR-ORD-300 (PH8). Resolved. |
+| NFR-SEC-010 → NFR-SEC-320 | Complete | Phase0 included order route ownership | FR-ORD-300 defines order access and FR-ORD-310 defines OTP verification. |
 | NFR-REL-110/120 | Unambiguous | «≥ 99% uptime» did not specify the measurement method or period | Clarified as an external monitor, monthly, at 5-minute intervals. |
 | NFR-REL-120 | Consistent | Phase0 specified Railway. The final hosting choice is made in PH7. | Removed the hosting name and wrote that it is measured by endpoint. |
 | NFR-REL-130 | Unambiguous | «where available» is ambiguous | Changed to ≥ 7 days of daily backups + a restore test. Made PITR `may`. |
 | NFR-SEC-140 | Complete | Security headers of the web (Next.js) have not been checked | Status `partial` (web unknown). To be checked in PH6. |
 | FR-CAT-210 | Unambiguous | Phase 0 CAT-007 «any authenticated guest or customer» contradicts itself (a guest is not logged in) | Stated clearly that no authentication is required (code) |
-| FR-CAT-131 | Complete | CAT-003 «not visible to the public» is unclear about whether it means the category or its products. The code does not filter products | Made it a separate Should requirement. OPEN — owner to confirm |
-| FR-PUB-120 | Consistent | PUB-008 `/categories/[slug]` conflicts with the code's `/products?category=` and the sitemap | Rewritten to follow the code |
-| NFR-SEO-140 | Consistent | The canonical `/products` of a category-filtered page conflicts with the category URL in the sitemap | Defined the canonical rule by URL type; partial |
+| FR-CAT-131 | Complete | CAT-003 «not visible to the public» is unclear about whether it means the category or its products. The code does not filter products | Separate Should requirement: hide the products publicly (D-33). |
+| FR-PUB-120 | Consistent | PUB-008 `/categories/[slug]` conflicts with the code's `/products?category=` and the sitemap | One category uses `/categories/{slug}`, multiple categories use the query string, and the legacy single-category URL redirects with `308` (D-33). |
+| NFR-SEO-140 | Consistent | The canonical `/products` of a category-filtered page conflicts with the category URL in the sitemap | Define canonical by URL type; category canonical is `/categories/{slug}` (D-33); partial. |
 | FR-MEDIA-010 | Correct | A documentation instruction is not a system requirement | Removed and moved into the admin guide (documentation) |
 | FR-PROD-320 | Correct | PROD-012's public `status` filter conflicts with FR-PROD-310 | Limited `status` to admin only |
-| FR-SET-210 | Consistent | Phase 0 `403` contract ↔ the route does not exist now (`404`) | Wrote both states in acceptance; 403 in PH8 |
+| FR-SET-210 | Consistent | Phase 0 `403` contract ↔ the route does not exist now (`404`) | Implement the service gate in PH5; a `404` does not prove enforcement. |
 | FR-SET-220 | Consistent | RLS `orders_insert_own` does not check the toggle, so a path around the API may be open (depends on grants) | Added the requirement, status unknown. To be checked at runtime in a separate security task together with NFR-SEC-350. **OPEN** **Resolved 2026-10-30:** migration 0008 + rls test. |
 | FR-ADM-720 | Complete | ConfirmDialog is a `div` and has no role, Escape or focus return | Separate requirement, planned |
 | FR-ADM-710 | Complete | No image delete UI or confirmation; impact (number of images) missing | partial, 5 actions in acceptance |
 | FR-PUB-150 | Complete | No `error.tsx`; if the API is down, the Next default error appears | Added the error state to the requirement, planned |
-| FR-PUB-310 | Complete | The number for «Featured on home» and the empty case were unclear | 4–8, hide when 0 |
+| FR-PUB-310 | Complete | The number for «Featured on home» and the empty case were unclear | At most four; hide when zero (D-33). |
 | FR-PROD-170 | Verifiable | «rich text or markdown» is ambiguous | Markdown + step rendering + sanitize; test inputs specified |
 | FR-ORD-130 | Complete | There was no total rule | Added the Σ rule |
 | F-07 | Consistent | Phase 0 NFR-PERF-007 «listing images lazy-loaded» ↔ the LCP rule | Consistency pass: resolved by NFR-PERF-410/420. The code already complies: the first 4 cards and the main gallery image are `priority`. |
@@ -2804,24 +2823,24 @@ Issues found while writing the requirements and the resolutions from the cross-a
 | FR-INTRO-140 | Complete | Behaviour on extra clicks during a transition was unclear | Added acceptance that no step is skipped |
 | FR-INTRO-330 | Complete | In v1.0, GLB error recovery was a «known gap» | Made it a separate Must requirement (planned) |
 | NFR-USE-110…130 | Correct | Phase0 ACC-001…003 Should; G3 Accessibility ≥ 90 Must | Made Must |
-| NFR-MAINT-210 | Verifiable | No mechanism enforces the commit rule; the current history violates it | commitlint/CI regex, applies from a date onward; Should |
+| NFR-MAINT-210 | Verifiable | No mechanism enforces the commit rule; the current history violates it | Inspect `git log`, no CI linting (D-33); applies from the specified date; Should. |
 | NFR-MAINT-320 | Complete | CI turns green because tests self-skip (v1.0 gap) | 4 negative/positive acceptance criteria; still partial |
 | NFR-PERF-610 | Correct | The default in-memory store of `@fastify/rate-limit` is not shared across multiple instances | In this release the API is assumed to be a single instance (the NFR-SEC-250 limit is valid for one instance). A shared store is needed once there are multiple instances. **OPEN** (owner) |
 | NFR-USE-150 | Consistent | NFR-ACC-005 ↔ NFR-SEO-009 overlap | Keep both: USE-150 is the accessibility side, the SEO one is the search-engine side. One test checks both. Resolved. |
 | NFR-USE-320 | Consistent | G2 «≤ 2 min» is related to FR-INQ | The measure is in USE, the function in FR-INQ-100. Resolved. |
 | NFR-COMP-200 | Unambiguous | Minimum width 375 px; prototype C was checked at 390 px; 320 px devices | OPEN — whether to lower it to 320 px **Resolved 2026-11-08 (D-13):** 360 px baseline, test at 320–1440 px. |
-| FR-ORD-* / FR-SET-200…240 | Consistent | v2.5: ordering fully closed by `delivery_enabled=false`, all FR-ORD Won't/PH8 ↔ D-12/D-13: guest pickup ordering in this release | Ordering is closed by `ordering_enabled` (FR-SET-150/230), and `delivery_enabled` closes delivery only (FR-SET-200/210/240). Delivery stays locked, so the `delivery_enabled=false` rule in AGENTS.md is not violated. Priority Should. **OPEN** — owner: priority, `ordering_enabled` default. **Resolved 2026-11-08 (D-14):** stays Should, default `false`, admin turns it on. |
+| FR-ORD-* / FR-SET-200…240 | Consistent | Distinguish launch delivery, seed defaults and the service-layer gates | Delivery orders require both flags. Both are seeded off; the owner enables them at launch (D-18, D-35). Pickup remains open under D-19. |
 | FR-ORD-150 | Consistent | The code's API `/cart` is a login-required wishlist ↔ D-12: cart on the device, no account | Cart = FR-ORD-150 (local storage). The wishlist and the `/cart` API are removed via D-16. Resolved. |
-| FR-PUB-420 | Consistent | «when `delivery_enabled=false`, do not show the cart or checkout at all» ↔ pickup checkout | Limited to the delivery and payment UI; the cart is handled by FR-PUB-430 (`ordering_enabled`). Resolved. |
-| FR-ORD-120 | Correct | `orders.customer_id`, `address` are `not null` ↔ guest pickup order | New migration (append-only), planned. |
+| FR-PUB-420 | Consistent | Both gates apply to delivery checkout | Show delivery checkout when both flags are on; FR-PUB-430 defines the cart UI when ordering is off. |
+| FR-ORD-120 | Correct | `orders.customer_id` is `not null` ↔ guest delivery order | New append-only migration planned. Delivery requires an address. |
 | FR-ORD-310 / NFR-SEC-320 | Complete | Risk of guessing numbers (enumeration) via the order check without an account | Phone + number + OTP, the same response when they do not match; FR-ORD-111 only within the session. |
 | FR-PROD-260 / FR-ADM-340 | Consistent | Permanent delete ↔ order history (`order_items`) | Removed hard delete from the UI (delete = archive), API `409` for products with orders. |
 | NFR-MAINT-460 | Consistent | AGENTS.md «Preserve v4 tokens» (`#0BB555`) ↔ D-12/D-13 dark jade button `#1B4634` | Made it an amendment and kept the old value. AGENTS.md and `design.md` were updated on 2026-11-08 by the owner's amendment. Resolved. |
 | FR-ORD-170/171, NFR-SEC-253 | Verifiable | The prototype only defined the 60 s resend; the code had no expiry, attempt or SMS limits | Proposed 5 min, 5 attempts, phone 5/hour, IP 10/hour. **OPEN** (owner). **Resolved 2026-11-08 (D-14):** values approved, with NIST SP 800-63B-4 / OWASP as sources; «a new code invalidates the previous one», an API-side 60 s block was added. |
 | FR-PUB-181 | Consistent | D-12: 3 price checkboxes ↔ D-13/prototype E: range slider | Followed the range; kept the D-12 split in the rationale. Scale **OPEN**. **Resolved 2026-11-08 (D-14):** linear (the owner rejected stepped); statement unchanged. |
 | FR-ORD-320 / FR-ORD-240 | Consistent | v2.6: open whether cancellation is a timeline step, whether the reason is shown to the customer, whether an SMS is sent; `cancel_reason` is free text | D-14: not a timeline step; a single «Захиалга цуцлагдсан» (Order cancelled) line + a reason from a fixed list, SMS on cancellation. FR-ORD-120, 230, 240, 320, FR-ADM-620, 640 corrected. Resolved. |
-| FR-ORD-240 | Unambiguous | Owner: be careful when showing «other»; whether to show free text to the customer was left to the requirements writer's choice | Choice: the customer sees only the label («Бусад», Other); the internal note (`cancel_note`) is never visible to the customer; a note is required for «Бусад». **OPEN** — owner to confirm (§8). |
-| FR-ORD-171 / NFR-SEC-253 | Correct | NIST SP 800-63B-4 §3.1.3.2: the counter of consecutive failed attempts is not reset when a new code is issued (≤ 100). The owner's values are 5 per code and 5 SMS per hour per phone — the counter resets as the hour passes | Stated explicitly in the rationale; no long-term counter added. **OPEN** (§8). |
+| FR-ORD-240 | Unambiguous | How to show Other without exposing free text | Show “Other” and the fixed “Please ask the store for details.” text; require but never disclose the internal `cancel_note` (D-33). |
+| FR-ORD-171 / NFR-SEC-253 | Correct | NIST SP 800-63B-4 §3.1.3.2 requires a counter that survives code reissue (≤ 100); the existing per-code and hourly limits do not do this | Count 20 wrong attempts per phone in 24 hours and block for 24 hours (D-33). |
 | FR-SET-150 | Correct | v2.6: the default `false` was a «proposal» in Source | D-14: made it the owner's decision. Resolved. |
 
 **Two suspected security issues** were found by reading the code and have not been confirmed at runtime. Like F-05, each becomes a separate task:
@@ -2834,11 +2853,10 @@ The owner must confirm these. The ID points to the related requirement. A resolv
 
 **Orders, OTP, personal data**
 
-- **FR-ORD-240 / FR-ORD-320 — «Other» reason:** showing the customer only the «Бусад» (Other) label and hiding the internal note (required) is the requirements writer's choice. Does the owner confirm it, or should a short explanation visible to the customer be added for «Other» (for example a fixed text such as «Дэлгэрэнгүйг дэлгүүрээс лавлана уу» — "Please ask the store for details")? The owner is to confirm the exact SMS text.
-- **FR-ORD-171 / NFR-SEC-253 — long-term attempt counter:** NIST SP 800-63B-4 requires a counter of consecutive failed attempts (≤ 100) that is not reset when a new code is issued. Should such a counter be added per phone (for example a temporary block after 20 failed attempts in 24 hours)?
 - **FR-ORD-170 / FR-ORD-230 — SMS gateway:** the candidate is **verify.mn**; price, API, sender name and delivery report are checked through R-01. Until it is selected, `ordering_enabled=false`.
-- **E-barimt, VAT, business registration:** when payment is taken in the store, is the E-barimt receipt issued from the existing cash register, or must the system pass on the order data? Sole proprietor ↔ LLC. Research is steps 1–3 of R-01; no system requirement is added until the results are in.
-- **Online payment (future):** in this release payment is made in the store (FR-ORD-180). The future candidate **Bonum** (owner's choice; not researched) ↔ **QPay**: fees, contract, API documentation and settlement time are compared in step 5 of R-01. No new FR added.
+- **E-barimt, VAT, business registration:** is the e-receipt for order payment issued from the existing cash register, or must the system pass on order data? Sole proprietor vs LLC. Research is steps 1–3 of R-01; no system requirement is added pending results.
+- **Payment:** Evaluate delivery payment terms and Bonum/QPay through R-01. No provider is selected.
+- **Delivery (D-19):** Decide own couriers vs a contracted service, area, fee, time window and whether pickup is available before launch. Keep the provider behind configuration or an adapter; do not hard-code it.
 - **NFR-SEC-500 / FR-ORD-160 — retention period and deletion requests:** the consent text and the deletion request procedure are not approved. Retention **proposal** (not a requirement; waits for the legal check in step 4 of R-01):
 
   | Data | Proposed period | Afterwards | Note |
@@ -2850,22 +2868,16 @@ The owner must confirm these. The ID points to the related requirement. A resolv
 
   The owner asked «would 7 days work?». My understanding is that the Law on Personal Data Protection requires data to be kept only as long as needed for its purpose, while accounting law is likely to require sales records to be kept longer. Neither has been checked through R-01 (with law, article and URL) — this is not legal advice. Once approved, it will be added to NFR-SEC-500 as a requirement.
 
-**Auth, inquiry, audit**
+**Inquiry**
 
-- **FR-AUTH-310:** should the no-privilege default value of `user_role` keep the name `customer`, or be renamed (for example `none`) with a new migration? Under D-16 there are no user accounts, so the name `customer` may be misleading.
-- **FR-INQ-330:** should the API strictly enforce the transition sequence (for example forbid `closed → new`)?
-- **FR-INQ (new idea):** to meet G2's «reply within 1 working day», does the admin need a notification (email/SMS/Telegram) when a new inquiry arrives? There is no notification now. FR-INQ-340 is only a marker inside the inbox.
-- **FR-AUD-110/130:** should audit writes be made atomic with the main change (DB function/transaction), and should append-only be hardened with a DB trigger?
+- **FR-INQ-350 — email service:** At implementation, compare services such as Resend, Gmail SMTP and Supabase SMTP on price, limits and configuration for owner selection. Decide whether the admin address is set through environment configuration or the admin settings page.
 
 **Catalog, admin, content**
 
-- FR-CAT-131: should published products of an inactive category be hidden from the public, or shown as «uncategorised»?
-- FR-PUB-120 / NFR-SEO-140: should the category URL stay `/products?category=`, or move to `/categories/[slug]`? This affects canonical and SEO.
-- FR-PUB-310: how many featured products should the home page show (proposal 4–8)? Depends on the layout of the D-08 C design.
 - FR-ADM-200: what other counts does the dashboard need (for example the number of products without images/instructions — G1 content readiness)?
 - NFR-SEO-330: whether the ≥ 90% alt text target for real content is feasible for the owner.
 - FR-INTRO-140: the owner to confirm the 4 key sentences for each step and the final slogan (the prototype C texts are temporary).
-- FR-PWA-230: whether the offline cache limits (50 pages, 200 images) suit the owner; the text of the note that prices may be outdated while offline.
+- FR-PWA-230: exact wording of the offline notice that prices may be outdated.
 
 **Quality, performance, operations**
 
@@ -2874,8 +2886,6 @@ The owner must confirm these. The ID points to the related requirement. A resolv
 - NFR-PERF-220 / v1.0 NFR-04: is LCP ≤ 2.5 s (G3) enough? Or should the old «2.0 s, 9/10 run» target be kept as a stretch goal?
 - NFR-PERF-210/220/230/510/520: confirm the thresholds after the PH2 baseline (NFR-PERF-130). The Cache-Control max-age value?
 - NFR-PERF-610: should the rate-limit store be shared across multiple instances (Redis), or should the MVP assume a single instance?
-- NFR-COMP-100: should Safari be checked on a real iOS device, or is Playwright WebKit enough?
 - NFR-USE-310/320: whether usability participants (5 store customers) can be found; if not, it stays «not measured».
-- NFR-MAINT-210: should commitlint be added to CI, or kept only as a rule?
 - **Course:** the exact names of the «5 methods for checking requirements» (§7.1). When the QA course content arrives, the NFRs and PH6 will be aligned.
 - **Dates:** the dates of G1–G7 in [project-goals](../project/project-goals.md) and in the [roadmap](../project/roadmap.md).

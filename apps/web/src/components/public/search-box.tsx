@@ -1,40 +1,42 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect, useRef, type FormEvent } from 'react';
+import { catalogHref, CATALOG_SEARCH_LIMIT, parseCatalogQuery, type CatalogQuery } from '@/lib/storefront/catalog-query';
+import styles from './catalog-styles.module.css';
 
-// WF-LIST-03: pill input, 300ms debounce. The query goes to the SERVER via
-// ?q= → API `search` param (multi-script FR-PUB-014) — no client filtering.
-export function SearchBox() {
+export function SearchBox({ query, showClear }: { query: CatalogQuery; showClear: boolean }) {
   const router = useRouter();
-  const params = useSearchParams();
-  const [value, setValue] = useState(params.get('q') ?? '');
-  const first = useRef(true);
+  const field = useRef<HTMLInputElement>(null);
 
+  // Back/forward restores the submitted query without remounting the focused field.
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    const t = setTimeout(() => {
-      const next = new URLSearchParams(params.toString());
-      if (value.trim()) next.set('q', value.trim());
-      else next.delete('q');
-      next.delete('page');
-      router.replace(`/products${next.size ? `?${next}` : ''}`);
-    }, 300);
-    return () => clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+    if (field.current) field.current.value = query.q;
+  }, [query.category, query.q]);
+
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const q = new FormData(event.currentTarget).get('q');
+    router.push(catalogHref(parseCatalogQuery({ category: query.category, q: typeof q === 'string' ? q : '' })));
+  }
 
   return (
-    <input
-      type="search"
-      value={value}
-      onChange={(e) => setValue(e.target.value)}
-      placeholder="🔍 Хайх… (кирилл / латин / англи)"
-      aria-label="Бүтээгдэхүүн хайх"
-      className="w-full max-w-64 rounded-full border border-[var(--hair)] bg-white px-5 py-2 text-sm text-[var(--ink)] outline-none transition-colors focus:border-[var(--act)]"
-    />
+    <form action="/products" method="get" role="search" className={styles.search} onSubmit={submit}>
+      {query.category && <input type="hidden" name="category" value={query.category} />}
+      <input
+        aria-label="Бүтээгдэхүүн хайх"
+        autoComplete="off"
+        defaultValue={query.q}
+        enterKeyHint="search"
+        maxLength={CATALOG_SEARCH_LIMIT}
+        name="q"
+        placeholder="Бүтээгдэхүүн хайх"
+        ref={field}
+        type="search"
+      />
+      <button type="submit" className={styles.primary}>Хайх</button>
+      {showClear && query.q && <Link href={catalogHref({ category: query.category })} className={styles.quiet}>Хайлтыг арилгах</Link>}
+    </form>
   );
 }

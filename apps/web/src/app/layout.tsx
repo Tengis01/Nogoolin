@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  icons: { icon: '/store/mark.svg' },
   title: 'Ногоолин',
   description: 'Сүсэг бишрэлийн бүтээгдэхүүний цахим лавлах',
 };

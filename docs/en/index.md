@@ -1,32 +1,26 @@
 ---
 lang: en
 translation_of: docs/mn/index.md
-source_commit: 828c2f675b4cf59794856450026205816854e27e
+source_commit: 21a6d7d5c3a39a913360af4ba6c07dc45095eccb
 translation_tier: raw
 title: "User guide"
 type: index
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-26
+next_review: 2027-01-09
 ---
 
-**Language:** [Монгол](../mn/index.md) · English — machine translation of the Mongolian source at `828c2f6`, tier **raw** ([translation guide](../translation-guide.md)).
-
-Source: the Diátaxis site of ICSI438 Sem7 ([`c83be9e`](https://gitlab.com/Tengis01/icsi438-nogoolin/-/tree/c83be9e/sem7/docs)).
-Moved into this repo as Markdown on 2026-11-24 as part of M9. The content was not changed.
-
-> Nogoolin does not yet have a flow that works fully from start to finish. The guides
-> here are written as **planned** flows, based on the use cases, the API spec and the
-> code at commit `56b7c4e`.
+**Language:** [Монгол](../mn/index.md) · English — tier **raw** ([translation guide](../translation-guide.md)).
 
 Nogoolin is a catalog of devotional products for the Mongolian market: a public web
-catalog, an admin section and a REST API. The documentation is split into three types
-following Diátaxis. Each type answers a different question.
+catalog, an admin section and a REST API. Visitors can browse products, read the
+[guide](http://localhost:3000/learn) and ask a question without signing in. Only admins
+sign in. Guest ordering and delivery are launch requirements, not available in this build.
 
 ## Tutorial: learn
 
-- [Send your first inquiry](tutorials/first-inquiry.md): start the local environment and create one inquiry (8 steps).
+- [Send your first inquiry](tutorials/first-inquiry.md): send a test question in the local storefront.
 
 ## How-to: solve a specific problem
 
@@ -36,5 +30,5 @@ following Diátaxis. Each type answers a different question.
 
 ## Reference: look things up
 
-- [Public REST API](reference/public-api.md): 11 endpoints, parameters, responses and error tables.
+- [Public REST API](reference/public-api.md): seven endpoints, parameters, responses and errors.
 

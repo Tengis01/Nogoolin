@@ -1,129 +1,47 @@
 ---
 lang: mn-Cyrl
-title: "Эхний хүсэлтээ илгээх: Nogoolin-ийн зорилтот урсгал"
+title: "Эхний хүсэлтээ илгээх"
 type: tutorial
-status: planned
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-26
+next_review: 2027-01-09
 ---
 
 **Хэл:** Монгол · [English](../../en/tutorials/first-inquiry.md)
 
-> **Төлөвлөсөн урсгал.** Nogoolin-д одоогоор эхнээс нь дуустал бүрэн ажилладаг урсгал
-> байхгүй. Энэ хуудас нь [UC-G-007](https://github.com/Tengis01/Nogoolin/blob/56b7c4eab4f5be154e70b091b5e1ed885057db81/docs/phase-0/03-use-cases.md#uc-g-007--submit-product-inquiry),
-> README болон `56b7c4e` commit-ийн кодын бүтцэд тулгуурлаж, урсгал бүрэн болсон үед
-> шинэ хэрэглэгч юу хийх ёстойг тайлбарлана. Командуудыг энэ хувилбар дээр эхнээс нь
-> дуустал ажиллуулж шалгаагүй.
+Локал каталогоос бүтээгдэхүүний талаар туршилтын асуулт илгээнэ. Энэ нь захиалга биш. Хэрэглэгч нэвтрэх эсвэл SMS код оруулах шаардлагагүй.
 
-Энэ tutorial-ийн төгсгөлд таны компьютер дээр Nogoolin-ийн API ажиллаж, локал
-database-д `new` төлөвтэй нэг inquiry (худалдан авах хүсэлт) үүссэн байх ёстой.
-Нийт 8 алхамтай.
+## Локал орчноо бэлдэх
 
-## Урьдчилсан шаардлага
-
-Эхлэхээсээ өмнө доорх бүгдийг шалгана уу.
-
-| Шаардлага | Хувилбар | Шалгах команд |
-|---|---|---|
-| Git | дурын | `git --version` |
-| Node.js | 20 эсвэл түүнээс дээш | `node --version` |
-| pnpm | 9.x (`packageManager: pnpm@9.15.0`) | `pnpm --version` |
-| Docker | ажиллаж байгаа, таны хэрэглэгч эрхтэй | `docker info --format '{{.ServerVersion}}'` |
-| curl | дурын | `curl --version` |
-
-Мөн `3001`, `54321`–`54324` портууд чөлөөтэй байх ёстой. `docker info` нь
-`permission denied` гэж хариулбал Docker-т хандах эрхээ эхлээд тохируулна уу.
-
-## Алхмууд
-
-### 1. Кодыг татаж, тайлбарласан хувилбар руу шилжих
+Nogoolin-ийн энэ хувилбарын код, Node.js 20+, pnpm 9.15.0, ажиллаж буй Docker хэрэгтэй. Репогийн үндсэн хавтсаас:
 
 ```bash
-git clone https://github.com/Tengis01/Nogoolin.git
-cd Nogoolin
-git checkout 56b7c4eab4f5be154e70b091b5e1ed885057db81
-```
-
-### 2. Dependency суулгах
-
-```bash
-pnpm install
-```
-
-### 3. Локал Supabase асаах
-
-```bash
+pnpm install --frozen-lockfile
 pnpm exec supabase start
 ```
 
-Энэ команд Docker дээр Postgres, Auth, Storage, Studio-г асааж, `supabase/migrations/`
-доторх migration-уудыг ажиллуулна. Төгсгөлд нь `anon key` болон `service_role key`
-хэвлэгдэнэ.
+Локал Supabase-ийн URL, түлхүүрүүдийг API процессын `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` хувьсагчид тохируулна. Service-role түлхүүрийг зөвхөн серверт хэрэглэнэ. Үндсэн хавтсаас `pnpm dev:api` ажиллуулна. `curl -fsS http://localhost:3001/api/v1/health` хариунд `"status":"ok"` байгаа эсэхийг шалгана. Энэ нь API процесс ажиллаж байгааг шалгахаас өгөгдлийн сангийн төлөвийг шалгахгүй.
 
-### 4. Орчны хувьсагчийн файл үүсгэх
+Вебийн `apps/web/.env.local` файлд ижил локал URL, anon түлхүүрийг `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` хувьсагчид тохируулна. Локал API-ийн анхдагч хаягийг хэрэглэх бол `NEXT_PUBLIC_API_URL` тохируулахгүй. Тусдаа терминалаас репогийн үндсэн хавтаст `pnpm dev:web` ажиллуулна. Вебийн тохиргоонд service-role түлхүүр оруулахгүй, түлхүүрүүдийг Git-д хадгалахгүй.
 
-```bash
-cp .env.example .env
-```
+## Асуулт илгээх
 
-`.env`-ийг нээж, 3-р алхмын гаралтаас хоёр утгыг хуулна:
+1. Нэвтрээгүй веб хөтчөөр <http://localhost:3000/products> хаягийг нээнэ. Каталог хоосон бол локал админаас туршилтын бүтээгдэхүүн нэмж [нийтлэхийг](../how-to/publish-product.md) хүснэ.
+2. Бүтээгдэхүүнээ нээгээд **Хүсэлт илгээх** товчийг дарна.
+3. Хоёроос доошгүй тэмдэгттэй туршилтын нэр, `99112233` гэх мэт найман цифртэй туршилтын дугаар, `Туршилтын хүсэлт` гэх мэт мессеж оруулна.
+4. **Хүсэлт илгээх** товчийг дарна. **Хүсэлт илгээгдлээ** гэсэн мэдэгдэл болон хүсэлтийн дугаар гарна.
 
-```bash
-SUPABASE_ANON_KEY=replace_with_anon_key_from_step_3
-SUPABASE_SERVICE_ROLE_KEY=replace_with_service_role_key_from_step_3
-```
+Локал Supabase Studio (<http://127.0.0.1:54323>)-ийн **Table Editor → inquiries** хүснэгтээс туршилтын мөрийн `status = new`, `product_id` нь сонгосон бүтээгдэхүүнтэй таарч байгааг шалгана. Дэлгэцэд харагдах хүсэлтийн дугаар нь өгөгдлийн сангийн UUID биш.
 
-`SUPABASE_SERVICE_ROLE_KEY` нь RLS-ийг тойрдог server-only түлхүүр. `.env`-ийг
-git-д commit хийж болохгүй.
+## API-аар ерөнхий хүсэлт илгээх
 
-### 5. API асаах
-
-API нь `.env`-ийг өөрөө уншдаггүй тул эхлээд shell-д ачаална:
+Веб, бүтээгдэхүүн ашиглахгүйгээр турших бол:
 
 ```bash
-set -a && source .env && set +a
-pnpm dev:api
-```
-
-Тохиргоо дутуу бол API `Invalid environment configuration — ...` гэж ямар
-хувьсагч дутсаныг хэлээд зогсох ёстой.
-
-### 6. API амьд эсэхийг шалгах
-
-Шинэ terminal нээгээд:
-
-```bash
-curl -s http://localhost:3001/api/v1/health
-```
-
-Хүлээгдэж буй хариу: `{"status":"ok", ...}`.
-
-### 7. Эхний хүсэлтээ илгээх
-
-```bash
-curl -i -X POST http://localhost:3001/api/v1/inquiries \
+curl -i http://localhost:3001/api/v1/inquiries \
   -H 'Content-Type: application/json' \
-  -d '{"customer_name":"Тест хэрэглэгч","phone":"99112233","message":"Ногоон Дарь эх байгаа юу?"}'
+  -d '{"customer_name":"Тест хэрэглэгч","phone":"99112233","message":"Туршилтын хүсэлт"}'
 ```
 
-Хүлээгдэж буй хариу нь `201 Created` бөгөөд body-д `"status":"new"` болон шинэ `id`
-байна. Төлөвлөгөөгөөр нэг IP-аас цагт 3 хүсэлт илгээх хязгаартай; хэтэрвэл
-`429 RATE_LIMIT_EXCEEDED` ирнэ.
-
-### 8. Үр дүнгээ database-аас харах
-
-Browser-оор <http://127.0.0.1:54323> (Supabase Studio) нээж, **Table Editor →
-inquiries** хүснэгтийг сонгоно. 7-р алхмын `id`-тай, `status = new` мөр харагдах ёстой.
-
-## Та юу хийсэн бэ
-
-Зорилтот урсгалаар бол та Nogoolin-ийн backend-ийг (Postgres, Auth, API) локал асааж,
-зочин хэрэглэгчийн нэрээр inquiry үүсгэнэ. Энэ мөр дараагийн how-to-нуудын эхлэл болно.
-
-## Дараагийн алхам
-
-- [Шинэ хүсэлтийг хариуцаж хаах](../how-to/handle-inquiry.md)
-- [Бүтээгдэхүүнийг каталогт нийтлэх](../how-to/publish-product.md)
-- [Public API reference](../reference/public-api.md#post-inquiries)
+`201 Created` хариуны `data.id` болон `data.status: "new"` утгыг шалгана. Анхдагч хязгаар нь нэг IP-аас цагт гурван хүсэлт; хэтэрвэл `429 RATE_LIMIT_EXCEEDED` ирнэ. [API лавлахыг](../reference/public-api.md#post-inquiries) үзэх эсвэл [админ хэсгээс туршилтын хүсэлтийг шийдвэрлэх](../how-to/handle-inquiry.md) зааврыг дагана уу.

@@ -119,7 +119,8 @@ Follow the user's current instructions and applicable nested AGENTS.md.
 Root package.json defines `pnpm run dev:web`, `dev:api`, `dev:mobile`,
 `build`, `lint`, `type-check` and `test`; run from the repo root. Recheck
 package scripts before relying on them. API has real integration tests;
-web/mobile/validation-schemas test scripts currently say “no tests yet”,
+web runs unit tests and a separate `test:smoke` against a running server;
+mobile/validation-schemas test scripts currently say “no tests yet”,
 and lint scripts currently perform TypeScript checks. A successful placeholder
 or a skipped integration suite is not passing runtime coverage.
 
@@ -134,7 +135,8 @@ Report unavailable checks explicitly.
   A reader of a document must see only what is valid now. When a versioned doc
   (Doc ID + `Хувилбар`) changes in substance:
   - bump its version: MINOR for added or amended content, MAJOR for a
-    restructure, none for typo-level fixes;
+    restructure, none for typo-level fixes. Only batch version changes during
+    an explicitly authorized period (D-33 §14);
   - add one short row to its change-history table (`Өөрчлөлтийн түүх` /
     Changelog): version, date, a one-line summary and the source decision;
   - rewrite the changed requirement, decision reference or contract in place.

@@ -3,12 +3,10 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { createClient } from '@/lib/supabase/client';
+import { signInAdmin } from '@/app/login/actions';
 import { inputClass, primaryButtonClass } from './auth-card';
 
-// UC-A-001 — email + password sign-in. Session cookies are set by
-// @supabase/ssr; GoTrue issues 15-min access + 7-day rotating refresh.
-export function LoginForm({ next = '/' }: { next?: string }) {
+export function LoginForm({ next }: { next?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -19,15 +17,19 @@ export function LoginForm({ next = '/' }: { next?: string }) {
     e.preventDefault();
     setPending(true);
     setError(null);
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setPending(false);
-    if (error) {
-      setError('И-мэйл эсвэл нууц үг буруу байна');
-      return;
+    try {
+      const result = await signInAdmin(email, password, next);
+      if ('destination' in result) {
+        router.push(result.destination);
+        router.refresh();
+      } else {
+        setError(result.error);
+      }
+    } catch {
+      setError('Нэвтэрч чадсангүй. Дахин оролдоно уу.');
+    } finally {
+      setPending(false);
     }
-    router.push(next);
-    router.refresh();
   }
 
   return (
@@ -52,10 +54,7 @@ export function LoginForm({ next = '/' }: { next?: string }) {
       <button type="submit" disabled={pending} className={primaryButtonClass}>
         {pending ? 'Нэвтэрч байна…' : 'Нэвтрэх'}
       </button>
-      <div className="flex justify-between text-xs text-[var(--muted)]">
-        <Link href="/signup" className="hover:text-[var(--act)]">
-          Бүртгүүлэх
-        </Link>
+      <div className="text-xs text-[var(--muted)]">
         <Link href="/reset-password" className="hover:text-[var(--act)]">
           Нууц үг мартсан?
         </Link>

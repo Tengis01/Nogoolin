@@ -6,8 +6,8 @@ translation_tier: reviewed
 title: Nogoolin — тойм ба локал орчин
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-25
+next_review: 2027-01-08
 ---
 
 # Nogoolin
@@ -17,6 +17,7 @@ next_review: 2026-12-21
 Монголын зах зээлд зориулсан шашны бүтээгдэхүүний премиум каталог платформ:
 нийтийн web каталог, админ панел ба REST API. Хэрэглэгч бүртгэлгүйгээр бүтээгдэхүүн
 үзэж, хүсэлт илгээнэ; зөвхөн админ нэвтэрнэ (D-16).
+Зочны захиалга ба хүргэлт нээлтэд шаардлагатай. Энэ хувилбарт идэвхжээгүй (D-18, D-35).
 
 > 📚 **Баримтыг түрүүлж бичдэг төсөл.** Бүх тодорхойлолт [`docs/`](docs/)-д байна.
 > Баримтын бүртгэл [`docs/README.md`](docs/README.md) болон одоогийн roadmap
@@ -65,7 +66,8 @@ Root script (repo-ийн root-оос ажиллуулна; `apps/mobile` орд�
 |---|---|
 | `pnpm type-check` | Web, API, validation-schemas-д `tsc --noEmit` (`shared-types`-д script байхгүй) |
 | `pnpm lint` | Одоохондоо ижил TypeScript шалгалт (тусдаа linter байхгүй) |
-| `pnpm test` | API integration тест (локал Supabase-гүй бол алгасна); бусад package «no tests yet» хэвлэнэ |
+| `pnpm test` | Вебийн нэгж тест (CI дээр Node 24); API интеграцын тестэд локал Supabase хэрэгтэй |
+| `pnpm --filter @nogoolin/web test:smoke` | Веб сервер болон каталогийн API ажиллаж байх шаардлагатай |
 | `pnpm build` | Production build |
 | `pnpm run docs` | TypeDoc site-ийг `site/`-д үүсгэнэ ([Docs CI](docs/README.md#docs-ci)) |
 

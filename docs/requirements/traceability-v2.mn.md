@@ -1,17 +1,17 @@
 ---
 owner: "@Tengis01"
 cadence: release
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-25
 next_review: 2027-01-31
 lang: mn-Cyrl
 translation_of: docs/requirements/traceability-v2.md
-source_commit: b12e7426eb577a771c5787ae830c605f67d9e28d
+source_commit: 65bbdbc22f04e02c0afee451d2fbfe00dd3a985b
 translation_tier: raw
 ---
 
 # Мөрдөх боломж (traceability) v2
 
-**Баримтын ID:** REQ-02 · **Хувилбар:** v2.8 ноорог · **Огноо:** 2026-12-07 · **Хариуцагч (owner):** Тэнгис
+**Баримтын ID:** REQ-02 · **Хувилбар:** v2.9 ноорог · **Огноо:** 2026-12-25 · **Хариуцагч (owner):** Тэнгис
 
 Энэ хүснэгт [SRS v2](srs-v2.md)-ийн leaf шаардлага бүрийг эх, архитектур/ADR, код, тесттэй холбоно. Энэ нь G4-ийн суурь ([зорилго](../project/project-goals.md#g4--чанар-ба-traceability)).
 
@@ -26,6 +26,7 @@ translation_tier: raw
 
 | Хувилбар | Огноо | Өөрчлөлт | Эх |
 |---|---|---|---|
+| v2.9 | 2026-12-25 | FR-INQ-350, онцлох барааны тест, нээлтийн захиалга ба хүргэлтийн холбоосууд | D-18, D-19, D-33, D-35 |
 | v2.8 | 2026-12-07 | SRS v2.8: хасагдсан 42 leaf-ийн мөрийг хассан (Won't 29, D-16 13); FR-AUTH-150-ийн Код/Эх | D-16, D-17 |
 | v2.7 | 2026-11-08 | SRS v2.7: FR-WISH ач холбогдол | D-14 |
 | v2.6 | 2026-11-08 | SRS v2.6: FR-ORD, FR-SET-150…240, FR-ADM-350…640, FR-PUB-180…620 мөр | D-12, D-13 |
@@ -43,7 +44,7 @@ translation_tier: raw
 | FR-AUTH-210 | Must | P0 FR-AUTH-005 | ADR-007 | backend/api/src/hooks/auth.ts | backend/api/tests/inquiry-cart.integration.test.ts | бичсэн, DB-гүй бол алгасна |
 | FR-AUTH-220 | Must | P0 FR-AUTH-006 | ADR-005 | supabase/config.toml | төлөвлөсөн | ажиллуулаагүй |
 | FR-AUTH-230 | Must | P0 FR-AUTH-011 | — | apps/web/src/components/auth/signout-button.tsx | төлөвлөсөн | ажиллуулаагүй |
-| FR-AUTH-310 | Must | P0 FR-AUTH-008 | ADR-002 | supabase/migrations/20260716154417_init_schema.sql | төлөвлөсөн | ажиллуулаагүй |
+| FR-AUTH-310 | Must | P0 FR-AUTH-008 | ADR-002, D-33 | supabase/migrations/20260716154417_init_schema.sql | төлөвлөсөн | ажиллуулаагүй |
 | FR-AUTH-320 | Must | P0 FR-AUTH-009 | 08-security §5.5 | backend/api/src/hooks/auth.ts | backend/api/tests/api.integration.test.ts | бичсэн, DB-гүй бол алгасна |
 | FR-AUTH-330 | Must | код | — | apps/web/src/app/admin/layout.tsx | төлөвлөсөн | ажиллуулаагүй |
 | FR-AUTH-340 | Must | P0 FR-AUTH-010 | 08-security §6 | supabase/migrations/20260716154420_rls_policies.sql | төлөвлөсөн | ажиллуулаагүй |
@@ -56,13 +57,14 @@ translation_tier: raw
 | FR-INQ-170 | Must | код | — | apps/web/src/components/public/inquiry-form.tsx | төлөвлөсөн | ажиллуулаагүй |
 | FR-INQ-310 | Must | P0 FR-INQ-004; v1.0 FR-07 | — | backend/api/src/controllers/admin/inquiry.controller.ts | backend/api/tests/inquiry-cart.integration.test.ts | бичсэн, DB-гүй бол алгасна |
 | FR-INQ-320 | Should | P0 FR-INQ-006; v1.0 FR-08 | — | backend/api/src/repositories/supabase/inquiry.repository.ts | backend/api/tests/inquiry-cart.integration.test.ts (огнооны шүүлтүүр төлөвлөсөн) | хэсэгчлэн |
-| FR-INQ-330 | Must | P0 FR-INQ-005; v1.0 FR-09 | — | backend/api/src/services/inquiry.service.ts | backend/api/tests/inquiry-cart.integration.test.ts | бичсэн, DB-гүй бол алгасна |
+| FR-INQ-330 | Must | P0 FR-INQ-005; v1.0 FR-09 | D-33 | backend/api/src/services/inquiry.service.ts | backend/api/tests/inquiry-cart.integration.test.ts | хэсэгчлэн |
 | FR-INQ-340 | Could | project-goals G2 | — | — | төлөвлөсөн | ажиллуулаагүй |
-| FR-AUD-110 | Must | P0 FR-AUD-001 | D-13 | backend/api/src/services/product.service.ts | төлөвлөсөн | ажиллуулаагүй |
+| FR-INQ-350 | Should | D-33 | D-33 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-AUD-110 | Must | P0 FR-AUD-001 | D-13, D-33 | backend/api/src/services/product.service.ts | төлөвлөсөн | хэсэгчлэн |
 | FR-AUD-120 | Must | P0 FR-AUD-002 | 04-er §3.11 | supabase/migrations/20260716154417_init_schema.sql | төлөвлөсөн (үзлэг) | ажиллуулаагүй |
-| FR-AUD-130 | Must | P0 FR-AUD-003 | 08-security §6.12 | supabase/migrations/20260716154420_rls_policies.sql, 20261030120000_explicit_table_grants.sql | төлөвлөсөн (grant-ийн үзлэг хийсэн) | ажиллуулаагүй |
+| FR-AUD-130 | Must | P0 FR-AUD-003 | 08-security §6.12, D-33 | supabase/migrations/20260716154420_rls_policies.sql, 20261030120000_explicit_table_grants.sql | төлөвлөсөн (grant-ийн үзлэг хийсэн) | хэсэгчлэн |
 | FR-AUD-140 | Should | P0 FR-AUD-004 | — | — | төлөвлөсөн | ажиллуулаагүй |
-| FR-AUD-150 | Must | P0 FR-AUD-005 | ADR-002, D-13 | — | төлөвлөсөн | ажиллуулаагүй |
+| FR-AUD-150 | Must | P0 FR-AUD-005 | ADR-002, D-13, D-18, D-35 | — | төлөвлөсөн | ажиллуулаагүй |
 | FR-AUD-160 | Should | код (UC-ADM-011) | — | backend/api/src/hooks/auth.ts | төлөвлөсөн | ажиллуулаагүй |
 | NFR-SEC-110 | Must | P0 NFR-SEC-001 | 09-deployment | backend/api/src/plugins/helmet.ts | төлөвлөсөн | ажиллуулаагүй |
 | NFR-SEC-120 | Should | P0 NFR-SEC-012 | 08-security §3 | — | төлөвлөсөн | ажиллуулаагүй |
@@ -94,7 +96,7 @@ translation_tier: raw
 | FR-CAT-110 | Must | FR-CAT-001 | ADR-007 | `backend/api/src/services/category.service.ts` | `backend/api/tests/api.integration.test.ts` | тест байгаа (локал DB-гүй бол алгасна) |
 | FR-CAT-120 | Must | FR-CAT-002 | ADR-007 | `backend/api/src/controllers/admin/category.controller.ts` | `api.integration.test.ts` | тест байгаа |
 | FR-CAT-130 | Must | FR-CAT-003 | ADR-005 | `backend/api/src/repositories/supabase/category.repository.ts` | төлөвлөсөн | төлөвлөсөн |
-| FR-CAT-131 | Should | FR-CAT-003 | — | — | төлөвлөсөн | төлөвлөсөн |
+| FR-CAT-131 | Should | FR-CAT-003 | D-33 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-CAT-140 | Should | FR-CAT-004 | — | `category.service.ts` | `api.integration.test.ts` | тест байгаа |
 | FR-CAT-150 | Must | FR-CAT-005 | — | `backend/api/src/lib/slug.ts`, `packages/validation-schemas/src/common.ts` | `api.integration.test.ts` | тест байгаа |
 | FR-CAT-160 | Should | FR-CAT-006 | — | `category.repository.ts` | төлөвлөсөн | төлөвлөсөн |
@@ -127,7 +129,7 @@ translation_tier: raw
 | FR-MEDIA-150 | Must | FR-MEDIA-006 | — | `media.controller.ts` | `api.integration.test.ts` | тест байгаа |
 | FR-MEDIA-160 | Must | FR-MEDIA-009 | — | `media.service.ts` | төлөвлөсөн | үзлэг хүлээгдэж буй |
 | FR-PUB-110 | Must | FR-PUB-001 | ADR-006 | `apps/web/src/app/products/(list)/page.tsx` | төлөвлөсөн | төлөвлөсөн |
-| FR-PUB-120 | Must | FR-PUB-002/008 | D-12 | `apps/web/src/components/public/category-chips.tsx` | төлөвлөсөн | төлөвлөсөн |
+| FR-PUB-120 | Must | FR-PUB-002/008 | D-12, D-33 | `apps/web/src/components/public/category-chips.tsx` | төлөвлөсөн | хэсэгчлэн |
 | FR-PUB-130 | Must | FR-PUB-005 | D-12 | `category-chips.tsx` | төлөвлөсөн | төлөвлөсөн |
 | FR-PUB-140 | Must | FR-PUB-014 | — | `product.service.ts` | `api.integration.test.ts` | тест байгаа |
 | FR-PUB-150 | Must | WF-LIST-06 | — | `(list)/page.tsx` | төлөвлөсөн | төлөвлөсөн |
@@ -142,10 +144,10 @@ translation_tier: raw
 | FR-PUB-230 | Must | UC-G-004 | — | `apps/web/src/app/products/[slug]/not-found.tsx` | төлөвлөсөн | төлөвлөсөн |
 | FR-PUB-250 | Should | D-09 | D-09 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PUB-260 | Could | D-09 | D-09 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-PUB-310 | Must | FR-PUB-006 | D-08 | `apps/web/src/app/page.tsx` (түр орлуулга) | төлөвлөсөн | төлөвлөсөн |
-| FR-PUB-320 | Should | WF-HOME-01 | D-01, D-08 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-PUB-310 | Must | FR-PUB-006 | D-08, D-33 | `apps/web/src/components/public/home-catalog.tsx` | `apps/web/tests/featured.test.mjs` | хэсэгчлэн |
+| FR-PUB-320 | Should | WF-HOME-01 | D-01, D-08, D-33 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PUB-410 | Must | FR-PUB-009 | ADR-002, D-13 | `backend/api/src/controllers/settings.controller.ts` | төлөвлөсөн | төлөвлөсөн |
-| FR-PUB-420 | Must | FR-PUB-010, FR-SET-005 | ADR-002, D-13 | (хүргэлт/төлбөрийн UI байхгүй) | төлөвлөсөн (үзлэг) | үзлэг хүлээгдэж буй |
+| FR-PUB-420 | Must | FR-PUB-010, FR-SET-005 | D-18, D-19, D-35 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PUB-430 | Must | D-13 | D-13 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PUB-610 | Could | D-12, D-13 | D-12, WF-MO-01 | — | төлөвлөсөн (үзүүлэх) | төлөвлөсөн |
 | FR-PUB-620 | Should | D-12, D-13 | D-12 | — | төлөвлөсөн | төлөвлөсөн |
@@ -159,7 +161,7 @@ translation_tier: raw
 | FR-ADM-350 | Should | D-09, D-13 | D-09, D-13 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-ADM-400 | Must | FR-ADM-005 | — | `apps/web/src/components/admin/category-table.tsx` | төлөвлөсөн | төлөвлөсөн |
 | FR-ADM-510 | Should | D-13 | D-13 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ADM-520 | Should | D-13 | ADR-002, D-13 | — | төлөвлөсөн (үзлэг) | төлөвлөсөн |
+| FR-ADM-520 | Should | D-18, D-35 | FR-SET-240 | — | төлөвлөсөн (үзлэг) | төлөвлөсөн |
 | FR-ADM-610 | Should | D-13 | D-13 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-ADM-620 | Should | D-13 | D-13, D-14, NFR-SEC-500 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-ADM-630 | Should | D-13 | D-13 | — | төлөвлөсөн | төлөвлөсөн |
@@ -170,41 +172,41 @@ translation_tier: raw
 | FR-SET-110 | Must | FR-SET-001 | ADR-002, ADR-011 | `supabase/migrations/20260716154417_init_schema.sql` | төлөвлөсөн (үзлэг) | үзлэг хүлээгдэж буй |
 | FR-SET-120 | Must | FR-SET-002 | ADR-002 | `supabase/migrations/20260716154422_seed_system_settings.sql` | төлөвлөсөн | төлөвлөсөн |
 | FR-SET-130 | Must | FR-SET-003 | ADR-005, D-13 | `supabase/migrations/20260716154420_rls_policies.sql` | төлөвлөсөн | төлөвлөсөн |
-| FR-SET-150 | Must | D-13 | D-13, D-14 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-SET-210 | Must | FR-SET-004, FR-ORD-008 | ADR-002, D-13 | (захиалгын route байхгүй) | төлөвлөсөн | хэсэгчлэн |
+| FR-SET-150 | Must | D-13 | D-13, D-14, D-18, D-35 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-SET-210 | Must | FR-SET-004, FR-ORD-008 | FR-SET-230, FR-SET-240 | (захиалгын route байхгүй) | төлөвлөсөн | төлөвлөсөн |
 | FR-SET-220 | Must | RLS review | ADR-002, ADR-005 | `rls_policies.sql`, `20261030120000_explicit_table_grants.sql` | backend/api/tests/rls.integration.test.ts | тэнцсэн (локал, 2026-10-30) |
 | FR-SET-230 | Must | D-13 | D-13, NFR-MAINT-110 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-SET-240 | Must | D-13 | ADR-002, D-13 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-110 | Should | FR-ORD-001; D-12, D-13 | ADR-002, D-12, D-13 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-111 | Should | D-13 | D-13 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-120 | Should | FR-ORD-002; D-13 | ADR-002, D-12, D-13, D-14 | `init_schema.sql` (migration шаардлагатай) | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-130 | Should | FR-ORD-003; D-13 | ADR-002, D-12, D-13 | `init_schema.sql` | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-140 | Should | FR-ORD-004; D-13 | ADR-002, D-12, D-13 | `init_schema.sql` (enum migration шаардлагатай) | төлөвлөсөн | төлөвлөсөн |
+| FR-SET-240 | Must | D-18, D-35 | FR-SET-210, FR-SET-230 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-110 | Should | D-16, D-18, D-35 | FR-SET-240 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-111 | Should | D-13, D-18 | FR-ORD-180, FR-ORD-310 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-120 | Should | FR-ORD-002; D-13 | D-16, D-18, D-19, D-35 | `init_schema.sql` (migration шаардлагатай) | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-130 | Should | FR-ORD-003; D-13 | FR-ORD-190 | `init_schema.sql` | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-140 | Should | FR-ORD-004; D-18 | D-19, D-35 | `init_schema.sql` (enum migration шаардлагатай) | төлөвлөсөн | төлөвлөсөн |
 | FR-ORD-150 | Should | D-12, D-13 | D-12, D-13 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-160 | Should | D-10, D-12, D-13 | D-10, D-13 | `packages/validation-schemas/src/common.ts` (`phoneSchema`) | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-160 | Should | D-10, D-12, D-13 | D-18, FR-ORD-180 | `packages/validation-schemas/src/common.ts` (`phoneSchema`) | төлөвлөсөн | төлөвлөсөн |
 | FR-ORD-170 | Should | D-12, D-13, D-14; NIST SP 800-63B-4, OWASP | D-13, D-14 (SMS gateway шийдэгдээгүй; боломжит сонголт verify.mn) | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-171 | Should | D-13, D-14; NIST SP 800-63B-4, OWASP | D-13, D-14 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-180 | Should | D-12, D-13 | ADR-002, D-13 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-190 | Should | D-13 | D-13 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-171 | Should | D-13, D-14; NIST SP 800-63B-4, OWASP | D-13, D-14, D-33 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-180 | Must | D-18 | D-19, D-35 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-190 | Should | D-13, D-18 | FR-ORD-180 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-ORD-210 | Should | FR-ORD-005; D-13 | ADR-002, D-12, D-13 | `rls_policies.sql` | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-230 | Should | D-13 | D-13, D-14 (SMS gateway шийдэгдээгүй; боломжит сонголт verify.mn) | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-240 | Should | D-13 | D-13, D-14 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-230 | Should | D-13 | D-14, D-19 (очиж авахыг батлаагүй; SMS gateway шийдэгдээгүй, нэр дэвшигч verify.mn) | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-240 | Should | D-13 | D-14, D-18, D-19, D-33 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-ORD-300 | Should | FR-ORD-007; D-13 | ADR-002, D-12, D-13 | `rls_policies.sql` | төлөвлөсөн | хэсэгчлэн |
 | FR-ORD-310 | Should | D-12, D-13 | D-13, NFR-SEC-320 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-ORD-320 | Should | D-13 | D-13, D-14 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-ORD-320 | Should | D-13 | D-14, D-18, D-33, FR-ORD-140 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PWA-110 | Must | D-11 | D-11 | — | төлөвлөсөн (үзлэг) | төлөвлөсөн |
 | FR-PWA-120 | Should | D-11 | D-11 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PWA-130 | Could | D-11 | D-11 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PWA-210 | Must | D-11 | D-11 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PWA-220 | Must | D-11 | D-11 | — | төлөвлөсөн | төлөвлөсөн |
-| FR-PWA-230 | Should | D-11 | D-11 | — | төлөвлөсөн | төлөвлөсөн |
+| FR-PWA-230 | Should | D-11 | D-11, D-33 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PWA-240 | Should | D-11 | D-11 | — | төлөвлөсөн | төлөвлөсөн |
 | FR-PWA-250 | Must | D-11, FR-INQ-170 | D-11 | — | төлөвлөсөн | төлөвлөсөн |
 | NFR-SEO-110 | Must | NFR-SEO-001 | ADR-006 | `apps/web/src/app/products/[slug]/page.tsx` | төлөвлөсөн | төлөвлөсөн |
 | NFR-SEO-120 | Must | NFR-SEO-002 | ADR-006 | `[slug]/page.tsx` | төлөвлөсөн | төлөвлөсөн |
 | NFR-SEO-130 | Must | NFR-SEO-003 | ADR-006 | `[slug]/page.tsx` | төлөвлөсөн | төлөвлөсөн |
-| NFR-SEO-140 | Must | NFR-SEO-004 | ADR-006 | `(list)/page.tsx`, `[slug]/page.tsx` | төлөвлөсөн | хэсэгчлэн |
-| NFR-SEO-210 | Must | NFR-SEO-005 | ADR-006 | `apps/web/src/app/sitemap.ts` | төлөвлөсөн | төлөвлөсөн |
+| NFR-SEO-140 | Must | NFR-SEO-004 | ADR-006, D-33 | `(list)/page.tsx`, `[slug]/page.tsx` | төлөвлөсөн | хэсэгчлэн |
+| NFR-SEO-210 | Must | NFR-SEO-005 | ADR-006, D-33 | `apps/web/src/app/sitemap.ts` | төлөвлөсөн | хэсэгчлэн |
 | NFR-SEO-220 | Must | NFR-SEO-006 | — | `apps/web/src/app/robots.ts` | төлөвлөсөн (үзлэг) | үзлэг хүлээгдэж буй |
 | NFR-SEO-310 | Must | NFR-SEO-007 | ADR-006 | server component-ууд | төлөвлөсөн | төлөвлөсөн |
 | NFR-SEO-320 | Must | NFR-SEO-008 | — | `slug.ts` | төлөвлөсөн (үзлэг) | үзлэг хүлээгдэж буй |
@@ -267,8 +269,8 @@ translation_tier: raw
 | NFR-MAINT-120 | Must | NFR-MAIN-002 | ADR-008 | `*/package.json` `lint` | CI `pnpm lint` | энэ review-д ажиллуулаагүй |
 | NFR-MAINT-130 | Must | NFR-MAIN-003 | ADR-008 | `packages/validation-schemas` | төлөвлөсөн (үзлэг) | гүйцэтгээгүй |
 | NFR-MAINT-140 | Must | NFR-SCA-002 | ADR-005 | `supabase/migrations/20260716154417_init_schema.sql` | төлөвлөсөн (үзлэг) | гүйцэтгээгүй |
-| NFR-MAINT-150 | Must | NFR-SCA-003 | ADR-002 | `backend/api/src/services/settings.service.ts` | төлөвлөсөн | гүйцэтгээгүй |
-| NFR-MAINT-210 | Should | NFR-MAIN-004 | — | git түүх | төлөвлөсөн | унаж байгаа (мэдэгдэж буй) |
+| NFR-MAINT-150 | Must | NFR-SCA-003 | D-18, D-35, FR-SET-240 | `backend/api/src/services/settings.service.ts` | төлөвлөсөн | гүйцэтгээгүй |
+| NFR-MAINT-210 | Should | NFR-MAIN-004 | D-33 | git түүх | төлөвлөсөн | унаж байгаа (мэдэгдэж буй) |
 | NFR-MAINT-220 | Must | NFR-MAIN-007 | ADR-011 | `supabase/migrations/` | төлөвлөсөн | гүйцэтгээгүй |
 | NFR-MAINT-230 | Must | NFR-MAIN-008 | — | `.env.example` | төлөвлөсөн | шалгаагүй |
 | NFR-MAINT-310 | Must | NFR-MAIN-005 | ADR-010 | `.github/workflows/*.yml` | төлөвлөсөн (үзлэг) | гүйцэтгээгүй |
@@ -280,12 +282,12 @@ translation_tier: raw
 | NFR-MAINT-440 | Should | F-12 | — | `apps/web/src/components/public` | төлөвлөсөн | хэрэгжүүлээгүй |
 | NFR-MAINT-450 | Must | G4 | — | `docs/requirements/traceability-v2.md` | төлөвлөсөн (шинжилгээ) | гүйцэтгээгүй |
 | NFR-MAINT-460 | Should | D-12, D-13 | D-08, D-13 (v4-ийн `--act`-ийг өөрчилнө) | — | төлөвлөсөн (үзлэг) | төлөвлөсөн |
-| NFR-COMP-100 | Must | NFR-COM-001 | — | — | төлөвлөсөн | шалгаагүй |
+| NFR-COMP-100 | Must | NFR-COM-001 | D-33 | — | төлөвлөсөн | шалгаагүй |
 | NFR-COMP-200 | Must | NFR-COM-002 | D-08, D-13 | — | төлөвлөсөн | шалгаагүй (production) |
 | NFR-COMP-410 | Must | NFR-COM-005 | ADR-003 | `backend/api/src` | төлөвлөсөн | шалгаагүй |
 | NFR-COMP-420 | Must | NFR-COM-006 | — | `backend/api/src` | төлөвлөсөн | шалгаагүй |
 | NFR-COMP-500 | Must | FR-3D-006 | — | `hero-intro.tsx:26` | төлөвлөсөн | гүйцэтгээгүй |
-| NFR-COMP-600 | Must | D-11 | D-11 | — | төлөвлөсөн (үзүүлэх) | төлөвлөсөн |
+| NFR-COMP-600 | Must | D-11 | D-11, D-33 | — | төлөвлөсөн (үзүүлэх) | төлөвлөсөн |
 | NFR-PORT-110 | Must | NFR-MAIN-006 | ADR-009 | `backend/api/Dockerfile` | CI `docker-build` | энэ review-д ажиллуулаагүй |
 | NFR-PORT-120 | Should | ADR-011 | ADR-011 | — | төлөвлөсөн | шалгаагүй |
 | NFR-PORT-130 | Must | NFR-MAIN-008 | — | `next.config.ts` | төлөвлөсөн (үзлэг) | шалгаагүй |

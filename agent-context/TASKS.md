@@ -10,6 +10,199 @@
 
 *(empty)*
 
+## Version batch close (D-33 §14, owner 2026-12-25)
+
+Verify REQ-01/REQ-02 v2.9 and PRJ-02 v0.4 against the register and translations before publication.
+
+## Next — Release planning · 2026-12-17 (analysis first, not implementation)
+
+Start Q-01 now as a planning priority alongside DOC-01. Use its draft measures in the other reviews, then refine thresholds from evidence. For every review: cite current files/lines, distinguish observed vs planned, rank fixes by impact, effort and release risk, and return open decisions to Тэнгис. No prototype experiment, publication, installation, infrastructure or auth changes in this batch.
+
+### Q-01 — Quality and international testing strategy (highest priority, D-27)
+
+- [ ] Establish scope: catalog, admin, API, data, PWA and guest pickup where enabled. Compare `docs/requirements/srs-v2.md`, `traceability-v2.md`, existing QA protocols, actual tests and CI to the ISO/IEC 25010:2023 product quality model. Classifying NFRs is not verification. Map every characteristic, justify exclusions and mark gaps where the full text is unavailable.
+- [ ] Evaluate the relevant ISO/IEC 2502x measurement and 2504x evaluation documents and ISO/IEC/IEEE 29119 test processes, documentation and techniques. Verify applicable editions and compatibility with the 2023 model. Recommend the minimum useful subset for a solo project vs a formal assessment, including maintenance effort.
+- [ ] Build an evidence matrix: quality characteristic → risk → requirement ID → metric/unit → baseline and target → environment/data → test ID → owner/frequency → evidence → result and residual risk. Separate project targets from standard requirements. Start with catalog latency under load, admin access denial, pickup duplicate prevention, restore testing, accessibility and private-cache exclusion.
+- [ ] Define risk-based unit, API/DB integration, browser, usability, performance, security and recovery checks. Split PR, scheduled and pre-release gates; specify test data isolation, defect severity, retest, evidence retention and who can accept exceptions. Skips, placeholders and missing evidence are not passes. Propose a sample release report with unmeasured fields left open.
+- [ ] Research lawful full-text access: ISO/IEC, Mongolian national adoption and standards body, university/library or institutional licence vs purchase. For each record edition, source/date, cost, permitted readers, quotation/redistribution limits and whether purchase is actually required for the intended use. Do not buy or publish standard text.
+- [ ] Distinguish internal alignment, self-declaration, independent test report, product certification and accreditation of the evaluating body. Check whether a relevant scheme actually covers this software and edition, local/international providers and their accredited scope, contractual need, evidence, fees, lead time and renewal. If none is verified, say so. Give safe wording for thesis, portal and release notes at each evidence level.
+- [ ] Deliver a decision memo comparing internal QA / external evaluation / formal scheme if available, with cost, credibility, gaps, a recommended route and explicit owner approval points. Close only with a traceable test plan, release checklist and access/assessment recommendation.
+
+### DOC-01 — Docs portal: grow with the product, `docs.<domain>` at launch (D-34, D-25)
+
+The GitLab Pages portal (ICSI438 repo `site/`: `site/build/portal.py`, `site/portal/mkdocs.yml`, `overrides/`;
+MkDocs Material, approved v2 design, green header banner with folder path, MN/EN, version switcher; root job
+`site-portal` in `.gitlab-ci.yml`) becomes the official Nogoolin docs site. Keep its style and banner template.
+
+Before steps 2–4, expand the inventory into a review for the owner:
+
+- [ ] Compare generated sidebar, actual Pages content and canonical documents. For every entry record audience, task, currentness, duplication, public suitability and MN/EN status. Recommend keep / rename / regroup / merge / course-only / restrict, with reasons. Identify missing guides. Hiding a sidebar link does not remove a page from the build, search or direct URLs.
+- [ ] Propose a navigation tree and mobile/desktop improvements. Walk through finding a product guide, resolving an admin issue and locating an API reference. Review search, breadcrumbs, keyboard focus, contrast, version/language switching, missing translations and stale examples. Preserve the approved visual identity and original coursework.
+- [ ] Deliver prioritized findings and before/after navigation for approval. Then schedule MN/EN completion by page, terminology review, parity checks and an update owner per release. Launch gate: required guides reviewed in both languages, no unintended public content, no broken critical journeys; report untested live checks separately.
+
+1. [ ] Inventory: what the portal builds today (pages, nav, MN/EN coverage, version list, broken links), and what
+       is ICSI438-only (seminar pages, prototypes) vs product docs. Output: short gap list for the owner.
+2. [ ] Decide with the owner where the portal source should live long-term (stay in ICSI438 `site/`, or move the
+       build into Nogoolin so product releases rebuild it). Ask; do not move by assumption.
+3. [ ] Improve to product level: user-facing start page (what Nogoolin is, user guide, admin guide), stable nav,
+       search, current-only content (D-17), all Active docs present, EN where it exists, link check green.
+4. [ ] Launch prep (PH7, owner go only): `docs.<product domain>` hosting (custom domain on GitLab Pages or the
+       product host), DNS/HTTPS, `site_url`, redirects from the gitlab.io URL. Domain not chosen.
+- Check: Pages pipeline green; `mkdocs build` no warnings that matter; lychee 0 broken; MN/EN switch works.
+
+### ADMIN-01 — Make daily store work easier (plan before admin prototype)
+
+- [ ] Compare current web admin, Prototype E admin and SRS by task, not just screen. Map a day: unanswered inquiries, stock/price/photo edits, category visibility, pickup preparation when enabled, failed notifications and settings. Identify repeated typing, unnecessary clicks and costly mistakes.
+- [ ] Propose a dashboard ordered by work needing action, with drill-down to filtered lists. For each count define source, freshness, empty/error state and next action. Compare search, saved filters, safe bulk edits and mobile shortcuts. Avoid decorative charts and exposing personal data.
+- [ ] Deliver navigation, prioritized workflows, low-fidelity layouts and acceptance scenarios. Compare time, steps and error recovery against baseline; include confirmation, authorization, audit and concurrent edits. Keep disabled ordering distinct from an empty queue. Review with owner before building.
+
+### ARCH-01 — Capacity and deployment options at 1,000 / 2,000 users
+
+- [ ] D-28: evaluate one cloud VM with Next.js, Fastify and native PostgreSQL first. Price 1/3 months in MNT, extendable: VM, image storage, off-site backups, egress, monitoring and operator time. Compare managed alternatives on equivalent scope; charge subscriptions only where used. Separate migration effort from recurring costs.
+- [ ] Before a switch, inventory Supabase client queries/RPCs, roles, auth identity in RLS, admin sessions (AUTH-01), image URLs and storage policies. Test replacements, data and file migration, access denial, audit continuity and rollback on synthetic data. Preserve existing migrations and local development until approved.
+- [ ] Keep DB private, use least privilege, patch and monitor the host. Define acceptable data loss and downtime; rehearse restoring encrypted off-site DB and image backups to a clean VM. Measure recovery time and verify stock and image consistency. A single VM is a shared failure point.
+- [ ] POS-01: compare continued cloud vs isolated mini PC vs shared cashier hardware over 12/36 months in MNT including equipment, UPS, power, upload/backup ISP, backups, egress, maintenance and downtime. Measure latency from Mongolia, seasonal spikes alongside cashier operations, isolation and offline recovery. No automatic move when hardware arrives.
+
+**Launch risk — Tsagaan Sar (owner, 2026-12-17).** Annual in-store sales and staff workload peak before the holiday. First web traffic is unknown; 1,000/2,000 are test scenarios, not forecasts. Plan against 2027-02-07 provisionally. Reconcile the owner's recalled 2027-01-27 target with PH7's 2027-01-29 deadline (`docs/project/roadmap.md:145`); no date change approved.
+
+- [ ] Before PH6 exit, estimate low / likely / burst demand from available aggregate busiest-hour store counts, planned social reach, click-through ranges and requests per visit. Do not equate sales to web visits. Test cold and warm catalog/image loads alongside admin updates and inquiries; NFR-PERF-510 alone is not a peak test.
+- [ ] Compare initial API CPU/RAM tiers with separate web/CDN, egress, DB connections and cost limits. Record tested safe throughput, headroom, resize time, alert thresholds and rollback. Rehearse a limited rollout before promotion. Keep ordering off by default; test static intro fallback, contact details and staff triage if inquiries outpace replies. Assign monitoring and pause criteria before launch.
+
+- [ ] Inspect `docs/architecture/`, Fastify modules, web, DB queries/indexes, storage, session/OTP state and deployment configuration. Trace catalog, inquiry and pickup requests. Verify layered vs modular boundaries, coupling and shared state from code; do not assume a modular monolith or deployed services.
+- [ ] Separate daily visitors from simultaneous sessions and active requests. Model both audience sizes with traffic mix, think time, peak bursts, image traffic, cache state and DB pool limits. Specify reproducible local/staging ramp, spike, sustained and recovery tests, abort limits and synthetic data. No production load or real SMS. Record p50/p95/p99, throughput, errors, saturation and cost; label estimates separately from measurements.
+- [ ] Compare a tuned monolith, CDN/query improvements, stateless replicas, Redis for demonstrated shared-state/cache needs, workers and Kubernetes only if justified. Include cache invalidation, private/admin exclusions, failure modes, backup/restore, observability, rollback, cost and solo operations. Deliver current bottlenecks, smallest fixes first, measurable scale triggers and a reversible deployment roadmap. No capacity guarantee before tests.
+
+### POS-01 — In-store cashier integration (exploration only, not launch scope)
+
+- [ ] Owner is considering a cashier workstation linked to admin, in-store sales and printing receipts without VAT. Confirm business tax status and applicable official receipt/eBarimt obligations before specifying output; distinguish an internal sales slip from a fiscal receipt. No hardware, exemption, implementation or purchase decided.
+- [ ] Compare existing POS integration vs a separate cashier view with limited permissions. Cover barcode lookup, one stock ledger for store/pickup, last-unit conflicts, refunds, reprints without duplicate sales, daily reconciliation, offline recovery and continued store operation during web outages. Return trade-offs and cost for owner review; do not couple PH7 to POS.
+
+### POS-02 — M Business Plus / Ontime: integration and hosting feasibility (ARCH-01, POS-01)
+
+Owner's leading candidate, not a purchase decision: ~200,000₮/month for 36 months, reportedly with Ontime preinstalled and a customer-facing chip reader. [M Business Plus](https://m-business.mn/) lists dual-screen Duo at 199,000₮/month for 36 months, no down payment, base fee waived at 50 million ₮ monthly eligible card/M Pay/QPay turnover. Verify exact SKU, software vendor, reader, eligibility and ownership in writing. Do not count the terminal as a server yet.
+
+- [ ] Obtain model datasheet: CPU/architecture, RAM, storage/endurance, ports, dual displays, card reader, printer, OS/version, device management, updates, third-party app/service rights, 24/7 operation and warranty. Ask whether vendor and bank explicitly permit a public web workload isolated from payments. No approval or isolation → keep it cashier-only.
+- [ ] Request supported Ontime API/webhook/export documentation, sandbox access terms, pricing and data ownership/exit options. Map SKU/variant, stock, sale, refund and pickup events to Nogoolin. Specify the authoritative ledger; demonstrate last-unit conflict, duplicate event and offline replay with synthetic data. Keep card data outside Nogoolin. Compare [Bonum](https://bonum.mn/) integrated terminal + own cashier as fallback; payment API alone does not prove stock sync.
+- [ ] Compare 12/24/36 months in MNT under ARCH-01. Owner's $50/month hosting scenario = $600/$1,200/$1,800, not a provider quote. Separate unavoidable POS spend from incremental hosting costs. Confirm down payment, fees, interest, software renewal, bank commission, final ownership, repairs and cancellation. Compare isolated mini PC and VPS against shared hardware with outage cost and dated FX. Deliver go/no-go separately for POS, integration and hosting.
+
+### POS-03 — Facebook and Mongolian vendor research (public sources; no outreach)
+
+- [ ] Start with owner-provided identifiers `ontime.mn`, `zevtabs.mn`, `gyals_delivary.mn`, `bonum.mn`, `m-business.mn`. Verify official Facebook pages and business identities, especially `gyals_delivary.mn`, before attribution. Search public merchant groups, posts, demos and comments for «М бизнес плюс Дуо», «Онтайм касс холболт», «кассын программ API үлдэгдэл», «ПОС засвар шимтгэл», «хүргэлт буцаалт Цагаан сар». Include alternatives and merchant experiences during outages and seasonal peaks.
+- [ ] Separate POS software, hardware, payment and courier offers. For delivery compare coverage, pickup cutoff, holiday capacity, tariffs, failed attempts, returns, COD reconciliation, tracking API and liability. Keep delivery disabled. Return dated post links, model/plan, evidence type, recurring complaints, conflicting claims and questions for written verification; no personal data or private groups. Cross-check pricing and integration with official documentation before ranking.
+
+### AUTH-01 — Guest-only public flows and local admin authentication (D-16, D-33, D-26)
+
+- [ ] Reconcile the existing D-16 cleanup queue with SRS FR-AUTH/INQ/ORD, traceability, ADRs, web/API routes, schemas, dependencies/lockfile, RLS, fixtures and tests. Locate Better Auth references if any; distinguish proposals from actual Supabase use. Classify keep / amend / retire. Preserve guest inquiry, pickup verification, lookup, admin login and the no-rights `customer` role; do not infer identical OTP rules across flows.
+- [ ] Verify admin-only sign-in and guest inquiries. Inventory legacy backend account endpoints separately; no blanket auth or data removal.
+- [ ] Define “local” (self-hosted service vs application-managed accounts). Compare local Supabase Auth with a durable server-side admin store and vetted password hashing. A HashMap is a lookup structure, not password protection or durable identity. Evaluate restart, replicas, account bootstrap/revocation, MFA, recovery, throttling, secure sessions, CSRF, audit, RLS identity propagation and locked-out admin recovery.
+- [ ] Deliver threat model, option comparison, proposed ADR, migration/rollback and negative tests: unauthenticated, wrong role, revoked/expired session, restart and replica consistency. Require owner approval and OpenSpec before provider/schema changes. Never store passwords in frontend code or a plaintext map.
+
+## Next — Prototype E refinement (D-24, 2026-12-16, planning complete)
+
+Use `../.hermes/plans/2026-12-16-nogoolin-prototype-e-next.md` from the repo root. E is selected;
+compare unchanged E with E-next, not G. The shared skill inventory is in `~/.local/share/nogoolin-proto/ui-review/skills.md`.
+First review: home and catalog at phone and desktop widths using the two base references below.
+
+## Deferred — Dark mode palette (D-32; not this release)
+
+- [ ] Only after owner approval, evaluate Prototype F and a dedicated palette: background `#101C17`, surface `#172820`, header `#13251C`, primary text `#E8EEE9`, secondary text `#B0BDB5`, gold `#D5B36A`, accent `#81B99B`. Candidates only. Check contrast, focus and states, clean residual white pixels on transparent product photos without tiles (D-15), and test Samsung Internet forced darkening plus real Android/iOS screens. Retain white-only until approved.
+
+## Earlier UI review checklist (2026-12-14; use the D-24 plan above for current scope)
+
+Why: the owner feels the UI is "off" but cannot name it. Gather concrete references first,
+then turn the feeling into measured findings. Full plan (commands, `shoot.js` code,
+link list): `/home/tengis/Documents/Tengis/.hermes/plans/2026-12-14_101152-ui-improvement-references.md`.
+Work dir (outside the repo): `~/.local/share/nogoolin-proto/ui-review/`. This review changes no
+repo files; real UI changes get their own task after step 9.
+
+- [ ] **0. Owner decision (optional, saves work):** base is E v1.1 or G v1.1? If decided,
+      review only that one (see «Prototype G v1.1» below).
+- [ ] **1. Owner action: sync Claude skills.** Disk copy `~/.claude/skills/synced/` is from
+      2026-11-16 (18 skills; UI: `ui-design`, `canvas-design`, plugin `frontend-design`). The skills
+      added later on claude.ai are missing. Open the Claude desktop app to sync, or download each
+      skill from claude.ai → Settings → Skills as a .zip into `~/Downloads/claude-skills/`. Likely
+      candidates (unconfirmed): Design, Website Design, design-skills.
+- [ ] **2. Copy UI skills into Hermes** (copies only, originals untouched) →
+      `~/.hermes/skills/claude-sync/`. On a name clash, prefix the copy with `claude-`. Write
+      `ui-review/skills.md`: name · source · purpose · used in review yes/no.
+- [ ] **3. Screenshots:** `ui-review/shoot.js` (Playwright, intro skipped, one cart item) → E and
+      G at 390 and 1440 px × home/products/detail/cart = `done 16`; contact sheets
+      `sheet-e-390.png`, `sheet-g-390.png`.
+- [ ] **4. One review per skill** (+ Hermes `impeccable`, `tengis-ui`): `ui-review/review-<skill>.md`,
+      rows `proto · width · page · what (measured, no bare adjectives) · why (skill principle) ·
+      fix (token/size/spacing/copy) · severity 1–3`. Mobile first.
+- [ ] **5. Merge** → `ui-review/review-merged.md`: deduped, ≤ 25 rows, sorted by severity then
+      mobile; plus «Яг юу буруу санагдаад байна»: ≤ 5 Mongolian sentences naming the 3 main
+      causes.
+- [ ] **6. Check the reference links** (curl, expect 200; check a 403 by hand). 10 real shops:
+      dharmashop.com · rinchenshop.com · dharmacrafts.com (similar) · aesop.com · eastfork.com
+      (close) · etq-amsterdam.com · klur.co · leifshop.com · 3sixteen.com ·
+      teenage.engineering/store (different/modern). 3 design-resource sites: mobbin.com (free+paid),
+      figma.com/community/website-templates/ecommerce (mostly free), untitledui.com (free + PRO).
+- [ ] **7. Owner picks** 2–3 candidates and the part liked (header, grid, detail, colour, type,
+      motion) → `ui-review/picks.md`.
+      **First picks 2026-12-15 (D-20):** dharmashop → white background; etq-amsterdam → card hover
+      (1 photo: zoom, 2+ photos: show 2nd photo); klur → photo bg = page bg (cut-out/trim at prep);
+      header menu opens its dropdown on hover. Owner found no other preference yet. Open: skills to
+      install from the GitHub list (oil-ui + web-design-guidelines suggested), screenshots/steps 3–6.
+      **D-21 (Mobbin):** detail page photos fill the space — big single objects: one large photo
+      (Hodinkee); multi-angle small items: 2-column grid (Adidas); photo bg = page bg, no tiles.
+      Owner is studying his one chosen base model himself (2026-12-15) — agent does not research it.
+      **D-22 (Mobbin, Panto):** home header transparent over the hero banner (takes the banner's
+      colours); banner bottom blurs/fades into the next white section.
+      **D-23 (Gentle Monster):** checkout = one clean centred column, summary on top, few plain fields.
+      **Base references (owner 2026-12-15, the main candidates for the overall look):**
+      - Hers (web) on Mobbin: https://mobbin.com/apps/hers-web-62df2a14-aa07-4c73-a2a9-779f110506e8/ff31f9ab-494b-4ae8-81bf-8ff3da3b2d06/screens
+      - Figma Community «E-commerce Website Template (Freebie)»: https://www.figma.com/community/file/1273571982885059508/e-commerce-website-template-freebie
+      Not opened by the agent yet (Mobbin needs login; Figma file not inspected). Use these two first in
+      steps 8 (compare) and 9; the single-site picks above (D-20…D-23) are details on top of them.
+
+- [ ] **8. Compare:** screenshot the picks at 390/1440 (read-only) next to our sheets →
+      `ui-review/compare.md`: element · theirs (font size, gap, image ratio, radius) · ours ·
+      proposed change.
+- [ ] **9. Report to owner (Mongolian)** + create the follow-up task «UI fixes in the chosen
+      prototype / `apps/web`». Where the rules conflict, `00-Vault/DESIGN-RULES.md` and
+      D-12…D-17 win over skill advice. Paid kits only with owner approval.
+- Check: `git -C ~/Documents/Tengis/Nogoolin status --short` is empty after steps 2–8.
+
+## Idea — scroll-story intro for one core product (owner asked for ideas 2026-12-15; NOT a decision)
+
+Reference: Dribbble «Nuva» supplement landing (video `cdn.dribbble.com/userupload/49820086/…mp4`, 27 s,
+frames checked). Its sequence: hero bottle between split headline («One capsule. / Every vitamin.») → zoom to
+one capsule → «Twist. Pop. Pour.» bottle opens → capsules spill → landscape «Grown in sunlight» → formula
+diagram (labels around the bottle) → lifestyle photo → marquee + «ritual» cards → comparison → reviews →
+buy panel → cart drawer → checkout. Owner: fits 100% when selling one core product.
+
+**Owner concept 2026-12-15 (replaces the first agent mapping): «хоймор» assembly story.** More meaningful
+for Mongolians than a product story: the scroll builds a ger's хоймор altar piece by piece.
+1. Base: the хоймрын авдар (altar chest) is the stage; white page around it.
+2. First: the gilded (алтан шармал) Green Tara statue appears on the chest.
+3. Scroll: the wrapped sutra (боодолтой судар) comes in from the left and settles next to the statue.
+4. Scroll: the даллагын уут comes in from the right; the items that go into it are shown outside the bag.
+5. Scroll: those items move into the bag; at the end of the scroll the bag takes its correct place
+   with the statue and sutra.
+6. «and so on» — further altar items one per scroll step, from left/right alternately.
+7. End: the full collection sits arranged on the авдар (then: «Захиалах» / see the set, clean checkout D-23).
+Each item = a real product in the catalog, so the story doubles as a «complete хоймор set» showcase.
+
+Agent notes (for the owner's review, not decided):
+- Build it 2D, not 3D: each item a cut-out photo (D-20 (3)), moved by scroll-driven transforms
+  (position/scale/opacity only). No camera movement → WF-MO-03 untouched; no GLB needed except optional statue.
+- The correct traditional placement and order of items on the хоймор (what goes where, what goes into the
+  даллагын уут) must be confirmed by a lama/expert before the layout is fixed; list of further items open.
+- Each step needs a short caption (item name + meaning), text checked like the rest.
+- Keep: skip ≤ 1 s, reduced-motion → final arranged picture shown statically with captions, no-JS fallback,
+  mobile: items enter from top/bottom or smaller side offsets; total scroll length ≤ ~6 screens.
+- Placement options (a)/(b)/(c) below still apply.
+
+Conflicts to resolve with the owner before any build (design.md, owner-approved):
+- WF-MO-03: camera moves only in the intro arc + «Эхлэх» morph; scroll-driven camera would need an amendment.
+- Intro is currently a dark zone with locked scroll until `home`; this idea is a white, scrollable story.
+- Needs the missing Green Tara GLB (ASSET_SPECS §1) and real craft/origin photos; D-07 (per-product 3D) stays deferred.
+- Must keep: skip ≤ 1 s, `prefers-reduced-motion` → static sections, no-WebGL fallback, mobile performance budget.
+Options: (a) replace the intro with this story; (b) keep the short intro, add the story below the home hero;
+(c) separate story page per flagship product linked from home. Agent suggestion: (b) or (c) first, lowest risk.
+
 ## Done — single @types/react via pnpm.overrides (2026-11-25)
 
 Found in the ICSI438 Sem13 clean-clone audit: `pnpm install --frozen-lockfile` on a fresh clone hoisted
@@ -618,6 +811,25 @@ Kept verbatim from the backlog (moved 2026-10-30):
       (trigger) / `reducedMotion` (bool), event `finished`)
 
 ## Log (append after every task, newest first)
+
+### 2026-12-16 — Prototype E selected (D-24); plan only
+
+E is the baseline, F a possible future dark-mode reference only. The active plan below replaces the
+E/G selection, duplicate skill-copy and broad candidate search steps of the 2026-12-14 UI review card:
+[Prototype E-next plan](../../.hermes/plans/2026-12-16-nogoolin-prototype-e-next.md). Keep the two owner
+references; obtain actual screenshots/exports before making visual claims. Next: capture E and prepare
+an isolated home/catalog comparison for owner review. HTML and product code untouched; browser QA pending.
+
+### 2026-12-15 — Owner answers D-18, docs portal D-19 (docs only, no commit)
+
+Owner answered 15 clarify questions. Recorded D-18 (SRS §8 answers + version batching during intensive work) and
+D-19 (GitLab Pages portal with its v2 design/banner becomes the official docs site, `docs.<domain>` at launch).
+SRS edited in place without a version bump (D-18 (14)); counts re-run with the §7.2 method (script reproduces
+v2.8 HEAD numbers first). New cards: «Pending version bump», «Docs portal». Hermes `agent.clarify_timeout`
+90 → 1800 s. Found the 2026-12-14 UI plan (10 shops + 3 UI kit sites) but none of its steps had run
+(`~/.local/share/nogoolin-proto/ui-review/` did not exist). Not run: Vale, lychee, traceability/roadmap/register
+sync. Next: sync traceability + roadmap PH6, then UI skills (copy Claude skills to `00-Vault/AI-Skills` +
+symlinks; GitHub candidates as a list for the owner), then the UI review up to the owner's picks.
 
 ### 2026-11-15 — ICSI438 seminar cleanup (book exercises, UVC, template)
 
@@ -1550,6 +1762,7 @@ Confirmed `docs/nogoolin-prototype-a-v4.html` exists and is linked from the docu
   - Register docs/README.md v1.0→v1.1, with versions synced and the audit
     added as QA-05 v1.0.
 
+
 ## 2026-12-10 — Docs translation, phase 1 (ICSI438 Pages)
 - Owner decision: all docs readable in MN and EN; phased. Phase 1: 17 translations next to their sources (`X.en.md` / `X.mn.md`, tier raw, Claude via Hermes): SRS v2, traceability v2, scope charter, requirements, project goals, roadmap, arc42, 4 ADRs, architecture README + traceability, API README, review/translation guides, docs register. DOC-03 v1.1, DOC-00 v1.17; `i18n.mjs check` now verifies the pairs.
 - Verified: per-file heading/table/list/fence counts, ID sets and inline code equal to the source; `i18n.mjs check` 17 raw, 0 outdated. Owner review pending (tier stays raw).
@@ -1570,3 +1783,45 @@ Confirmed `docs/nogoolin-prototype-a-v4.html` exists and is linked from the docu
 - Owner: Nogoolin is a catalog + ordering system with delivery, launching with ordering on; delivery provider (own couriers vs contracted company) open, assumed resolved before launch. Recorded D-18 (amends D-14 (1)–(2)) and Deferred D-19; AGENTS.md product constraint rewritten.
 - Root cause: an earlier chat decision was never written to DECISIONS.md, so docs and the ICSI438 deck kept the inquiry-first wording.
 - Next (D-17 rewrite in place, one commit each): SRS v2.8 → ordering/delivery as Must for launch; project-goals G1/G2 + SMART metric (inquiry → order); scope charter; roadmap; arc42 §1/§3; ADR-002 status (toggle on at launch); public-api; glossary. Owner to supply new SMART metrics — do not invent them.
+
+## 2026-12-17 — Release-readiness planning queue
+
+- Added D-25…D-27 and expanded D-19/D-16 follow-up into DOC-01, ADMIN-01, ARCH-01, AUTH-01 and priority Q-01. Planning only. Next: quality evidence and standards-access gap analysis alongside the portal inventory; no E-next experiment started.
+- 2026-12-17: Added seasonal launch risk to ARCH-01 and tentative POS-01. Next: reconcile the launch date and collect peak-hour demand inputs before sizing. No rollout or cashier decision.
+- 2026-12-17 NG-R1: Reviewed unchanged E in Chromium at 390×844 and 1440×900, ordering forced off. Hero still invites cart orders; sharp hero edge, sparse singleton category rows, no Products submenu on focus, mobile query-only empty state gives filter guidance. With motion enabled, external HTTP blocked and WebP delayed, fallback Browse reached both catalogs; live 3D skip timing unverified. Four Herdr reviewers responded to English evidence briefs; Freebuff submit pending. Next: collect mobile feedback, reconcile findings before proposing E-next changes.
+- 2026-12-17 NG-R1 follow-up: Freebuff replied in English. All five responded. Reject its missing-clear-path claim (visible reset at 390); retain the query-specific recovery suggestion. Active catalog variant data matched each incense variant; E:4637 is not the active catalog renderer. Next: NG-R2 synthesis.
+- 2026-12-17 NG-R2 — Five English Herdr reviews, lead Chromium checks on unchanged E (390×844 / 1440×900, ordering off). Confirmed Codex finding: quick view → details → lus-savdag to shambal → visible inquiry URL still lus-savdag (5122–24, 5203); no submission. Brass censer inquiry opens at both widths. Mobile Escape restores search trigger; submit/reset left focus on BODY. Query chip already preserves filters (5837); empty action resets all (5899). Category headings lack FR-PUB-190 links despite adjacent links; test compact singleton rows and shorter hero. Stalled Three.js, motion on: Skip visible within 1 s in five click trials per width, fallback with scrolling restored; unattended fallback detected around 4.5 s (one per width), not a Skip failure. Next NG-R3: compare layout and recovery options before owner approval; no implementation.
+- 2026-12-17 NG-R3 — Local review study ~/.local/share/nogoolin-proto/ui-review/NG-R3.html compares E screenshots with A/B/C. Offline Chromium at 320/360/390/768/1440: no page overflow on home/catalog; query clear retained category, guul opened the censer, mock inquiry and Escape worked. Copilot response not verified. Next: NG-R4 owner review of A home + C catalog; no product changes.
+- 2026-12-17 NG-R3.1 started — R3 was Hermes-authored with advisory input, not team implementation. Herdr working observed: AGY A, Copilot B, Freebuff C, Codex integration, Grok QA in ng-r31-QJXpoF/. Next: verify independent files and run candidate QA before NG-R4. No design approval.
+- 2026-12-17 NG-R3.1 review — A/B/C and integration.md present. Lead offline Chromium 390/1440: home/catalog no page overflow, five linked headings, zero states. B loses all five home photos when copied alone. Grok QA blocked at launch; isolated rerun timed out. Next: review C search, B compact rows, A hero without frames; retest recovery and inquiry before approval.
+- 2026-12-17 NG-R4 — Owner-selected A home, NG-R3-style catalog rows, bronze prices and thumbnail-free E photo sets combined in ~/.local/share/nogoolin-proto/ui-review/NG-R4.html. Offline Chromium 320/360/390/768/1440: H1–H3, gallery arrows/zoom/Escape, category-preserving clear and inquiry summary passed; touch swipe tested at 390. Next: owner review of hero height and rows. No product or original E edits.
+- 2026-12-17 NG-R4 H1 — Owner selected H1 and header cart. Interactive ~/.local/share/nogoolin-proto/ui-review/NG-R4-H1-cart.html (?ordering=on for preview only) tested offline Chromium 320/360/390/768/901/1440: toggle, drawer/sheet, quantity, totals, removal, Escape. Next: interactive review of rows and cart. No real ordering.
+- 2026-12-17 NG-R4.2 — ~/.local/share/nogoolin-proto/ui-review/NG-R4.2.html: brand-only Tara, optional rising gold specks, catalog-only search and flat All grid trial. Chromium 320/360/390/768/901/1440: motion toggle, reduced motion, gallery, category/clear and cart passed. Next: owner review; flat grid differs from FR-PUB-190, not a requirements change.
+- 2026-12-18 ARCH-01 — Initial hosting price/spec comparison; queued POS isolation, local latency and total-cost research. Next: collect store hardware and connectivity details. No deployment decision.
+- 2026-12-18 NG-R4.3 — Built ~/.local/share/nogoolin-proto/ui-review/NG-R4.3.html and served a loopback-only preview. Chromium 390/1440: cart → mock checkout → confirmation → verified lookup passed. Next: owner review in Vivaldi. No public hosting or real SMS.
+- 2026-12-19 — Added POS-02 and POS-03: verify the owner’s M Business/Ontime offer, separate hosting economics and public Facebook evidence. Next: exact SKU, written terms and API documentation. No purchase or deployment decision.
+- 2026-12-24 — POS-01 / ARCH-01: Owner confirms a future cashier purchase (timing and model open), planning cloud first for 1–3 months, extendable. Compared offline desktop, web with local print helper and vendor POS; shortlisted Railway Pro + Supabase Pro vs Lightsail + Supabase Pro. Next: measure Mongolia latency, peak capacity and cost; test printer, offline replay and last-unit protection before hardware selection. No deployment or POS implementation approved.
+- 2026-12-24 — D-28: revised ARCH-01 and PH7 to evaluate standalone PostgreSQL on a VM without mandatory managed subscriptions. Next: audit dependencies and price the pilot including tested recovery. No runtime change.
+- 2026-12-24 — NG-R4.3 design review against Mobile/Lists/UI_Patterns.md: mixed SVG/text controls, system-dependent fonts and abrupt gallery swaps. Next: compare unified icons, Mongolian type and interruptible gallery/cart feedback separately in an interactive copy, including reduced motion. No design approval or prototype change.
+- 2026-12-24 — NG-R4.4: standalone `~/.local/share/nogoolin-proto/ui-review/NG-R4.4.html` with independent type/icon A–C and motion controls. Offline Chromium at 320/360/390/768/901/1440: home combinations, catalog type, motion, cart quantity and checkout entry passed. Next: owner selects type and icons in Vivaldi before R4.5. No production changes.
+- 2026-12-24 — NG-R4.4 owner review (D-29): set type C and icon B as defaults, keeping comparison controls. Next: NG-R4.5 motion review with this pairing.
+- 2026-12-24 — NG-R4.5: `~/.local/share/nogoolin-proto/ui-review/NG-R4.5.html`, C/B motion review. Offline Chromium 320/360/390/768/901/1440 passed gallery, category, cart undo, invalid then valid mock verification, confirmation and reduced motion. 390 simulated swipe, reversal and decode failure passed. Next: owner review before R4.6; no real order or SMS.
+- 2026-12-24 — NG-R4.5.1: direct-open ordering demo, catalog add buttons and sample receipt. Offline Chromium at six widths passed cart → checkout → confirmation → verified status change, and explicit ordering off. Next: owner review. Production gate untouched.
+- 2026-12-24 — No prior preview listener found. NG-R4.6 standalone `~/.local/share/nogoolin-proto/ui-review/NG-R4.6.html`: mock catalog loading, image/list retry, search recovery, offline checkout recovery and narrow tracking. Chromium 320/360/390/768/901/1440 passed through mock tracking. Next: owner review before R4.7.
+- 2026-12-24 — NG-R4.7 integrated review `~/.local/share/nogoolin-proto/ui-review/NG-R4.7.html`: footer demo settings, return to filtered list, C/B and direct mock ordering. Chromium 320/360/390/768/901/1440 passed catalog recovery, gallery, motion, cart undo, verification, confirmation, tracking and ordering off. Next: owner feedback on the full experience; no R5 approval.
+- 2026-12-24 — R4.7 owner review: mobile improved; simplify catalog and inquiry. Proposed, not approved: R4.8 compare bag-plus vs detail-only against R4.7; test FAQ/contact for ordering ON/OFF and special orders. R4.9 audit design/accessibility and reconcile D-14/16, FR-INQ, FR-PUB-190/620 before OpenSpec. R5 after approval: verify guest API gaps, catalog first, then checkout. Measure production build before/after integration per NFR-PERF-100…250; no Lighthouse result yet.
+- 2026-12-24 — Owner selected D-30 and accepted UX/Lighthouse review plan. R4.8 content exploration: neutral beginner guide for curious readers and family shoppers; proposed short home entry + standalone guide + relevant product links, separate from shopping FAQ. Validate audience assumption and mobile discoverability in R4.9. Check each practice with named monastery sources/reviewer before publication; distinguish local customs, fees and voluntary offerings, avoid sales pressure. Placement pending; no implementation yet.
+- 2026-12-24 — D-31 approved home entry and question-led guide. Next R4.8.1: compare inline answers with linked reading views on mobile and desktop; test direct links and return to question list. Navigation not decided.
+- 2026-12-24 — NG-R4.8.1 isolated guide trial on R4.7: `~/.local/share/nogoolin-proto/ui-review/NG-R4.8.1.html#/learn`. First answer, desktop sidebar, mobile bottom-left list button and swipe drawer. Chromium six widths passed, four simulated touch widths. Next: owner/device review and content verification; D-30 commerce work separate.
+- 2026-12-24 — Started single-file R4.8.1 Wi-Fi preview on port 4173. Host HTTP 200 and matching checksum; phone access pending. Stop after review.
+- 2026-12-24 — Phone feedback → NG-R4.8.2: lighter C headings/buttons, dotted sans subheads, justified prose and light-only trial. Chromium dark preference passed at six widths. Recheck Samsung forced darkening and mobile spacing on device; no new palette approved.
+- 2026-12-24 — Stopped LAN preview (4173 verified closed). D-32 white-only; dark palette deferred. NG-R4.8.3 standalone review: compact catalog add/undo, detail CTA, FAQ and contact placeholders. Chromium six widths passed mock checkout and ordering off. Next: owner review, verify contacts and choice-required product data before R4.9.
+- 2026-12-24 — R4.9 audit only: `~/.local/share/nogoolin-proto/ui-review/NG-R4.9-audit/report.md`. Chromium 6 widths × 14 states; separate edge probes. Next: harden query decoding, large text, keyboard undo, initial layout stability, then retest before freeze. No production Lighthouse result.
+- 2026-12-24 — NG-R4.9.1.html fixes + NG-R4.9.2-audit/report.md under the same ui-review directory. Chromium 84 state observations and focused checks passed. Owner review, actual contacts and D-30/FR-INQ-100 reconciliation pending before freeze; no production changes.
+- 2026-12-24 — Lighthouse 13.9.1 lab: `~/.local/share/nogoolin-proto/ui-review/NG-R4.9.1-Lighthouse-20261224/summary.md`. Home/catalog/detail performance mobile 31/33/33, desktop 55/55/48. Next: separate embedded assets and retest production build per NFR-PERF-110. Not a production baseline.
+- 2026-12-24 — Owner chose B: stop drafting; use NG-R4.9.1 as the frontend reference. Archived 19 older review files in `~/.local/share/nogoolin-proto/ui-review/NG-R3-to-R4.8.2.tar.xz` (byte-verified); removed Webpack packs and temporary HTML. R4.8.3 and audit evidence retained. Next: R4.10 reconcile design/SRS, then R5 via OpenSpec.
+- 2026-12-24 — R5.1 scope: `openspec/changes/build-public-storefront/` excludes intro from initial load; retain source. Pending scoped approval before apply, production build and Lighthouse; no implementation or new scores yet.
+- 2026-12-25 — Decision ID crosswalk for the entries above: Dec 15 SRS answers and portal are D-33/D-34; main's D-18/D-19 remain launch scope and delivery provider. Owner confirmed web D-16 cleanup, no activation before launch, and closing the version batch.
+- 2026-12-25 — R5.1: web admin-only, featured selection and FAQ; 18 unit tests, build, local workflow smoke, lint and type-check passed. Next: reconcile delivery details and translations, resolve freshness gate and verify staging. Prior Lighthouse baseline is fixture-only, before D-16 cleanup.
+- 2026-12-25 — R5.1 PR preparation: post-D-16 fixture smoke and six viewport checks passed; unpublished product returned the expected 404. Local servers stopped. Next: review CI and documentation freshness before merge.
+- 2026-12-26 — PR #38 (`feat/public-storefront-r5`): R5.1 evidence 9e114f9, delivery/traceability 65bbdbc, guides/API 21a6d7d, translation sync c3587c3. Strict freshness 63/63; i18n missing/outdated 0 (raw, not human approval); OpenSpec 10/10, mobile home TBT miss recorded. Next session: start at PROGRESS.md → admin product editing; check PR head, checks and merge status before branching. Keep untracked `ng-r31-QJXpoF/` untouched. Order/SMS delivery integration, provider, coverage, fees, timing, pickup and payment terms remain separate launch work. AI log 9475506ecc13.

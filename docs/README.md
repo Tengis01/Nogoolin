@@ -1,13 +1,13 @@
 ---
 owner: "@Tengis01"
 cadence: release
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-25
 next_review: 2027-01-31
 ---
 
 # Nogoolin documentation — Document Register
 
-**Doc ID:** DOC-00 · **Хувилбар:** v1.18 draft · **Огноо:** 2026-12-14 · **Owner:** Тэнгис
+**Doc ID:** DOC-00 · **Хувилбар:** v1.20 draft · **Огноо:** 2026-12-26 · **Owner:** Тэнгис
 
 Энэ бол төслийн бүх **албан ёсны баримтын** нэгдсэн бүртгэл. Хичээлийн (ICSI438) хувилбар бүр нь [icsi438-nogoolin](https://gitlab.com/Tengis01/icsi438-nogoolin) repo-д `semN_merged.pdf` хэлбэрээр хэвээр үлдэнэ. Харин төслийн хүчинтэй хувилбар нь **зөвхөн энд** бүртгэгдэнэ.
 
@@ -15,6 +15,8 @@ next_review: 2027-01-31
 
 | Хувилбар | Огноо | Өөрчлөлт |
 |---|---|---|
+| v1.20 | 2026-12-26 | D-16, D-35: API-02 ба API-04-ийн хамрах хүрээг кодтой тулгав. |
+| v1.19 | 2026-12-25 | D-35: REQ-01/02 v2.9, PRJ-02 v0.4, OPS-03 v0.2. |
 | v1.18 | 2026-12-14 | ARC-02: ADR index (`architecture/adr/README.md`), ADR-001, 002, 004, 006, 008…012-ийн бичлэг (decision log-оос; ADR-012 Sem9-ээс). ARC-01 arc42 v0.4. |
 | v1.17 | 2026-12-10 | Үндсэн 16 баримтын орчуулга (`X.en.md` / `X.mn.md`, tier raw): SRS v2, traceability v2, scope, requirements, project, arc42, ADR, API, дүрэм, энэ бүртгэл. DOC-03 v1.1. |
 | v1.16 | 2026-12-09 | ICSI438 Sem14 (EN/MN): хэрэглэгчийн баримт `docs/mn/` (эх) ба `docs/en/` (орчуулга) зэрэгцээ мод болсон (`user-guide/` → `mn/`, `api/public-api.md` → `mn/reference/`); `README.mn.md`. DOC-03 орчуулгын дүрэм нэмсэн, DOC-02 v0.1 → v2.0 (`termbase.csv`, 53 нэр томьёо). QA-08 `scripts/i18n.mjs` + `docs-i18n.yml`, EN/MN MkDocs сайт. TypeDoc-оос user guide-ийг хассан (MkDocs-д шилжсэн). Sem1 мөрийг Sem1 v2.0 (Nogoolin)-д нийцүүлсэн. |
@@ -62,7 +64,7 @@ next_review: 2027-01-31
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
 | PRJ-01 | Төслийн зорилго (SMART) | Process | Owner, багш | v0.4 | draft | Төслийн менежмент | [project/project-goals.md](project/project-goals.md) |
-| PRJ-02 | Roadmap v2 (PH0–PH8) | Process | Owner, багш | v0.3 | draft | Төслийн менежмент | [project/roadmap.md](project/roadmap.md) |
+| PRJ-02 | Roadmap v2 (PH0–PH8) | Process | Owner, багш | v0.4 | draft | Төслийн менежмент | [project/roadmap.md](project/roadmap.md) |
 | PRJ-03 | Vision | Process | Бүгд | 1.4.0 | archived | — | [phase-0/01-vision.md](phase-0/01-vision.md) |
 | PRJ-04 | Master plan | Process | AI agent, хөгжүүлэгч | — | archived | — | [premium_religious_product_platform_master_plan.md](premium_religious_product_platform_master_plan.md) |
 | PRJ-05 | Шийдвэрийн бүртгэл (ADR, D-xx) | Developer | Хөгжүүлэгч | append-only | approved | Sem4 | [../agent-context/DECISIONS.md](../agent-context/DECISIONS.md) |
@@ -80,8 +82,8 @@ next_review: 2027-01-31
 
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
-| REQ-01 | **SRS v2** (ISO/IEC/IEEE 29148) | Developer | Хөгжүүлэгч, тестер, багш | v2.8 | draft | Sem3 | [requirements/srs-v2.md](requirements/srs-v2.md) |
-| REQ-02 | Traceability v2 | Developer | Хөгжүүлэгч, тестер | v2.8 | draft | Sem2–3 | [requirements/traceability-v2.md](requirements/traceability-v2.md) |
+| REQ-01 | **SRS v2** (ISO/IEC/IEEE 29148) | Developer | Хөгжүүлэгч, тестер, багш | v2.9 | draft | Sem3 | [requirements/srs-v2.md](requirements/srs-v2.md) |
+| REQ-02 | Traceability v2 | Developer | Хөгжүүлэгч, тестер | v2.9 | draft | Sem2–3 | [requirements/traceability-v2.md](requirements/traceability-v2.md) |
 | REQ-03 | Хуучин → шинэ ID mapping | Developer | Хөгжүүлэгч | v2.0 | archived | — | [requirements/id-mapping.md](requirements/id-mapping.md) |
 | REQ-04 | Scope Charter | Process | Owner, багш | v0.2 | archived (SRS v2 §1.2 орлосон) | Sem2 | [requirements/scope-charter.md](requirements/scope-charter.md) |
 | REQ-05 | SRS v1.0 (15 FR + 5 NFR) | Developer | — | v1.0 | archived | Sem3 | [requirements/srs-v1.0.md](requirements/srs-v1.0.md) |
@@ -123,8 +125,8 @@ next_review: 2027-01-31
 | Doc ID | Нэр | Төрөл | Уншигч | Хувилбар | Төлөв | Эх семинар | Байршил |
 |---|---|---|---|---|---|---|---|
 | API-01 | OpenAPI (Phase 0) | Developer | Хөгжүүлэгч, client | — | archived (одоогийн reference нь API-02, API-04) | — | [phase-0/06-api-spec.yaml](phase-0/06-api-spec.yaml) |
-| API-02 | OpenAPI 3.0.3 (хэрэгжсэн 5 operation) | Developer | Хөгжүүлэгч, client | 0.1.0 | draft (PH2-т бүх route-ээр өргөтгөнө) | Sem5 | [api/openapi.yaml](api/openapi.yaml) |
-| API-04 | Public REST API reference (11 route) | Developer | Хөгжүүлэгч, client | — | draft (төлөвлөсөн урсгал, `56b7c4e`) | Sem7 | [mn/reference/public-api.md](mn/reference/public-api.md) |
+| API-02 | OpenAPI 3.0.3 (4 operation) | Developer | Хөгжүүлэгч, client | 0.1.0 | хэсэгчилсэн draft | Sem5 | [api/openapi.yaml](api/openapi.yaml) |
+| API-04 | Public REST API reference (7 operation) | Developer | Хөгжүүлэгч, client | — | кодтой тулгасан draft | Sem7 | [mn/reference/public-api.md](mn/reference/public-api.md) |
 | API-03 | API workspace тэмдэглэл | Developer | Хөгжүүлэгч | — | draft | Sem5 | [api/README.md](api/README.md) |
 
 ### Developer — `developer/`
@@ -157,7 +159,7 @@ next_review: 2027-01-31
 |---|---|---|---|---|---|---|---|
 | OPS-01 | Deployment design | Operations | Хөгжүүлэгч | — | archived | — | [phase-0/09-deployment.md](phase-0/09-deployment.md) |
 | OPS-02 | Runbook (deploy, rollback, нууц утгын дүрэм) | Operations | Operator | — | planned (PH7) | W11 | `operations/runbook.md` |
-| OPS-03 | CI workflow-ийн лавлах | Operations | Хөгжүүлэгч, operator | v0.1 | draft | Sem13 | [operations/ci-workflows.md](operations/ci-workflows.md) |
+| OPS-03 | CI workflow-ийн лавлах | Operations | Хөгжүүлэгч, operator | v0.2 | draft | Sem13 | [operations/ci-workflows.md](operations/ci-workflows.md) |
 
 ### Лавлах эх (хичээлийн гаралт биш)
 

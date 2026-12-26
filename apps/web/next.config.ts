@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // Keep dynamic product descriptions in <head> for non-streaming readers.
+  htmlLimitedBots: /.*/,
   // Shared workspace packages ship TS source — Next transpiles them
   transpilePackages: ['@nogoolin/validation-schemas'],
   images: {

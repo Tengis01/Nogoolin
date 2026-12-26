@@ -1,15 +1,15 @@
 ---
 owner: "@Tengis01"
 cadence: sprint
-last_reviewed: 2026-12-07
-next_review: 2026-12-21
+last_reviewed: 2026-12-26
+next_review: 2027-01-09
 ---
 
 # @nogoolin/validation-schemas
 
-Web, API, mobile гурвын хуваалцдаг Zod validation schema-ийн package (`package.json`: «single source of truth»). Client тал дээрх шалгалт нь зөвхөн UX-д зориулагдсан; API нь client шалгасан эсэхээс үл хамааран хүсэлт бүрийг дахин шалгана (`src/index.ts`, docs/phase-0/08 §7.1).
+Web, API, mobile-ийн хуваалцдаг Zod schema-ийн package. Client талын шалгалт нь хэрэглэгчид алдааг эрт харуулна. API нь холбогдох route-ийн body, query эсвэл path параметрийг client-ээс үл хамааран шалгана.
 
-Хэрэглэдэг газар: `backend/api`, `apps/web`, `apps/mobile` (`"@nogoolin/validation-schemas": "workspace:*"`).
+Хэрэглэдэг газар: `backend/api`, `apps/web`, `apps/mobile` (`"@nogoolin/validation-schemas": "workspace:*"`). Mobile аппын хөгжүүлэлт түр зогссон; энэ хувилбарын mobile хэрэглээ нь вебд байна.
 
 ## Import
 
@@ -28,9 +28,11 @@ if (!result.success) console.log(result.error.issues);
 | `slugSchema` | URL slug | 1–120 тэмдэгт, жижиг латин үсэг ба цифр, `-`-ээр тусгаарлана |
 | `uuidSchema`, `idParamsSchema`, `productImageParamsSchema`, `cartItemParamsSchema` | Path параметр | UUID биш ID нь `400` болно, Postgres-ийн `500` биш |
 | `userRoleSchema`, `productStatusSchema`, `inquiryStatusSchema` г.м. | Enum | Postgres enum-ийг давтана (`supabase/migrations`) |
-| `inquiryInputSchema` | `POST /inquiries` body | `customer_name` ≥ 2 тэмдэгт, `phone` = `phoneSchema`, `message` сонголтот, `product_id` UUID эсвэл `null`, сонголтот; email байхгүй |
+| `inquiryInputSchema` | `POST /inquiries` body | `customer_name` ≥ 2 тэмдэгт, `phone` = `phoneSchema`, `message` сонголтот, `product_id` UUID эсвэл `null`, сонголтот. `email` зэрэг нэмэлт талбарыг Zod үр дүнгээс хасна. Вебийн маягт `message`-ийг заавал бөглүүлнэ. |
 | `inquiryStatusPatchSchema` | `PATCH /admin/inquiries/:id/status` | Зөвхөн `status` (`new`, `contacted`, `closed`), илүү талбар хориотой (`strict`) |
-| `adminInquiryListQuerySchema` | `GET /admin/inquiries` query | `page` ≥ 1 (1), `limit` 1–50 (12), `status`, `product_id`, `date_from`, `date_to` сонголтот |
+| `adminInquiryListQuerySchema` | `GET /admin/inquiries` query | `page` ≥ 1 (анхдагч 1), `limit` 1–50 (анхдагч 12), `status`, `product_id`, `date_from`, `date_to` сонголтот; огноог `Date.parse`-аар шалгана. |
+
+`cart.schema.ts` болон inquiry-ийн `customer_id` нь backend-ийн одоогийн өгөгдөл, route-д үлдсэн ч нийтийн вебд хэрэглэгчийн бүртгэл, wishlist байхгүй. `order.schema.ts`-ийн export нь захиалгын API бүртгэгдсэн гэсэн үг биш. [API баримт](../../docs/api/README.md)-аас хамрах хүрээг үзнэ үү.
 
 ## Шинэ schema нэмэх
 
